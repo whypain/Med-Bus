@@ -10,6 +10,7 @@ public class StartTrigger : MonoBehaviour
     [SerializeField] SceneAsset sceneToLoad;
     [SerializeField] InputAction triggerAction;
 
+    bool isTriggered = false;
 
     void OnEnable()
     {
@@ -17,7 +18,7 @@ public class StartTrigger : MonoBehaviour
         triggerAction.Enable();
 
         triggerAction.performed += _ => BeginLoadScene();
-        triggerAction.performed += _ => triggerAction.Disable();
+        triggerAction.performed += _ => OnDisable();
     }
 
     void OnDisable()
@@ -25,11 +26,14 @@ public class StartTrigger : MonoBehaviour
         triggerAction.Disable();
 
         triggerAction.performed -= _ => BeginLoadScene();
-        triggerAction.performed -= _ => triggerAction.Disable();
+        triggerAction.performed -= _ => OnDisable();
     }
 
     public void BeginLoadScene()
     {
+        if (isTriggered) return;
+        isTriggered = true;
+
         Debug.Log("PlayAnimation");
         GetComponent<IAnimation>().PlayAnimation(callback: LoadScene);
 
@@ -43,4 +47,5 @@ public class StartTrigger : MonoBehaviour
             }
         }
     }
+    public void Disable() => OnDisable();
 }
