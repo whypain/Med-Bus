@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/Main/Scenes/SelectMode.unity
     guid: 5e4e2910de0673743ba283028b3b2b8f
   - enabled: 1
-    path: Assets/Main/Scenes/Main.unity
+    path: Assets/Main/Scenes/BusStop.unity
     guid: 27acf211c2e1d7843a670122bf506897
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
