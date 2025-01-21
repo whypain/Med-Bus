@@ -10,20 +10,19 @@ public class Bus : Singleton<Bus>
     public UnityEvent OnBusArrival = new UnityEvent();
     public UnityEvent OnBusCalled = new UnityEvent();
 
-    Image _img;
-    Button _busButton;
+    SpriteRenderer _sprite;
 
     [SerializeField, Foldout("Animations")]
-    RectTransform _busTransform;
+    Transform _busTransform;
 
     [SerializeField, Foldout("Animations")]
-    float _startX;
+    Transform _startTrans;
 
     [SerializeField, Foldout("Animations")]
     Vector3 _standbyPos;
 
     [SerializeField, Foldout("Animations")]
-    float _offSceneX;
+    Transform _endTrans;
 
     [SerializeField, Foldout("Animations")]
     Ease _ease;
@@ -33,8 +32,7 @@ public class Bus : Singleton<Bus>
 
     void Awake()
     {
-        _img = _busTransform.GetComponent<Image>();
-        _busButton = _busTransform.GetComponent<Button>();
+        _sprite = _busTransform.GetComponent<SpriteRenderer>();
 
         _standbyPos = _busTransform.localPosition;
 
@@ -46,7 +44,10 @@ public class Bus : Singleton<Bus>
 
     void MoveBus(float startPos, float endPos)
     {
-        Tween.UIAnchoredPositionX(_busTransform,
+        // Tween.UIAnchoredPositionX(_busTransform,
+        //     startValue: startPos, endValue: endPos, ease: _ease, duration: _duration);
+
+        Tween.LocalPositionX(_busTransform,
             startValue: startPos, endValue: endPos, ease: _ease, duration: _duration);
     }
 
@@ -54,19 +55,19 @@ public class Bus : Singleton<Bus>
     public void CallBus()
     {
         OnBusCalled?.Invoke();
-        MoveBus(_startX, _standbyPos.x);
+        MoveBus(_startTrans.localPosition.x, _standbyPos.x);
     }
 
     [Button("Bus Go")]
     public void BusGo()
     {
-        MoveBus(_standbyPos.x, _offSceneX);
+        MoveBus(_standbyPos.x, _endTrans.localPosition.x);
     }
 
-    void OnDrawGizmos()
+    void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawSphere(_standbyPos.With(x: _startX), 0.3f);
-        Gizmos.DrawSphere(_standbyPos.With(x: _offSceneX), 0.3f);
+        Gizmos.DrawSphere(_startTrans.localPosition, 0.3f);
+        Gizmos.DrawSphere(_endTrans.localPosition, 0.3f);
     }
 }
