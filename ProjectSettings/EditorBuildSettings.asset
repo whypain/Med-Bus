@@ -15,5 +15,6 @@ EditorBuildSettings:
     path: Assets/Main/Scenes/BusStop.unity
     guid: 27acf211c2e1d7843a670122bf506897
   m_configObjects:
+    com.unity.input.settings: {fileID: 11400000, guid: e385a3ac6dd269e4f8c30e4c5369d03c, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
