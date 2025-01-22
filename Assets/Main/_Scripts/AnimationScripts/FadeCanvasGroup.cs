@@ -9,7 +9,7 @@ public class FadeCanvasGroup : AnimationScript
     [SerializeField] Ease ease = Ease.OutBack;
     [SerializeField] float duration = 3f;
 
-    public override void PlayAnimation(Action callback)
+    public override void PlayDefaultAnim(Action callback)
     {
         GetAnimSequence(fadeType)
             .OnComplete(callback ?? (() => Debug.Log("Animation Complete")));

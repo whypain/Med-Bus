@@ -1,9 +1,7 @@
-using System.Collections;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-using PrimeTween;
 
 public class StartTrigger : MonoBehaviour
 {
@@ -35,7 +33,7 @@ public class StartTrigger : MonoBehaviour
         isTriggered = true;
 
         Debug.Log("PlayAnimation");
-        GetComponent<IAnimation>().PlayAnimation(callback: LoadScene);
+        GetComponent<AnimationScript>().PlayDefaultAnim(callback: LoadScene);
 
         void LoadScene()
         {
