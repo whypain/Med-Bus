@@ -491,6 +491,7 @@ GameObject:
   - component: {fileID: 5312070576982565411}
   - component: {fileID: 8830895632428827197}
   - component: {fileID: 2912564821050058193}
+  - component: {fileID: 7364388914924549141}
   m_Layer: 5
   m_Name: Timer
   m_TagString: Untagged
@@ -556,6 +557,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7364388914924549141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3456786058363342131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f54bc818b55529344bcd4efaec5226b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _time: 180
+  _timerTextBox: {fileID: 1768764447709169241}
+  _endTimerTextBox: {fileID: 0}
 --- !u!1 &5716571333543004894
 GameObject:
   m_ObjectHideFlags: 0
@@ -675,6 +691,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b5cc71b0640e7847a27f86d80556aac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _isEnableOnGameOver: 0
   _animationScript: {fileID: 1047310275268057782}
 --- !u!114 &1047310275268057782
 MonoBehaviour:

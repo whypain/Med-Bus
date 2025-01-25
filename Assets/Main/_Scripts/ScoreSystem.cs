@@ -23,6 +23,9 @@ public class ScoreSystem : Singleton<ScoreSystem>
 
         _scoreTextBox.text = $"{_score}/{PassengerManager.Instance.AllPassengerCount}";
         _totalSubmitTextBox.text = $"{_totalSubmit}/{PassengerManager.Instance.AllPassengerCount}";
+
+        _endScoreTextBox.text = $"{_score}/{PassengerManager.Instance.AllPassengerCount}";
+        _endTotalSubmitTextBox.text = $"{_totalSubmit}/{PassengerManager.Instance.AllPassengerCount}";
     }
 
     public bool IsGameOver()

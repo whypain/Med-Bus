@@ -1165,6 +1165,7 @@ GameObject:
   - component: {fileID: 1207383505}
   - component: {fileID: 1207383507}
   - component: {fileID: 1207383504}
+  - component: {fileID: 1207383508}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -1243,6 +1244,19 @@ MonoBehaviour:
   _endScoreTextBox: {fileID: 1958065252}
   _totalSubmitTextBox: {fileID: 987958149}
   _endTotalSubmitTextBox: {fileID: 643571596}
+--- !u!114 &1207383508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1207383503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 285d6cf678b108c409167182ee5f818e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _endScreen: {fileID: 1563456889}
 --- !u!1001 &1387561815
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1865,7 +1879,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
 --- !u!114 &1563456888
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1896,7 +1910,7 @@ Canvas:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1563456886}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_RenderMode: 1
   m_Camera: {fileID: 270276945}
@@ -2935,10 +2949,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: ==== HUD ====
       objectReference: {fileID: 0}
-    - target: {fileID: 5716571333543004894, guid: 69724930b34483046ab1f04abe975971, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6632463602654912428, guid: 69724930b34483046ab1f04abe975971, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3051,6 +3061,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7364388914924549141, guid: 69724930b34483046ab1f04abe975971, type: 3}
+      propertyPath: _endTimerTextBox
+      value: 
+      objectReference: {fileID: 1921392440}
     - target: {fileID: 8235846976365050105, guid: 69724930b34483046ab1f04abe975971, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
