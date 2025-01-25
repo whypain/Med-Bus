@@ -1,21 +1,23 @@
 using NaughtyAttributes;
 using UnityEngine;
 
-public class PassengerManager : MonoBehaviour
+public class PassengerManager : Singleton<PassengerManager>
 {
     [SerializeField] PassengerFactory _factory;
+    public int AllPassengerCount => _factory.PassengerCount;
+    public bool HasPassenger() => _factory.HasPassenger();
     
     [Header("Spawn Settings")]
     [SerializeField] SpawnPoint[] _spawnPoints;
 
     [Header("Debug")]
     [ShowNativeProperty] int _spawnCap => _spawnPoints.Length;
-    [SerializeField, ReadOnly] int _passengerCount;
+    [SerializeField, ReadOnly] int _waitingPassenger;
 
 #region SpawnFunctions
 
     [System.Serializable]
-    class SpawnPoint 
+    public class SpawnPoint 
     {
         public Transform transform;
         public Vector3 position => transform.position;
@@ -51,12 +53,18 @@ public class PassengerManager : MonoBehaviour
     }
 
     [Button("Spawn New Passenger")]
-    public Passenger SpawnPassenger()
+    Passenger SpawnNewPassenger()
     {
         SpawnPoint spawn = GetFreeSpot();
         if (spawn == null)
         {
             Debug.LogWarning("No free spots to spawn passenger");
+            return null;
+        }
+
+        if (_factory.HasPassenger() == false)
+        {
+            Debug.LogWarning("No passengers to spawn");
             return null;
         }
 
@@ -67,15 +75,17 @@ public class PassengerManager : MonoBehaviour
             return null;
         }
 
-        _passengerCount++;
+        _waitingPassenger++;
         spawn.isOccupied = true;
 
         passenger.transform.position = spawn.position;
+        passenger.GetComponent<Draggable>().SetStartPosition(spawn.position);
+        passenger.WaitingSpot = spawn;
 
         return passenger;
     }
 
-    public void SpawnPassengers(int count)
+    void SpawnNewPassengers(int count)
     {
         if (count <= 0)
         {
@@ -85,22 +95,32 @@ public class PassengerManager : MonoBehaviour
 
         if (count > _spawnCap || count > GetFreeSpotCount())
         {
-            Debug.LogWarning("Too many passengers to spawn");
+            Debug.LogWarning($"Too many passengers to spawn\n{count} > {_spawnCap} or {count} > {GetFreeSpotCount()}");
             return;
         }
 
         for (int i = 0; i < count; i++)
         {
-            SpawnPassenger();
+            SpawnNewPassenger();
         }
+    }
+
+    public void SpawnNewPassengersToFill()
+    {
+        SpawnNewPassengers(GetFreeSpotCount());
     }
 
 #endregion
 
     void Start()
     {
-        _passengerCount = 0;
-        SpawnPassengers(3);
+        _waitingPassenger = 0;
+        SpawnNewPassengers(_spawnCap);
+    }
+
+    public void RemoveWaitingPassenger(Passenger passenger)
+    {
+        passenger.WaitingSpot.isOccupied = false;
     }
 
 }

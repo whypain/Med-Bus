@@ -1,5 +1,4 @@
 using PrimeTween;
-using UnityEditor;
 using UnityEngine;
 
 public class DropZone : MonoBehaviour, IDropZone
@@ -28,7 +27,16 @@ public class DropZone : MonoBehaviour, IDropZone
     public virtual void OnDrop(Draggable draggable)
     {
         Debug.Log($"Dropped {draggable.name} on {name}");
-        _dropAnimation.PlayOnDiffTarget(draggable.transform, () => draggable.gameObject.SetActive(false));
+        _dropAnimation.PlayOnDiffTarget(draggable.transform, () =>
+        {
+            draggable.gameObject.SetActive(false);
+            if (draggable.TryGetComponent(out IDropEffect dropEffect))
+            {
+                dropEffect.OnDropEffect();
+            }
+
+            draggable.transform.localScale = _originalScale;
+        });
     }
 
     void OnHoverAnim(Transform target, float multiplier)

@@ -1,5 +1,5 @@
 {
-    "name": "DragInputAsset",
+    "name": "InputAsset",
     "maps": [
         {
             "name": "Drag",
@@ -66,6 +66,45 @@
                     "processors": "",
                     "groups": "",
                     "action": "CurrPos",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "Click",
+            "id": "266d417a-c697-400c-b358-e056076b2721",
+            "actions": [
+                {
+                    "name": "PrimaryClick",
+                    "type": "Button",
+                    "id": "c5862309-a605-429c-88ac-1d742cbc232e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Tap",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "701b9737-d85c-493d-911c-2e122982c677",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PrimaryClick",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "31baee15-0744-4314-84d2-d23d2c7b2dde",
+                    "path": "<Touchscreen>/primaryTouch/tap",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PrimaryClick",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

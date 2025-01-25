@@ -1,24 +1,37 @@
+using PrimeTween;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Draggable : MonoBehaviour
 {
+    [SerializeField] bool _pinStartPosition = true;
+    [SerializeField] float _moveDuration = 0.3f;
+    [SerializeField] Ease _ease = Ease.OutBack;
+
     private DropZone _dropZone;
-    private Vector2 _currPos => DragInputReader.CurrPos;
+    private Vector2 _currPos => InputReader.CurrPos;
     private Vector3 _offset;
 
+    private Vector3 _startPosition;
+    private Rigidbody2D _rigidbody;
+
     private bool _isDragging;
-    private bool _isMouseOn
-    {
-        get
-        {
-            Vector2 worldPos = Camera.main.ScreenToWorldPoint(_currPos);
-            RaycastHit2D hit = Physics2D.Raycast(worldPos, Vector2.zero);
-            return hit && hit.collider.gameObject == gameObject;
-        }
-    }
+    private bool _isMouseOn { get => InputReader.IsMouseOn(gameObject); }
 
     #region DraggingFunctions
+
+    public void SetStartPosition(Vector3 position)
+    {
+        if (!_pinStartPosition) return;
+        _startPosition = position;
+    }
+
+    public void ReturnToStartPosition()
+    {
+        if (!_pinStartPosition) return;
+        Sequence.Create()
+                .Chain(Tween.RigidbodyMovePosition(_rigidbody, endValue: _startPosition, _moveDuration, _ease));
+    }
 
     private void StartDrag(InputAction.CallbackContext context)
     {
@@ -36,7 +49,19 @@ public class Draggable : MonoBehaviour
         if (!_isDragging) return;
 
         _isDragging = false;
-        _dropZone?.OnDrop(this);
+        
+        if (_dropZone)
+        {
+            _dropZone.OnDrop(this);
+            Debug.Log($"End dragging {gameObject.name}");
+            return;
+        }
+
+        if (_pinStartPosition)
+        {
+            ReturnToStartPosition();
+        }
+
         Debug.Log($"End dragging {gameObject.name}");
     }
 
@@ -51,17 +76,26 @@ public class Draggable : MonoBehaviour
 
     private void OnEnable()
     {
-        DragInputReader.OnStartDrag.AddListener(StartDrag);
-        DragInputReader.OnEndDrag.AddListener(EndDrag);
+        InputReader.OnStartDrag.AddListener(StartDrag);
+        InputReader.OnEndDrag.AddListener(EndDrag);
     }
 
     private void OnDisable()
     {
-        DragInputReader.OnStartDrag.RemoveListener(StartDrag);
-        DragInputReader.OnEndDrag.RemoveListener(EndDrag);
+        InputReader.OnStartDrag.RemoveListener(StartDrag);
+        InputReader.OnEndDrag.RemoveListener(EndDrag);
     }
 
     #endregion
+
+    private void Awake()
+    {
+        if (_pinStartPosition)
+        {
+            _startPosition = transform.position;
+            _rigidbody = GetComponent<Rigidbody2D>();
+        }
+    }
 
     void OnTriggerEnter2D(Collider2D other)
     {

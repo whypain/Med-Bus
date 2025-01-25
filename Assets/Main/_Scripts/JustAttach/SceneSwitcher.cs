@@ -11,4 +11,13 @@ public class SceneSwitcher : MonoBehaviour
         if (sceneToLoad != null)
             SceneManager.LoadScene(sceneToLoad.name);
     }
+
+    public void ExitButton()
+    {
+        if (SceneManager.GetActiveScene().buildIndex == 0)
+            Application.Quit();
+
+        else
+            SceneManager.LoadScene(0);
+    }
 }

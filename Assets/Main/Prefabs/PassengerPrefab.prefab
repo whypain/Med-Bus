@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8045698128020139178}
   - component: {fileID: 75835862904415780}
   - component: {fileID: 8674905201551953161}
+  - component: {fileID: 6426035634951021162}
   m_Layer: 0
   m_Name: PassengerPrefab
   m_TagString: Untagged
@@ -78,7 +79,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 10
+  m_SortingOrder: 20
   m_Sprite: {fileID: 21300000, guid: d9baaeb5f6c56f7419b21cd696c19439, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -102,7 +103,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ae973b6d17688e4dba3d56fdd911de5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  WaitingSpot:
+    transform: {fileID: 0}
+    isOccupied: 0
   Details: {fileID: 11400000, guid: 7a3d85aec310e1b4daac501b5ec43b12, type: 2}
+  _draggable: {fileID: 75835862904415780}
 --- !u!114 &75835862904415780
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -115,6 +120,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d8feddec59ffd642b31d933aceba442, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _pinStartPosition: 1
+  _moveDuration: 0.3
+  _ease: 27
 --- !u!70 &8674905201551953161
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -152,3 +160,30 @@ CapsuleCollider2D:
   m_Offset: {x: -0.68, y: 0}
   m_Size: {x: 4.21, y: 9.73}
   m_Direction: 0
+--- !u!50 &6426035634951021162
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2844046397701285365}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0

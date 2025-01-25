@@ -10,8 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 65290391807460e42bef9ca23abdde4f, type: 3}
-  m_Name: Passenger1
+  m_Name: Depressed 1
   m_EditorClassIdentifier: 
   DialogueImage: {fileID: 21300000, guid: d9baaeb5f6c56f7419b21cd696c19439, type: 3}
   PassengerSprite: {fileID: 21300000, guid: d9baaeb5f6c56f7419b21cd696c19439, type: 3}
-  Illness: ANXIETY
+  Illness: {fileID: 11400000, guid: 60551c3b064e16a4a95b386cbc77a73d, type: 2}
+  Dialogue: Why am I even doing this? Nothing matters anyway.

@@ -12,6 +12,9 @@ public class PassengerFactory : ScriptableObject
 
     Queue<PassengerSO> _passengerQueue;
 
+    public bool HasPassenger() => _passengerQueue.Count > 0;
+    public int PassengerCount => _passengerList.Count;
+
     void OnEnable()
     {
         _passengerQueue = new Queue<PassengerSO>(_passengerList);
@@ -42,4 +45,5 @@ public class PassengerFactory : ScriptableObject
         var details = _passengerQueue.Dequeue();
         return CreatePassenger(details);
     }
+
 }

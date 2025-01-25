@@ -6,6 +6,7 @@ public class PassengerSO : ScriptableObject
 {
     public Sprite DialogueImage; //TODO: Update when we have different expressions
     public Sprite PassengerSprite;
-    public string Illness;
+    public IllnessFlag Illness;
+    public string Dialogue;
 
 }

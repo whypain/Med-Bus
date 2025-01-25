@@ -1,9 +1,47 @@
 using NaughtyAttributes;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
-public class Passenger : MonoBehaviour
+public class Passenger : MonoBehaviour, IDropEffect
 {
     // just a passenger
+    [ShowNativeProperty] public string Illness => Details?.Illness.Name;
+
+    [HideInInspector] public PassengerManager.SpawnPoint WaitingSpot;
+
     public PassengerSO Details;
-    [ShowNativeProperty] public string Illness => Details?.Illness; 
+
+    [SerializeField] Draggable _draggable;
+
+    bool _isMouseOn { get => InputReader.IsMouseOn(gameObject); }
+
+
+    void OnEnable()
+    {
+        InputReader.OnClick.AddListener(Talk);
+    }
+
+    void OnDisable()
+    {
+        InputReader.OnClick.RemoveListener(Talk);
+    }
+
+    void Talk(InputAction.CallbackContext context)
+    {
+        if (!_isMouseOn) return;
+
+        DialogueUI.Instance.Show(Details.Dialogue, Details.DialogueImage);
+    }
+
+    public void OnDropEffect()
+    {
+        PassengerManager.Instance.RemoveWaitingPassenger(this);
+        gameObject.SetActive(false);
+    }
+
+    public void ReturnToStartPosition()
+    {
+        WaitingSpot.isOccupied = true;
+        _draggable.ReturnToStartPosition();
+    }
 }
