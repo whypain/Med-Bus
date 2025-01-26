@@ -4,12 +4,11 @@ using UnityEngine.SceneManagement;
 
 public class SceneSwitcher : MonoBehaviour
 {
-    [SerializeField] SceneAsset sceneToLoad;
+    [SerializeField] int sceneToLoad;
 
     public void LoadScene()
     {
-        if (sceneToLoad != null)
-            SceneManager.LoadScene(sceneToLoad.name);
+        SceneManager.LoadScene(sceneToLoad);
     }
 
     public void ExitButton()

@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class StartTrigger : MonoBehaviour
 {
-    [SerializeField] SceneAsset sceneToLoad;
+    [SerializeField] int sceneToLoad;
     [SerializeField] InputAction triggerAction;
 
     bool isTriggered = false;
@@ -38,11 +38,8 @@ public class StartTrigger : MonoBehaviour
         void LoadScene()
         {
             // Load Scene
-            if (sceneToLoad != null)
-            {
-                Debug.Log("Loading Scene: " + sceneToLoad.name);
-                SceneManager.LoadScene(sceneToLoad.name);
-            }
+            Debug.Log("Loading Scene: " + sceneToLoad);
+            SceneManager.LoadScene(sceneToLoad);
         }
     }
     public void Disable() => OnDisable();
