@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65290391807460e42bef9ca23abdde4f, type: 3}
   m_Name: Bipolar 2
   m_EditorClassIdentifier: 
-  DialogueImage: {fileID: 21300000, guid: 7cc28bb55edabcc41b71e9ae25fc8fcc, type: 3}
-  PassengerSprite: {fileID: 21300000, guid: 7cc28bb55edabcc41b71e9ae25fc8fcc, type: 3}
+  DialogueImage: {fileID: 21300000, guid: 611eeb2f533f02b44bf6587954c744e2, type: 3}
+  PassengerSprite: {fileID: 21300000, guid: 611eeb2f533f02b44bf6587954c744e2, type: 3}
+  PassengerHeldSprite: {fileID: 21300000, guid: 9f835b53c18e96546b31132b80c77b40, type: 3}
   Illness: {fileID: 11400000, guid: f1bf2719d40253443981f94590024f5a, type: 2}
   Dialogue: My cat passed ;( Oh Ice cream! I love ice creams!

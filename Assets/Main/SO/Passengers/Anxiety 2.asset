@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65290391807460e42bef9ca23abdde4f, type: 3}
   m_Name: Anxiety 2
   m_EditorClassIdentifier: 
-  DialogueImage: {fileID: 21300000, guid: 7cc28bb55edabcc41b71e9ae25fc8fcc, type: 3}
-  PassengerSprite: {fileID: 21300000, guid: 7cc28bb55edabcc41b71e9ae25fc8fcc, type: 3}
+  DialogueImage: {fileID: 21300000, guid: 039b5065bbd6a9d4c8a63e608227b6e4, type: 3}
+  PassengerSprite: {fileID: 21300000, guid: 039b5065bbd6a9d4c8a63e608227b6e4, type: 3}
+  PassengerHeldSprite: {fileID: 21300000, guid: b93107dfff23bd046948fdd87fb72c21, type: 3}
   Illness: {fileID: 11400000, guid: 2642f577cd721a34980f73692860a309, type: 2}
   Dialogue: '*shaking* what should i do.... my presentation....'

@@ -15,7 +15,7 @@ public class Draggable : MonoBehaviour
     private Vector3 _startPosition;
     private Rigidbody2D _rigidbody;
 
-    private bool _isDragging;
+    public bool IsDragging;
     private bool _isMouseOn { get => InputReader.IsMouseOn(gameObject); }
 
     #region DraggingFunctions
@@ -40,15 +40,15 @@ public class Draggable : MonoBehaviour
         _offset = Camera.main.ScreenToWorldPoint(_currPos) - transform.position;
         _offset.z = 0f;
 
-        _isDragging = true;
+        IsDragging = true;
         Debug.Log($"Start dragging {gameObject.name}");
     }
 
     private void EndDrag(InputAction.CallbackContext _)
     {
-        if (!_isDragging) return;
+        if (!IsDragging) return;
 
-        _isDragging = false;
+        IsDragging = false;
         
         if (_dropZone)
         {
@@ -67,7 +67,7 @@ public class Draggable : MonoBehaviour
 
     private void Update()
     {
-        if (!_isDragging) return;
+        if (!IsDragging) return;
         
 
         Vector2 worldPos = Camera.main.ScreenToWorldPoint(_currPos);

@@ -867,6 +867,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b5387c2e8baba046a35da9aa23e17b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _duration: 0.5
+  _ease: 1
   playOnStart: 1
   canvasGroup: {fileID: 1487539076}
   fadeType: 0
@@ -1170,7 +1172,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 472639f0220b2124fb0b24f42d036061, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneToLoad: {fileID: 102900000, guid: 27acf211c2e1d7843a670122bf506897, type: 3}
+  sceneToLoad: 2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

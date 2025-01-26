@@ -14,7 +14,24 @@ public class Passenger : MonoBehaviour, IDropEffect
     [SerializeField] Draggable _draggable;
 
     bool _isMouseOn { get => InputReader.IsMouseOn(gameObject); }
+    SpriteRenderer _spriteRenderer;
 
+    void Awake()
+    {
+        _spriteRenderer = GetComponent<SpriteRenderer>();
+    }
+
+    void Update()
+    {
+        if (_draggable.IsDragging)
+        {
+            _spriteRenderer.sprite = Details.PassengerHeldSprite;
+        }
+        else if (transform.position == WaitingSpot.transform.position)
+        {
+            _spriteRenderer.sprite = Details.PassengerSprite;
+        }
+    }
 
     void OnEnable()
     {
