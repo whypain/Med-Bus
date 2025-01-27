@@ -40,7 +40,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 223.11, y: 76.369995}
+  m_AnchoredPosition: {x: 223.10999, y: 76.369995}
   m_SizeDelta: {x: 403.66, y: 107.36}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7417996488054932081
@@ -656,7 +656,7 @@ MonoBehaviour:
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 800, y: 600}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.521
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -710,8 +710,6 @@ MonoBehaviour:
   playOnStart: 0
   canvasGroup: {fileID: 7627162117710163023}
   fadeType: 1
-  ease: 27
-  duration: 2
 --- !u!225 &7627162117710163023
 CanvasGroup:
   m_ObjectHideFlags: 0

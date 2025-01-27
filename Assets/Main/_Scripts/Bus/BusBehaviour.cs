@@ -6,7 +6,7 @@ public class BusBehaviour : MonoBehaviour
 
     void OnBusArrive() 
     {
-        _busFlag.ShowFlagBriefly();
+        _busFlag.ShowFlag();
     }
 
     void OnBusDeparted() 

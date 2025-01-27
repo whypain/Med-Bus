@@ -6,8 +6,6 @@ public class FadeCanvasGroup : AnimationScript
 {
     [SerializeField] CanvasGroup canvasGroup;
     [SerializeField] FadeType fadeType;
-    [SerializeField] Ease ease = Ease.OutBack;
-    [SerializeField] float duration = 3f;
 
     public override void PlayDefaultAnim(Action callback)
     {
@@ -21,19 +19,13 @@ public class FadeCanvasGroup : AnimationScript
         {
             case FadeType.FadeIn:
                 return Sequence.Create()
-                    .Chain(Tween.Alpha(canvasGroup, 0, 1, duration, ease));
+                    .Chain(Tween.Alpha(canvasGroup, 0, 1, _duration, _ease));
             case FadeType.FadeOut:
                 return Sequence.Create()
-                    .Chain(Tween.Alpha(canvasGroup, 1, 0, duration, ease));
+                    .Chain(Tween.Alpha(canvasGroup, 1, 0, _duration, _ease));
             default:
                 return Sequence.Create()
-                    .Chain(Tween.Alpha(canvasGroup, canvasGroup.alpha, 1, duration, ease));   
+                    .Chain(Tween.Alpha(canvasGroup, canvasGroup.alpha, 1, _duration, _ease));   
         }
-    }
-
-    public enum FadeType
-    {
-        FadeIn,
-        FadeOut
     }
 }

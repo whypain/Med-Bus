@@ -21,4 +21,10 @@ public abstract class AnimationScript : MonoBehaviour
 
     public abstract void PlayDefaultAnim(Action callback = null);
     public virtual void PlayOnDiffTarget(Transform target, Action callback = null) { }
+
+    public enum FadeType
+    {
+        FadeIn,
+        FadeOut
+    }
 }

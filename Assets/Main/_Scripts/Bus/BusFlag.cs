@@ -1,12 +1,13 @@
 using NaughtyAttributes;
 using PrimeTween;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public partial class BusFlag : MonoBehaviour
 {
     [SerializeField] IllnessFlag[] _flags;
-    [SerializeField] Image _flagRenderer;
+    [SerializeField] SpriteRenderer _flagRenderer;
 
     [SerializeField, Foldout("Animations")] float _showDuration = 3f;
     [SerializeField, Foldout("Animations")] float _animDuration = 0.3f;
@@ -15,14 +16,11 @@ public partial class BusFlag : MonoBehaviour
     [SerializeField, Foldout("Animations")] Ease _fadeEase = Ease.OutBack;
 
     IllnessFlag _currentFlag;
-    RectTransform _flagRectTransform;
 
     bool _isShowingFlag => _flagRenderer.enabled;
 
     void Awake()
     {
-        _flagRectTransform = _flagRenderer.GetComponent<RectTransform>();
-
         _flagRenderer.enabled = false;
     }
 
@@ -31,6 +29,7 @@ public partial class BusFlag : MonoBehaviour
         return _flags[Random.Range(0, _flags.Length)];
     }
 
+    [Button]
     public void HideFlag()
     {
         if (!_isShowingFlag) return;
@@ -41,7 +40,7 @@ public partial class BusFlag : MonoBehaviour
     }
 
     [Button]
-    public void ShowFlagBriefly()
+    public void ShowFlag()
     {
         if (_isShowingFlag) return;
 
@@ -50,7 +49,7 @@ public partial class BusFlag : MonoBehaviour
         _flagRenderer.enabled = true;
 
         Sequence.Create()
-            .Group(Tween.UIAnchoredPositionY(_flagRectTransform, 
+            .Group(Tween.LocalPositionY(_flagRenderer.transform, 
                 startValue: -_moveDistance, endValue: 0, _animDuration, _moveEase))
             .Group(Tween.Alpha(_flagRenderer, startValue: 0, endValue: 1, _animDuration, _fadeEase));
         
