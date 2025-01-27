@@ -19,6 +19,12 @@ public class Passenger : MonoBehaviour, IDropEffect
     void Awake()
     {
         _spriteRenderer = GetComponent<SpriteRenderer>();
+
+        if (WaitingSpot == null || WaitingSpot.transform == null)
+        {
+            Debug.Log("Waiting spot is null, creating new one");
+            WaitingSpot = new PassengerManager.SpawnPoint(transform);
+        }
     }
 
     void Update()

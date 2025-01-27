@@ -23,6 +23,12 @@ public class PassengerManager : Singleton<PassengerManager>
         public Vector3 position => transform.position;
 
         [ReadOnly] public bool isOccupied;
+
+        public SpawnPoint(Transform spawnTrans)
+        {
+            this.transform = spawnTrans;
+            isOccupied = false;
+        }
     }
 
     SpawnPoint GetFreeSpot()

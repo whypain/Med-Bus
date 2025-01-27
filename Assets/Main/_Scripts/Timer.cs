@@ -66,6 +66,6 @@ public class Timer : MonoBehaviour
         }
 
         _timerTextBox.text = $"TIME {FormatTime()}";
-        _endTimerTextBox.text = $"TIME LEFT {FormatTime()}";
+        _endTimerTextBox?.SetText($"TIME LEFT {FormatTime()}");
     }
 }
