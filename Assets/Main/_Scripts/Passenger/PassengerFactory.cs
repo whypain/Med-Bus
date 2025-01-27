@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using NaughtyAttributes;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -17,7 +16,13 @@ public class PassengerFactory : ScriptableObject
 
     void OnEnable()
     {
+        InitializeQueue();
+    }
+
+    public void InitializeQueue()
+    {
         _passengerQueue = new Queue<PassengerSO>(_passengerList);
+        _passengerQueue = _passengerQueue.Shuffle();
         Debug.LogFormat($"<color=green><b>Passenger Queue Count: {_passengerQueue.Count}</b></color>");
     }
     

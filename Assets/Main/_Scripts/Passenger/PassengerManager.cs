@@ -6,7 +6,7 @@ public class PassengerManager : Singleton<PassengerManager>
     [SerializeField] PassengerFactory _factory;
     public int AllPassengerCount => _factory.PassengerCount;
     public bool HasPassenger() => _factory.HasPassenger();
-    
+
     [Header("Spawn Settings")]
     [SerializeField] SpawnPoint[] _spawnPoints;
 
@@ -14,10 +14,10 @@ public class PassengerManager : Singleton<PassengerManager>
     [ShowNativeProperty] int _spawnCap => _spawnPoints.Length;
     [SerializeField, ReadOnly] int _waitingPassenger;
 
-#region SpawnFunctions
+    #region SpawnFunctions
 
     [System.Serializable]
-    public class SpawnPoint 
+    public class SpawnPoint
     {
         public Transform transform;
         public Vector3 position => transform.position;
@@ -26,7 +26,7 @@ public class PassengerManager : Singleton<PassengerManager>
 
         public SpawnPoint(Transform spawnTrans)
         {
-            this.transform = spawnTrans;
+            transform = spawnTrans;
             isOccupied = false;
         }
     }
@@ -116,12 +116,19 @@ public class PassengerManager : Singleton<PassengerManager>
         SpawnNewPassengers(GetFreeSpotCount());
     }
 
-#endregion
+    #endregion
 
-    void Start()
+    void Awake()
     {
         _waitingPassenger = 0;
+
+        if (_factory.PassengerCount < AllPassengerCount)
+        {
+            _factory.InitializeQueue();
+        }
+
         SpawnNewPassengers(_spawnCap);
+
     }
 
     public void RemoveWaitingPassenger(Passenger passenger)
