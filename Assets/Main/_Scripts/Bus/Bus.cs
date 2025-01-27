@@ -130,7 +130,7 @@ public class Bus : Singleton<Bus>
 
     void OnClick(InputAction.CallbackContext context)
     {
-        if (_isMouseOn && IsInteractable) 
+        if (_isMouseOn && IsInteractable && !DialogueUI.Instance.WasShowing) 
             BusGo();
     }
 

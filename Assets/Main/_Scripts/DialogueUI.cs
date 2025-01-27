@@ -4,6 +4,7 @@ using TMPro;
 using NaughtyAttributes;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using System.Collections;
 
 public class DialogueUI : Singleton<DialogueUI>
 {
@@ -14,14 +15,18 @@ public class DialogueUI : Singleton<DialogueUI>
     [Header("References")]
     [SerializeField] TMP_Text _textBox;
     [SerializeField] Image _personRenderer;
-    [SerializeField] RectTransform _grouper;
+    [SerializeField] RectTransform _container;
 
-    bool _isShowing => _personRenderer.enabled;
-    CanvasGroup _grouperCanvasGroup;
+    public bool WasShowing;
+    bool _isShowing;
+    bool _onCooldown;
+    CanvasGroup _containerCanvasGroup;
+    Vector3 _originalPosition;
 
     void Awake()
     {
-        _grouperCanvasGroup = _grouper.GetComponent<CanvasGroup>();
+        _containerCanvasGroup = _container.GetComponent<CanvasGroup>();
+        _originalPosition = _container.anchoredPosition;
 
         Hide();
     }
@@ -36,15 +41,26 @@ public class DialogueUI : Singleton<DialogueUI>
         InputReader.OnClick.RemoveListener(Hide);
     }
 
+    IEnumerator InteractCooldown()
+    {
+        _onCooldown = true;
+        yield return new WaitForSeconds(0.3f);
+        _onCooldown = false;
+    }
+
     [Button("Show")]
     void ShowDebug() => Show("Hello, World!", default);
 
     public void Show(string text, Sprite personSprite)
     {
-        if (_isShowing)
+        if (_isShowing || _onCooldown)
             return;
+        
+        _isShowing = true;
+        WasShowing = true;
+        StartCoroutine(InteractCooldown());
 
-        _grouper.anchoredPosition = _grouper.anchoredPosition.With(y: _grouper.anchoredPosition.y - _moveDistance);
+        _container.anchoredPosition = _container.anchoredPosition.With(y: _container.anchoredPosition.y - _moveDistance);
 
         // show the dialogue ui
         _personRenderer.enabled = false;
@@ -58,9 +74,9 @@ public class DialogueUI : Singleton<DialogueUI>
 
         // animation stuff
         Sequence.Create()
-            .Group(Tween.UIAnchoredPositionY(_grouper,
-                startValue: _grouper.anchoredPosition.y, endValue: _grouper.anchoredPosition.y + _moveDistance, duration: _duration, ease: _ease))
-            .Group(Tween.Alpha(_grouperCanvasGroup, 0, 1, _duration, _ease));
+            .Group(Tween.UIAnchoredPositionY(_container,
+                startValue: _container.anchoredPosition.y, endValue: _originalPosition.y, duration: _duration, ease: _ease))
+            .Group(Tween.Alpha(_containerCanvasGroup, 0, 1, _duration, _ease));
     }
 
     [Button("Hide")]
@@ -68,21 +84,25 @@ public class DialogueUI : Singleton<DialogueUI>
 
     void Hide(InputAction.CallbackContext _ = default)
     {
-        if (!_isShowing)
+        if (!_isShowing || _onCooldown)
             return;
+
+        _isShowing = false;
+        StartCoroutine(InteractCooldown());
 
         // animation stuff
         Sequence.Create()
-            .Group(Tween.UIAnchoredPositionY(_grouper,
-                startValue: _grouper.anchoredPosition.y, endValue: _grouper.anchoredPosition.y - _moveDistance, duration: _duration, ease: _ease))
-            .Group(Tween.Alpha(_grouperCanvasGroup, 1, 0, _duration, _ease))
+            .Group(Tween.UIAnchoredPositionY(_container,
+                startValue: _originalPosition.y, endValue: _container.anchoredPosition.y - _moveDistance, duration: _duration, ease: _ease))
+            .Group(Tween.Alpha(_containerCanvasGroup, 1, 0, _duration, _ease))
             .OnComplete(() =>
             {
                 _personRenderer.enabled = false;
                 _textBox.transform.parent.gameObject.SetActive(false);
-                _grouper.anchoredPosition = _grouper.anchoredPosition.With(y: _grouper.anchoredPosition.y + _moveDistance);
+                _container.anchoredPosition = _container.anchoredPosition.With(y: _container.anchoredPosition.y + _moveDistance);
+
+                WasShowing = false;
             });
 
-        
     }
 }
