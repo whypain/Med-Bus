@@ -7,7 +7,7 @@ public class BusSeats : MonoBehaviour
 {
     [SerializeField] Button[] _heads;
     [SerializeField, ReadOnly] List<Passenger> _passengers = new List<Passenger>();
-    
+
     public List<Passenger> Passengers => _passengers;
 
     void Awake()
@@ -34,6 +34,7 @@ public class BusSeats : MonoBehaviour
 
         Button button = _heads[_passengers.Count - 1];
         button.onClick.AddOneTimeListener(() => RemovePassenger(passenger));
+        // TODO: headIcon.image.sprite = passenger.HeadIcon;
         button.interactable = true;
     }
 
@@ -42,10 +43,23 @@ public class BusSeats : MonoBehaviour
         if (_passengers.Contains(passenger))
         {
             _passengers.Remove(passenger);
-            _heads[_passengers.Count].interactable = false;
+            ArrangeButtonOrder();
 
             passenger.gameObject.SetActive(true);
             passenger.ReturnToStartPosition();
+        }
+    }
+
+    void ArrangeButtonOrder()
+    {
+        foreach (Button head in _heads)
+        {
+            if (head.interactable == false) 
+            {
+                head.transform.SetAsLastSibling();
+                _heads = transform.GetComponentsInChildren<Button>();
+                return;
+            }
         }
     }
 
@@ -54,6 +68,8 @@ public class BusSeats : MonoBehaviour
         foreach (var head in _heads)
         {
             head.interactable = false;
+            head.onClick.RemoveAllListeners();
+            head.onClick.AddListener(() => head.interactable = false);
         }
     }
 

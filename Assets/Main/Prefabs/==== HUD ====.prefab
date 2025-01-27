@@ -692,6 +692,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _isEnableOnGameOver: 0
+  _gameObject: {fileID: 0}
   _animationScript: {fileID: 1047310275268057782}
 --- !u!114 &1047310275268057782
 MonoBehaviour:
