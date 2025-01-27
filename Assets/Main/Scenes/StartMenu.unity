@@ -623,8 +623,6 @@ MonoBehaviour:
   playOnStart: 0
   canvasGroup: {fileID: 1487539076}
   fadeType: 1
-  ease: 15
-  duration: 1
 --- !u!114 &711394402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -856,10 +854,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 628952451}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -274, y: 176}
-  m_SizeDelta: {x: 191.8361, y: 54.9303}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 120.1, y: -44.4}
+  m_SizeDelta: {x: 191.8361, y: 54.930298}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &944290264
 MonoBehaviour:
@@ -952,7 +950,7 @@ MonoBehaviour:
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 800, y: 600}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.22
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -1060,8 +1058,6 @@ MonoBehaviour:
   playOnStart: 1
   canvasGroup: {fileID: 1487539076}
   fadeType: 0
-  ease: 27
-  duration: 2
 --- !u!225 &1487539076
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -1477,6 +1473,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4760843339811661529, guid: d15b2178ae8d8344d92dbf3362a25ea7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -40.94165
+      objectReference: {fileID: 0}
     - target: {fileID: 6279272548714961371, guid: d15b2178ae8d8344d92dbf3362a25ea7, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -1557,9 +1557,41 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7050085316597191518, guid: d15b2178ae8d8344d92dbf3362a25ea7, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7050085316597191518, guid: d15b2178ae8d8344d92dbf3362a25ea7, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7050085316597191518, guid: d15b2178ae8d8344d92dbf3362a25ea7, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7050085316597191518, guid: d15b2178ae8d8344d92dbf3362a25ea7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7900436135421786957, guid: d15b2178ae8d8344d92dbf3362a25ea7, type: 3}
       propertyPath: m_Name
       value: TaskbarCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 9125544339207184469, guid: d15b2178ae8d8344d92dbf3362a25ea7, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9125544339207184469, guid: d15b2178ae8d8344d92dbf3362a25ea7, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9125544339207184469, guid: d15b2178ae8d8344d92dbf3362a25ea7, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9125544339207184469, guid: d15b2178ae8d8344d92dbf3362a25ea7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
