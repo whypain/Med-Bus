@@ -1,7 +1,6 @@
 using NaughtyAttributes;
 using PrimeTween;
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public partial class BusFlag : MonoBehaviour

@@ -13,6 +13,11 @@ public class FadeCanvasGroup : AnimationScript
             .OnComplete(callback ?? (() => Debug.Log("Animation Complete")));
     }
 
+    public override void PlayOnDiffTarget(Transform target, Action callback)
+    {
+        PlayDefaultAnim(callback);
+    }
+
     Sequence GetAnimSequence(FadeType fadeType) 
     {
         switch (fadeType)

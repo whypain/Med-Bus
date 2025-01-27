@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using NaughtyAttributes;
 using PrimeTween;
 using UnityEngine;
 using UnityEngine.Events;
@@ -53,5 +54,11 @@ public class GameManager : Singleton<GameManager>
     void OnDisable()
     {
         Bus.Instance.OnBusCalled.RemoveListener(OnBusCalled);
+    }
+
+    [Button]
+    public void GameOver()
+    {
+        OnGameOver?.Invoke();
     }
 }

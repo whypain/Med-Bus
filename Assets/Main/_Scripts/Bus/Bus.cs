@@ -16,9 +16,19 @@ public class Bus : Singleton<Bus>
     public UnityEvent OnBusMove = new UnityEvent();
 
     SpriteRenderer _sprite;
-    BoxCollider2D _collider;
+
     int _sortingOrder;
     bool _isMouseOn => InputReader.IsMouseOn(_sprite.gameObject);
+    bool _isInteractable;
+    [ShowNativeProperty] public bool IsInteractable 
+    { 
+        get => _isInteractable;
+        private set 
+        {
+            _isInteractable = value;
+            Debug.LogFormat($"<color=cyan><b>Bus is interactable: {value}</b></color>");
+        }
+    }
 
     [SerializeField, Foldout("References")] BusSeats _busSeats;
     [SerializeField, Foldout("References")] BusFlag _busFlag;
@@ -49,16 +59,18 @@ public class Bus : Singleton<Bus>
     #region Animation Functions
     void MoveBus(float startPos, float endPos, Action callback = null)
     {
+        if (ScoreSystem.Instance.IsGameOver()) return;
+
         OnBusMove?.Invoke();
 
-        _collider.enabled = false;
+        IsInteractable = false;
         _sprite.sortingOrder = _sortingOrder + 20;
 
         Tween.LocalPositionX(_busTransform,
             startValue: startPos, endValue: endPos, ease: _ease, duration: _duration)
             .OnComplete(() =>
             {
-                _collider.enabled = true;
+                IsInteractable = true;
                 _sprite.sortingOrder = _sortingOrder;
 
                 if (endPos == _standbyPos.x) OnBusArrive?.Invoke();
@@ -69,9 +81,7 @@ public class Bus : Singleton<Bus>
 
     [Button("Call Bus")]
     public void CallBus()
-    {
-        if (ScoreSystem.Instance.IsGameOver()) return;
-        
+    {        
         OnBusCalled?.Invoke();
         MoveBus(_startTrans.localPosition.x, _standbyPos.x);
     }
@@ -94,7 +104,6 @@ public class Bus : Singleton<Bus>
     void Awake()
     {
         _sprite = _busTransform.GetComponent<SpriteRenderer>();
-        _collider = _sprite.GetComponentInChildren<BoxCollider2D>();
 
         _standbyPos = _busTransform.localPosition;
         _sortingOrder = _sprite.sortingOrder;
@@ -121,8 +130,8 @@ public class Bus : Singleton<Bus>
 
     void OnClick(InputAction.CallbackContext context)
     {
-        if (!_isMouseOn) return;
-        BusGo();
+        if (_isMouseOn && IsInteractable) 
+            BusGo();
     }
 
 }
