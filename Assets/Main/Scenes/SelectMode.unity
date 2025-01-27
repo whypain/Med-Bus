@@ -200,10 +200,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 628952451}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -274, y: 176.00002}
-  m_SizeDelta: {x: 191.8361, y: 54.9}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 126, y: -35.999985}
+  m_SizeDelta: {x: 191.8361, y: 54.899994}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &179242954
 MonoBehaviour:
@@ -499,8 +499,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -27.8}
-  m_SizeDelta: {x: 606.3, y: 284.88}
+  m_AnchoredPosition: {x: 0, y: -27.800003}
+  m_SizeDelta: {x: 606.3, y: 222.88}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &575759920
 MonoBehaviour:
@@ -872,8 +872,6 @@ MonoBehaviour:
   playOnStart: 1
   canvasGroup: {fileID: 1487539076}
   fadeType: 0
-  ease: 27
-  duration: 2
 --- !u!225 &1487539076
 CanvasGroup:
   m_ObjectHideFlags: 0
