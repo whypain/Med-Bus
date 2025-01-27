@@ -82,7 +82,5 @@ public class DialogueUI : Singleton<DialogueUI>
                 _textBox.transform.parent.gameObject.SetActive(false);
                 _grouper.anchoredPosition = _grouper.anchoredPosition.With(y: _grouper.anchoredPosition.y + _moveDistance);
             });
-
-        
     }
 }
