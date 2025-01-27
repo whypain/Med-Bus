@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public static class QueueExtension
@@ -14,6 +15,18 @@ public static class QueueExtension
             array[randomIndex] = temp;
         }
 
-        return new Queue<T>(array);
+        Queue<T> newQueue = new Queue<T>(array);
+
+        Debug.LogFormat(@$"
+        <color=red><b>Old Queue: {queue.ToDisplayString()}</b></color>
+        <color=green><b>New Queue: {newQueue.ToDisplayString()}</b></color>");
+
+        queue = newQueue;
+        return queue;
+    }
+
+    public static string ToDisplayString<T>(this Queue<T> queue)
+    {
+        return string.Join(", \n", queue.ToArray());
     }
 }
