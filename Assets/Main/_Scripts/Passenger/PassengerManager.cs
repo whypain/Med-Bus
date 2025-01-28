@@ -4,7 +4,7 @@ using UnityEngine;
 public class PassengerManager : Singleton<PassengerManager>
 {
     [SerializeField] PassengerFactory _factory;
-    public int AllPassengerCount => _factory.PassengerCount;
+    public int AllPassengerCount => _factory.AllPassengerCount;
     public bool HasPassenger() => _factory.HasPassenger();
 
     [Header("Spawn Settings")]
@@ -88,14 +88,17 @@ public class PassengerManager : Singleton<PassengerManager>
         passenger.GetComponent<Draggable>().SetStartPosition(spawn.position);
         passenger.WaitingSpot = spawn;
 
+        Debug.Log("Successfully Spawned New Passenger");
+
         return passenger;
     }
 
     void SpawnNewPassengers(int count)
     {
+        Debug.Log("Spawn New Passengers");
         if (count <= 0)
         {
-            Debug.LogWarning("No passengers to spawn");
+            Debug.LogWarning("No free spots for passengers to spawn");
             return;
         }
 
@@ -122,13 +125,11 @@ public class PassengerManager : Singleton<PassengerManager>
     {
         _waitingPassenger = 0;
 
-        if (_factory.PassengerCount < AllPassengerCount)
+        if (_factory.CurrentPassengerCount < AllPassengerCount)
         {
+            Debug.Log("Initialize queue");
             _factory.InitializeQueue();
         }
-
-        SpawnNewPassengers(_spawnCap);
-
     }
 
     public void RemoveWaitingPassenger(Passenger passenger)

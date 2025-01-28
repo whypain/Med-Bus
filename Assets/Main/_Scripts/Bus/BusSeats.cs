@@ -75,6 +75,7 @@ public class BusSeats : MonoBehaviour
 
     public void Clear()
     {
+        _passengers.ForEach(p => Destroy(p));
         _passengers.Clear();
         ResetButtons();
     }

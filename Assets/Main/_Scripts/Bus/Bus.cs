@@ -15,11 +15,12 @@ public class Bus : Singleton<Bus>
     public UnityEvent OnBusDeparted = new UnityEvent();
     public UnityEvent OnBusMove = new UnityEvent();
 
-    SpriteRenderer _sprite;
+    [SerializeField] SpriteRenderer _sprite;
 
     int _sortingOrder;
     bool _isMouseOn => InputReader.IsMouseOn(_sprite.gameObject);
     bool _isInteractable;
+
     [ShowNativeProperty] public bool IsInteractable 
     { 
         get => _isInteractable;
@@ -66,14 +67,15 @@ public class Bus : Singleton<Bus>
         IsInteractable = false;
         _sprite.sortingOrder = _sortingOrder + 20;
 
-        Tween.LocalPositionX(_busTransform,
-            startValue: startPos, endValue: endPos, ease: _ease, duration: _duration)
-            .OnComplete(() =>
+        Sequence.Create()
+            .Chain(Tween.LocalPositionX(_busTransform,
+                startValue: startPos, endValue: endPos, ease: _ease, duration: _duration))
+            .ChainCallback(() =>
             {
                 IsInteractable = true;
                 _sprite.sortingOrder = _sortingOrder;
 
-                if (endPos == _standbyPos.x) OnBusArrive?.Invoke();
+                if (startPos == _startTrans.localPosition.x) OnBusArrive?.Invoke();
 
                 callback?.Invoke();
             });
@@ -103,8 +105,6 @@ public class Bus : Singleton<Bus>
 
     void Awake()
     {
-        _sprite = _busTransform.GetComponent<SpriteRenderer>();
-
         _standbyPos = _busTransform.localPosition;
         _sortingOrder = _sprite.sortingOrder;
 
@@ -134,4 +134,8 @@ public class Bus : Singleton<Bus>
             BusGo();
     }
 
+    [Button] void DebugBusCalled() => OnBusCalled?.Invoke();
+    [Button] void DebugBusArrive() => OnBusArrive?.Invoke();
+    [Button] void DebugBusDeparted() => OnBusDeparted?.Invoke();
+    [Button] void DebugBusMove() => OnBusMove?.Invoke();
 }

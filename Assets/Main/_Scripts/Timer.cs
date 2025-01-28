@@ -12,16 +12,6 @@ public class Timer : MonoBehaviour
 
     bool _timeEnded;
 
-    void OnEnable()
-    {
-        GameManager.Instance.OnGameOver.AddListener(StopTimer);
-    }
-
-    void OnDisable()
-    {
-        GameManager.Instance.OnGameOver.RemoveListener(StopTimer);
-    }
-
     public string FormatTime()
     {
         int minutes = Mathf.FloorToInt(_timeRemaining / 60);
@@ -43,10 +33,10 @@ public class Timer : MonoBehaviour
 
     void OnTimerEnd()
     {
-        GameManager.Instance.OnGameOver?.Invoke();
+        GameManager.Instance.OnGameOver.Invoke();
     }
 
-    void StopTimer()
+    public void StopTimer()
     {
         _timeEnded = true;
     }

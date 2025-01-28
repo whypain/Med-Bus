@@ -816,10 +816,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _duration: 0.5
-  _ease: 1
+  _ease: 22
   playOnStart: 1
   canvasGroup: {fileID: 840148049}
-  ease: 21
   fadeInDuration: 0.3
   fadeOutDuration: 0.5
 --- !u!224 &944290263 stripped
@@ -1483,9 +1482,41 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7050085316597191518, guid: d15b2178ae8d8344d92dbf3362a25ea7, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7050085316597191518, guid: d15b2178ae8d8344d92dbf3362a25ea7, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7050085316597191518, guid: d15b2178ae8d8344d92dbf3362a25ea7, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7050085316597191518, guid: d15b2178ae8d8344d92dbf3362a25ea7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7900436135421786957, guid: d15b2178ae8d8344d92dbf3362a25ea7, type: 3}
       propertyPath: m_Name
       value: TaskbarCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 9125544339207184469, guid: d15b2178ae8d8344d92dbf3362a25ea7, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9125544339207184469, guid: d15b2178ae8d8344d92dbf3362a25ea7, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9125544339207184469, guid: d15b2178ae8d8344d92dbf3362a25ea7, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9125544339207184469, guid: d15b2178ae8d8344d92dbf3362a25ea7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

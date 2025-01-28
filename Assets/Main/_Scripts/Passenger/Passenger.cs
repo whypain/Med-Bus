@@ -16,7 +16,7 @@ public class Passenger : MonoBehaviour, IDropEffect
     bool _isMouseOn { get => InputReader.IsMouseOn(gameObject); }
     SpriteRenderer _spriteRenderer;
 
-    void Awake()
+    void Start()
     {
         _spriteRenderer = GetComponent<SpriteRenderer>();
 

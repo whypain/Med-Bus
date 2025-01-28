@@ -6,17 +6,7 @@ public class ToggleOnGameOver : MonoBehaviour
     [SerializeField] GameObject _gameObject;
     [SerializeField] AnimationScript _animationScript;
 
-    void OnEnable()
-    {
-        GameManager.Instance.OnGameOver.AddListener(OnGameOver);
-    }
-
-    void OnDisable()
-    {
-        GameManager.Instance.OnGameOver.RemoveListener(OnGameOver);
-    }
-
-    void OnGameOver()
+    public void OnGameOver()
     {
         Debug.Log(typeof(ToggleOnGameOver) + " On " + gameObject.name);
 

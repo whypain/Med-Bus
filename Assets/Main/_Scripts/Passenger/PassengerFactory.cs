@@ -12,7 +12,8 @@ public class PassengerFactory : ScriptableObject
     Queue<PassengerSO> _passengerQueue;
 
     public bool HasPassenger() => _passengerQueue.Count > 0;
-    public int PassengerCount => _passengerList.Count;
+    public int AllPassengerCount => _passengerList.Count;
+    public int CurrentPassengerCount => _passengerQueue.Count;
 
     void OnEnable()
     {

@@ -15,7 +15,7 @@ public class GameManager : Singleton<GameManager>
         PrimeTweenConfig.warnTweenOnDisabledTarget = false;
     }
     
-    void OnBusCalled()
+    public void OnBusCalled()
     {
         List<Passenger> passengers = Bus.Instance.BusSeats.Passengers ?? new List<Passenger>();
         if (passengers.Count == 0)
@@ -28,12 +28,6 @@ public class GameManager : Singleton<GameManager>
 
         Bus.Instance.BusSeats.Clear();
 
-        // kill passengers that are in the bus
-        foreach (var passenger in passengers)
-        {
-            Destroy(passenger.gameObject);
-        }
-
         // check if the game is over
         if (ScoreSystem.Instance.IsGameOver())
         {
@@ -41,19 +35,6 @@ public class GameManager : Singleton<GameManager>
             OnGameOver?.Invoke();
             return;
         }
-
-        // spawn new passenger
-        PassengerManager.Instance.SpawnNewPassengersToFill();
-    }
-
-    void OnEnable()
-    {
-        Bus.Instance.OnBusCalled.AddListener(OnBusCalled);
-    }
-
-    void OnDisable()
-    {
-        Bus.Instance.OnBusCalled.RemoveListener(OnBusCalled);
     }
 
     [Button]
