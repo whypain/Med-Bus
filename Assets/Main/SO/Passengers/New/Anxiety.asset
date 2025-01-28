@@ -13,11 +13,14 @@ MonoBehaviour:
   m_Name: Anxiety
   m_EditorClassIdentifier: 
   Illness: {fileID: 11400000, guid: 2642f577cd721a34980f73692860a309, type: 2}
-  IdleSprites:
-  - {fileID: 21300000, guid: 5d7878ed894661a4dbf7700ecea983fc, type: 3}
-  - {fileID: 21300000, guid: 039b5065bbd6a9d4c8a63e608227b6e4, type: 3}
-  - {fileID: 21300000, guid: 05a4c50f06201744db556134b092ed44, type: 3}
-  HeldSprites:
-  - {fileID: 21300000, guid: 7b4ddebf9e54e184e94a8e75b375a352, type: 3}
-  - {fileID: 21300000, guid: b93107dfff23bd046948fdd87fb72c21, type: 3}
-  - {fileID: 21300000, guid: e749608365d26a642b517a51eace79f7, type: 3}
+  Sprites:
+  - Idle: {fileID: 21300000, guid: 5d7878ed894661a4dbf7700ecea983fc, type: 3}
+    Held: {fileID: 21300000, guid: 7b4ddebf9e54e184e94a8e75b375a352, type: 3}
+  - Idle: {fileID: 21300000, guid: 039b5065bbd6a9d4c8a63e608227b6e4, type: 3}
+    Held: {fileID: 21300000, guid: b93107dfff23bd046948fdd87fb72c21, type: 3}
+  - Idle: {fileID: 21300000, guid: 05a4c50f06201744db556134b092ed44, type: 3}
+    Held: {fileID: 21300000, guid: e749608365d26a642b517a51eace79f7, type: 3}
+  Dialogues:
+  - H..How- Wha- What's this? What am I supposed to do?!
+  - '*shaking* what should i do.... my presentation....'
+  - Am I really ready for this?? What if I'm not!!??

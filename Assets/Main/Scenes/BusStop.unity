@@ -1342,7 +1342,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a70e5ce5e07b2a54fa54caa167afb426, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _factory: {fileID: 11400000, guid: 7cd78ff474cb00644b9b0db53c965336, type: 2}
+  _factory: {fileID: 11400000, guid: da8378e35b77deb499ad74a31e57d032, type: 2}
   _spawnPoints:
   - transform: {fileID: 46269563}
     isOccupied: 0
