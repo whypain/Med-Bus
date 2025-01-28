@@ -28,7 +28,7 @@ public class ScoreSystem : Singleton<ScoreSystem>
     {
         foreach (var passenger in passengersInBus)
         {
-            _score += busFlag.Is(passenger.Details.Illness) ? 1 : 0;
+            _score += busFlag.Is(passenger.Illness) ? 1 : 0;
         }
 
         _totalSubmit += passengersInBus.Count;

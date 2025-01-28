@@ -5,11 +5,14 @@ using UnityEngine.InputSystem;
 public class Passenger : MonoBehaviour, IDropEffect
 {
     // just a passenger
-    [ShowNativeProperty] public string Illness => Details?.Illness.Name;
-
     [HideInInspector] public PassengerManager.SpawnPoint WaitingSpot;
 
-    public PassengerSO Details;
+    public Sprite DialogueImage; //TODO: Update when we have different expressions
+    public Sprite IdleSprite;
+    public Sprite HeldSprite;
+
+    public IllnessFlag Illness;
+    public string Dialogue;
 
     [SerializeField] Draggable _draggable;
 
@@ -31,11 +34,11 @@ public class Passenger : MonoBehaviour, IDropEffect
     {
         if (_draggable.IsDragging)
         {
-            _spriteRenderer.sprite = Details.PassengerHeldSprite;
+            _spriteRenderer.sprite = HeldSprite;
         }
         else if (transform.position == WaitingSpot.transform.position)
         {
-            _spriteRenderer.sprite = Details.PassengerSprite;
+            _spriteRenderer.sprite = IdleSprite;
         }
     }
 
@@ -54,7 +57,9 @@ public class Passenger : MonoBehaviour, IDropEffect
         if (!_isMouseOn) return;
 
         AudioManager.Instance.PlayClickSFX();
-        DialogueUI.Instance.Show(Details.Dialogue, Details.DialogueImage);
+
+        DialogueImage = IdleSprite; // TODO: Update when we have different expressions
+        DialogueUI.Instance.Show(Dialogue, DialogueImage);
     }
 
     public void OnDropEffect()
