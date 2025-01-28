@@ -24,7 +24,7 @@ public class ScoreSystem : Singleton<ScoreSystem>
         _endTotalSubmitTextBox.text = $"{_totalSubmit}/{PassengerManager.Instance.AllPassengerCount}";
     }
 
-    public void EvaluateScoreAndSubmission(List<Passenger> passengersInBus, BusFlag busFlag)
+    public void EvaluateScoreAndSubmission(List<Passenger> passengersInBus, BusBehaviour busFlag)
     {
         foreach (var passenger in passengersInBus)
         {

@@ -30,7 +30,7 @@ public class GameManager : Singleton<GameManager>
             return;
         }
         // use score system to eval the score
-        ScoreSystem.Instance.EvaluateScoreAndSubmission(passengers, Bus.Instance.Flag);
+        ScoreSystem.Instance.EvaluateScoreAndSubmission(passengers, Bus.Instance.Behaviour);
 
         Bus.Instance.BusSeats.Clear();
 

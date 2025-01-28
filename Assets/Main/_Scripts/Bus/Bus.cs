@@ -34,10 +34,10 @@ public class Bus : Singleton<Bus>
     }
 
     [SerializeField, Foldout("References")] BusSeats _busSeats;
-    [SerializeField, Foldout("References")] BusFlag _busFlag;
+    [SerializeField, Foldout("References")] BusBehaviour _busBehaviour;
 
     public BusSeats BusSeats => _busSeats;
-    public BusFlag Flag => _busFlag;
+    public BusBehaviour Behaviour => _busBehaviour;
     public BusState State { get; private set; }
 
     #region Animation Variables
