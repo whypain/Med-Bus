@@ -1,7 +1,6 @@
 using NaughtyAttributes;
 using PrimeTween;
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public partial class BusFlag : MonoBehaviour
@@ -17,7 +16,7 @@ public partial class BusFlag : MonoBehaviour
 
     IllnessFlag _currentFlag;
 
-    bool _isShowingFlag => _flagRenderer.enabled;
+    bool _isShowingFlag;
 
     void Awake()
     {
@@ -33,6 +32,7 @@ public partial class BusFlag : MonoBehaviour
     public void HideFlag()
     {
         if (!_isShowingFlag) return;
+        _isShowingFlag = false;
 
         Sequence.Create()
             .Chain(Tween.Alpha(_flagRenderer, startValue: 1, endValue: 0, _animDuration, _fadeEase))
@@ -43,6 +43,7 @@ public partial class BusFlag : MonoBehaviour
     public void ShowFlag()
     {
         if (_isShowingFlag) return;
+        _isShowingFlag = true;
 
         _currentFlag = GetRandomFlag();
         _flagRenderer.sprite = _currentFlag.Sprite;
@@ -64,16 +65,6 @@ public partial class BusFlag : MonoBehaviour
     public bool Is(IllnessFlag flag)
     {
         return _currentFlag == flag;
-    }
-
-    void OnEnable()
-    {
-        Bus.Instance.OnBusMove.AddListener(HideFlag);
-    }
-
-    void OnDisable()
-    {
-        Bus.Instance.OnBusMove.RemoveListener(HideFlag);
     }
 }
 

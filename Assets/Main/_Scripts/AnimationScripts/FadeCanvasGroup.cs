@@ -7,25 +7,21 @@ public class FadeCanvasGroup : AnimationScript
     [SerializeField] CanvasGroup canvasGroup;
     [SerializeField] FadeType fadeType;
 
-    public override void PlayDefaultAnim(Action callback)
+    public override void PlayDefaultAnim(Action callback = null)
     {
-        GetAnimSequence(fadeType)
-            .OnComplete(callback ?? (() => Debug.Log("Animation Complete")));
+        if (callback != null) 
+        {
+            Tween.Alpha(canvasGroup, fadeType == FadeType.FadeIn ? 0 : 1, fadeType == FadeType.FadeIn ? 1 : 0, _duration, _ease)
+                .OnComplete(callback);
+        }
+        else
+        {
+            Tween.Alpha(canvasGroup, fadeType == FadeType.FadeIn ? 0 : 1, fadeType == FadeType.FadeIn ? 1 : 0, _duration, _ease);
+        }
     }
 
-    Sequence GetAnimSequence(FadeType fadeType) 
+    public override void PlayOnDiffTarget(Transform target, Action callback)
     {
-        switch (fadeType)
-        {
-            case FadeType.FadeIn:
-                return Sequence.Create()
-                    .Chain(Tween.Alpha(canvasGroup, 0, 1, _duration, _ease));
-            case FadeType.FadeOut:
-                return Sequence.Create()
-                    .Chain(Tween.Alpha(canvasGroup, 1, 0, _duration, _ease));
-            default:
-                return Sequence.Create()
-                    .Chain(Tween.Alpha(canvasGroup, canvasGroup.alpha, 1, _duration, _ease));   
-        }
+        PlayDefaultAnim(callback);
     }
 }

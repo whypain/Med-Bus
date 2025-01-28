@@ -15,16 +15,30 @@ public class Bus : Singleton<Bus>
     public UnityEvent OnBusDeparted = new UnityEvent();
     public UnityEvent OnBusMove = new UnityEvent();
 
-    SpriteRenderer _sprite;
-    BoxCollider2D _collider;
+    [SerializeField] SpriteRenderer _sprite;
+    [SerializeField] AudioClip _busCome;
+    [SerializeField] AudioClip _busGo;
+
     int _sortingOrder;
     bool _isMouseOn => InputReader.IsMouseOn(_sprite.gameObject);
+    bool _isInteractable;
+    
+    public bool IsInteractable
+    {
+        get => _isInteractable;
+        private set
+        {
+            _isInteractable = value;
+            Debug.LogFormat($"<color=cyan><b>Bus is interactable: {value}</b></color>");
+        }
+    }
 
     [SerializeField, Foldout("References")] BusSeats _busSeats;
     [SerializeField, Foldout("References")] BusFlag _busFlag;
 
     public BusSeats BusSeats => _busSeats;
     public BusFlag Flag => _busFlag;
+    public BusState State { get; private set; }
 
     #region Animation Variables
     [SerializeField, Foldout("Animations")]
@@ -49,19 +63,28 @@ public class Bus : Singleton<Bus>
     #region Animation Functions
     void MoveBus(float startPos, float endPos, Action callback = null)
     {
+        if (ScoreSystem.Instance.IsGameOver()) return;
+
         OnBusMove?.Invoke();
 
-        _collider.enabled = false;
+        IsInteractable = State == BusState.Called;
         _sprite.sortingOrder = _sortingOrder + 20;
 
-        Tween.LocalPositionX(_busTransform,
-            startValue: startPos, endValue: endPos, ease: _ease, duration: _duration)
-            .OnComplete(() =>
+        AudioManager.Instance.PlaySFX(State == BusState.Called ? _busCome : _busGo);
+
+        Sequence.Create()
+            .Chain(Tween.LocalPositionX(_busTransform,
+                startValue: startPos, endValue: endPos, ease: _ease, duration: _duration))
+            .ChainCallback(() =>
             {
-                _collider.enabled = true;
+                IsInteractable = true;
                 _sprite.sortingOrder = _sortingOrder;
 
-                if (endPos == _standbyPos.x) OnBusArrive?.Invoke();
+                if (startPos == _startTrans.localPosition.x)
+                {
+                    OnBusArrive?.Invoke();
+                    State = BusState.Arrived;
+                }
 
                 callback?.Invoke();
             });
@@ -70,9 +93,8 @@ public class Bus : Singleton<Bus>
     [Button("Call Bus")]
     public void CallBus()
     {
-        if (ScoreSystem.Instance.IsGameOver()) return;
-        
         OnBusCalled?.Invoke();
+        State = BusState.Called;
         MoveBus(_startTrans.localPosition.x, _standbyPos.x);
     }
 
@@ -80,6 +102,7 @@ public class Bus : Singleton<Bus>
     public void BusGo()
     {
         OnBusDeparted?.Invoke();
+        State = BusState.Departed;
         MoveBus(_standbyPos.x, _endTrans.localPosition.x, () => CallBus());
     }
 
@@ -93,9 +116,6 @@ public class Bus : Singleton<Bus>
 
     void Awake()
     {
-        _sprite = _busTransform.GetComponent<SpriteRenderer>();
-        _collider = _sprite.GetComponentInChildren<BoxCollider2D>();
-
         _standbyPos = _busTransform.localPosition;
         _sortingOrder = _sprite.sortingOrder;
 
@@ -121,8 +141,12 @@ public class Bus : Singleton<Bus>
 
     void OnClick(InputAction.CallbackContext context)
     {
-        if (!_isMouseOn) return;
-        BusGo();
+        if (_isMouseOn && State == BusState.Arrived && !DialogueUI.Instance.WasShowing)
+            BusGo();
     }
 
+    [Button] void DebugBusCalled() => OnBusCalled?.Invoke();
+    [Button] void DebugBusArrive() => OnBusArrive?.Invoke();
+    [Button] void DebugBusDeparted() => OnBusDeparted?.Invoke();
+    [Button] void DebugBusMove() => OnBusMove?.Invoke();
 }

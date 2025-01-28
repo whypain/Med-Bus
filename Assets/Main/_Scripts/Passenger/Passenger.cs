@@ -16,9 +16,15 @@ public class Passenger : MonoBehaviour, IDropEffect
     bool _isMouseOn { get => InputReader.IsMouseOn(gameObject); }
     SpriteRenderer _spriteRenderer;
 
-    void Awake()
+    void Start()
     {
         _spriteRenderer = GetComponent<SpriteRenderer>();
+
+        if (WaitingSpot == null || WaitingSpot.transform == null)
+        {
+            Debug.Log("Waiting spot is null, creating new one");
+            WaitingSpot = new PassengerManager.SpawnPoint(transform);
+        }
     }
 
     void Update()
@@ -47,6 +53,7 @@ public class Passenger : MonoBehaviour, IDropEffect
     {
         if (!_isMouseOn) return;
 
+        AudioManager.Instance.PlayClickSFX();
         DialogueUI.Instance.Show(Details.Dialogue, Details.DialogueImage);
     }
 

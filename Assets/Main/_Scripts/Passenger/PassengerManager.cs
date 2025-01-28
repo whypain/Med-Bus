@@ -4,9 +4,9 @@ using UnityEngine;
 public class PassengerManager : Singleton<PassengerManager>
 {
     [SerializeField] PassengerFactory _factory;
-    public int AllPassengerCount => _factory.PassengerCount;
+    public int AllPassengerCount => _factory.AllPassengerCount;
     public bool HasPassenger() => _factory.HasPassenger();
-    
+
     [Header("Spawn Settings")]
     [SerializeField] SpawnPoint[] _spawnPoints;
 
@@ -14,15 +14,21 @@ public class PassengerManager : Singleton<PassengerManager>
     [ShowNativeProperty] int _spawnCap => _spawnPoints.Length;
     [SerializeField, ReadOnly] int _waitingPassenger;
 
-#region SpawnFunctions
+    #region SpawnFunctions
 
     [System.Serializable]
-    public class SpawnPoint 
+    public class SpawnPoint
     {
         public Transform transform;
         public Vector3 position => transform.position;
 
         [ReadOnly] public bool isOccupied;
+
+        public SpawnPoint(Transform spawnTrans)
+        {
+            transform = spawnTrans;
+            isOccupied = false;
+        }
     }
 
     SpawnPoint GetFreeSpot()
@@ -82,14 +88,17 @@ public class PassengerManager : Singleton<PassengerManager>
         passenger.GetComponent<Draggable>().SetStartPosition(spawn.position);
         passenger.WaitingSpot = spawn;
 
+        Debug.Log("Successfully Spawned New Passenger");
+
         return passenger;
     }
 
     void SpawnNewPassengers(int count)
     {
+        Debug.Log("Spawn New Passengers");
         if (count <= 0)
         {
-            Debug.LogWarning("No passengers to spawn");
+            Debug.LogWarning("No free spots for passengers to spawn");
             return;
         }
 
@@ -110,12 +119,17 @@ public class PassengerManager : Singleton<PassengerManager>
         SpawnNewPassengers(GetFreeSpotCount());
     }
 
-#endregion
+    #endregion
 
-    void Start()
+    void Awake()
     {
         _waitingPassenger = 0;
-        SpawnNewPassengers(_spawnCap);
+
+        if (_factory.CurrentPassengerCount < AllPassengerCount)
+        {
+            Debug.Log("Initialize queue");
+            _factory.InitializeQueue();
+        }
     }
 
     public void RemoveWaitingPassenger(Passenger passenger)

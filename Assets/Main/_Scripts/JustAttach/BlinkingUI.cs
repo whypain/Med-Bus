@@ -8,15 +8,13 @@ public class BlinkingUI : AnimationScript
     [SerializeField] CanvasGroup canvasGroup;
 
     [Header("Blinking UI")]
-    [SerializeField] Ease ease;
     [SerializeField] float fadeInDuration;
     [SerializeField] float fadeOutDuration;
 
-    public override void PlayDefaultAnim(Action callback) 
+    public override void PlayDefaultAnim(Action _) 
     {
         Sequence.Create(cycles: -1)
-            .Chain(Tween.Alpha(canvasGroup, 1, 0, fadeOutDuration, ease))
-            .Chain(Tween.Alpha(canvasGroup, 0, 1, fadeInDuration, ease))
-            .OnComplete(() => callback?.Invoke());
+            .Chain(Tween.Alpha(canvasGroup, 1, 0, fadeOutDuration, _ease))
+            .Chain(Tween.Alpha(canvasGroup, 0, 1, fadeInDuration, _ease));
     }
 }

@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public static class VectorExtension 
@@ -15,19 +14,23 @@ public static class VectorExtension
     }
 }
 
-public static class QueueExtension
+public static class ArrayExtension
 {
-    public static Queue<T> Shuffle<T>(this Queue<T> queue)
+    public static T[] Shuffle<T>(this T[] array)
     {
-        var array = queue.ToArray();
         for (int i = 0; i < array.Length; i++)
         {
-            var temp = array[i];
-            int randomIndex = Random.Range(i, array.Length);
-            array[i] = array[randomIndex];
-            array[randomIndex] = temp;
+            int randomIndex = Random.Range(0, array.Length);
+            T temp = array[randomIndex];
+            array[randomIndex] = array[i];
+            array[i] = temp;
         }
 
-        return new Queue<T>(array);
+        return array;
+    }
+
+    public static string ToDisplayString<T>(this T[] array, string separator)
+    {
+        return string.Join(separator, array);
     }
 }

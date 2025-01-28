@@ -12,6 +12,18 @@ public class ScoreSystem : Singleton<ScoreSystem>
     int _score = 0;
     int _totalSubmit = 0;
 
+    void Start()
+    {
+        _score = 0;
+        _totalSubmit = 0;
+
+        _scoreTextBox.text = $"{_score}/{PassengerManager.Instance.AllPassengerCount}";
+        _totalSubmitTextBox.text = $"{_totalSubmit}/{PassengerManager.Instance.AllPassengerCount}";
+
+        _endScoreTextBox.text = $"{_score}/{PassengerManager.Instance.AllPassengerCount}";
+        _endTotalSubmitTextBox.text = $"{_totalSubmit}/{PassengerManager.Instance.AllPassengerCount}";
+    }
+
     public void EvaluateScoreAndSubmission(List<Passenger> passengersInBus, BusFlag busFlag)
     {
         foreach (var passenger in passengersInBus)
@@ -26,6 +38,11 @@ public class ScoreSystem : Singleton<ScoreSystem>
 
         _endScoreTextBox.text = $"{_score}/{PassengerManager.Instance.AllPassengerCount}";
         _endTotalSubmitTextBox.text = $"{_totalSubmit}/{PassengerManager.Instance.AllPassengerCount}";
+
+        foreach (var passenger in passengersInBus)
+        {
+            Destroy(passenger.gameObject);
+        }
     }
 
     public bool IsGameOver()

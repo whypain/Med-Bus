@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using NaughtyAttributes;
 using PrimeTween;
 using UnityEngine;
 using UnityEngine.Events;
@@ -13,8 +14,14 @@ public class GameManager : Singleton<GameManager>
         PrimeTweenConfig.warnEndValueEqualsCurrent = false;
         PrimeTweenConfig.warnTweenOnDisabledTarget = false;
     }
+
+    void Start()
+    {
+        AudioManager.Instance.PlayMainAudio(AudioManager.Instance.Bgm, true);
+        AudioManager.Instance.PlayAmbientAudio(AudioManager.Instance.Ambient, true);
+    }
     
-    void OnBusCalled()
+    public void OnBusCalled()
     {
         List<Passenger> passengers = Bus.Instance.BusSeats.Passengers ?? new List<Passenger>();
         if (passengers.Count == 0)
@@ -27,31 +34,19 @@ public class GameManager : Singleton<GameManager>
 
         Bus.Instance.BusSeats.Clear();
 
-        // kill passengers that are in the bus
-        foreach (var passenger in passengers)
-        {
-            Destroy(passenger.gameObject);
-        }
-
         // check if the game is over
         if (ScoreSystem.Instance.IsGameOver())
         {
-            Debug.Log("Game Over");
-            OnGameOver?.Invoke();
+            GameOver();
             return;
         }
-
-        // spawn new passenger
-        PassengerManager.Instance.SpawnNewPassengersToFill();
     }
 
-    void OnEnable()
+    [Button]
+    public void GameOver()
     {
-        Bus.Instance.OnBusCalled.AddListener(OnBusCalled);
-    }
-
-    void OnDisable()
-    {
-        Bus.Instance.OnBusCalled.RemoveListener(OnBusCalled);
+        Debug.Log("Game Over");
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.GameOverSound);
+        OnGameOver?.Invoke();
     }
 }
