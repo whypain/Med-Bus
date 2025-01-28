@@ -33,12 +33,12 @@ public class DialogueUI : Singleton<DialogueUI>
 
     void OnEnable()
     {
-        InputReader.OnClick.AddListener(Hide);
+        InputReader.OnPressDown.AddListener(Hide);
     }
 
     void OnDisable()
     {
-        InputReader.OnClick.RemoveListener(Hide);
+        InputReader.OnPressDown.RemoveListener(Hide);
     }
 
     IEnumerator InteractCooldown()

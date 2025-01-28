@@ -7,11 +7,13 @@ public class InputReader : MonoBehaviour
     public static UnityEvent<InputAction.CallbackContext> OnStartDrag = new UnityEvent<InputAction.CallbackContext>();
     public static UnityEvent<InputAction.CallbackContext> OnEndDrag = new UnityEvent<InputAction.CallbackContext>();
     public static UnityEvent<InputAction.CallbackContext> OnClick = new UnityEvent<InputAction.CallbackContext>();
+    public static UnityEvent<InputAction.CallbackContext> OnPressDown = new UnityEvent<InputAction.CallbackContext>();
     public static Vector2 CurrPos;
 
     [SerializeField] InputActionReference _startDragAction;
     [SerializeField] InputActionReference _screenPos;
     [SerializeField] InputActionReference _clickAction;
+    [SerializeField] InputActionReference _pressDownAction;
 
     private void OnEnable()
     {
@@ -24,6 +26,9 @@ public class InputReader : MonoBehaviour
 
         _clickAction.action.Enable();
         _clickAction.action.performed += OnClick.Invoke;
+
+        _pressDownAction.action.Enable();
+        _pressDownAction.action.performed += OnPressDown.Invoke;
 
         GameManager.Instance.OnGameOver.AddListener(() => gameObject.SetActive(false));
     }
@@ -39,6 +44,9 @@ public class InputReader : MonoBehaviour
 
         _clickAction.action.Disable();
         _clickAction.action.performed -= OnClick.Invoke;
+
+        _pressDownAction.action.Disable();
+        _pressDownAction.action.performed -= OnPressDown.Invoke;
 
         GameManager.Instance.OnGameOver.RemoveListener(() => gameObject.SetActive(false));
     }

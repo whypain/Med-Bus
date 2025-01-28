@@ -977,6 +977,7 @@ MonoBehaviour:
   _startDragAction: {fileID: -5165915230331367688, guid: 407d1604dd0ab9541b7d2016a8552fcf, type: 3}
   _screenPos: {fileID: 6084895084717340655, guid: 407d1604dd0ab9541b7d2016a8552fcf, type: 3}
   _clickAction: {fileID: 6181903240667684918, guid: 407d1604dd0ab9541b7d2016a8552fcf, type: 3}
+  _pressDownAction: {fileID: 2063552976018535263, guid: 407d1604dd0ab9541b7d2016a8552fcf, type: 3}
 --- !u!4 &815254628
 Transform:
   m_ObjectHideFlags: 0
@@ -1558,7 +1559,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1394731729}
   - component: {fileID: 1394731728}
-  - component: {fileID: 1394731730}
   m_Layer: 0
   m_Name: Bus
   m_TagString: Untagged
@@ -1666,18 +1666,6 @@ Transform:
   - {fileID: 1970259138}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1394731730
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1394731727}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: abedfa9cef2651740a449a8a683e88eb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1405917444
 GameObject:
   m_ObjectHideFlags: 0
@@ -2213,7 +2201,7 @@ Transform:
   m_GameObject: {fileID: 1622151119}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.29, y: 0, z: 0}
+  m_LocalPosition: {x: -0.36, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
