@@ -16,6 +16,8 @@ public class Bus : Singleton<Bus>
     public UnityEvent OnBusMove = new UnityEvent();
 
     [SerializeField] SpriteRenderer _sprite;
+    [SerializeField] AudioClip _busCome;
+    [SerializeField] AudioClip _busGo;
 
     int _sortingOrder;
     bool _isMouseOn => InputReader.IsMouseOn(_sprite.gameObject);
@@ -67,6 +69,8 @@ public class Bus : Singleton<Bus>
 
         IsInteractable = State == BusState.Called;
         _sprite.sortingOrder = _sortingOrder + 20;
+
+        AudioManager.Instance.PlaySFX(State == BusState.Called ? _busCome : _busGo);
 
         Sequence.Create()
             .Chain(Tween.LocalPositionX(_busTransform,

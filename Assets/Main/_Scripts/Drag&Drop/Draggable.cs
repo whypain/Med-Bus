@@ -37,6 +37,8 @@ public class Draggable : MonoBehaviour
     {
         if (!_isMouseOn) return;
 
+        AudioManager.Instance.PlayClickSFX();
+
         _offset = Camera.main.ScreenToWorldPoint(_currPos) - transform.position;
         _offset.z = 0f;
 
@@ -68,7 +70,6 @@ public class Draggable : MonoBehaviour
     private void Update()
     {
         if (!IsDragging) return;
-        
 
         Vector2 worldPos = Camera.main.ScreenToWorldPoint(_currPos);
         transform.position = new Vector3(worldPos.x, worldPos.y, transform.position.z) - _offset;

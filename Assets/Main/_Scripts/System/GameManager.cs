@@ -14,6 +14,12 @@ public class GameManager : Singleton<GameManager>
         PrimeTweenConfig.warnEndValueEqualsCurrent = false;
         PrimeTweenConfig.warnTweenOnDisabledTarget = false;
     }
+
+    void Start()
+    {
+        AudioManager.Instance.PlayMainAudio(AudioManager.Instance.Bgm, true);
+        AudioManager.Instance.PlayAmbientAudio(AudioManager.Instance.Ambient, true);
+    }
     
     public void OnBusCalled()
     {
@@ -31,8 +37,7 @@ public class GameManager : Singleton<GameManager>
         // check if the game is over
         if (ScoreSystem.Instance.IsGameOver())
         {
-            Debug.Log("Game Over");
-            OnGameOver?.Invoke();
+            GameOver();
             return;
         }
     }
@@ -40,6 +45,8 @@ public class GameManager : Singleton<GameManager>
     [Button]
     public void GameOver()
     {
+        Debug.Log("Game Over");
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.GameOverSound);
         OnGameOver?.Invoke();
     }
 }

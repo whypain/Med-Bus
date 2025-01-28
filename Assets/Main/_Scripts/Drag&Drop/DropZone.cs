@@ -28,6 +28,8 @@ public class DropZone : MonoBehaviour, IDropZone
     public virtual void OnDrop(Draggable draggable)
     {
         Debug.Log($"Dropped {draggable.name} on {name}");
+        AudioManager.Instance.PlayClickSFX();
+
         _dropAnimation.PlayOnDiffTarget(draggable.transform, () =>
         {
             draggable.gameObject.SetActive(false);

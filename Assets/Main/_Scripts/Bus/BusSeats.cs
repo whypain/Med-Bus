@@ -70,6 +70,7 @@ public class BusSeats : MonoBehaviour
             head.interactable = false;
             head.onClick.RemoveAllListeners();
             head.onClick.AddListener(() => head.interactable = false);
+            head.onClick.AddListener(AudioManager.Instance.PlayClickSFX);
         }
     }
 

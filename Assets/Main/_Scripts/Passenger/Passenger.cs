@@ -53,6 +53,7 @@ public class Passenger : MonoBehaviour, IDropEffect
     {
         if (!_isMouseOn) return;
 
+        AudioManager.Instance.PlayClickSFX();
         DialogueUI.Instance.Show(Details.Dialogue, Details.DialogueImage);
     }
 
