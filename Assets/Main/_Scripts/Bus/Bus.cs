@@ -20,11 +20,11 @@ public class Bus : Singleton<Bus>
     int _sortingOrder;
     bool _isMouseOn => InputReader.IsMouseOn(_sprite.gameObject);
     bool _isInteractable;
-
-    [ShowNativeProperty] public bool IsInteractable 
-    { 
+    
+    public bool IsInteractable
+    {
         get => _isInteractable;
-        private set 
+        private set
         {
             _isInteractable = value;
             Debug.LogFormat($"<color=cyan><b>Bus is interactable: {value}</b></color>");
@@ -36,6 +36,7 @@ public class Bus : Singleton<Bus>
 
     public BusSeats BusSeats => _busSeats;
     public BusFlag Flag => _busFlag;
+    public BusState State { get; private set; }
 
     #region Animation Variables
     [SerializeField, Foldout("Animations")]
@@ -64,7 +65,7 @@ public class Bus : Singleton<Bus>
 
         OnBusMove?.Invoke();
 
-        IsInteractable = false;
+        IsInteractable = State == BusState.Called;
         _sprite.sortingOrder = _sortingOrder + 20;
 
         Sequence.Create()
@@ -75,7 +76,11 @@ public class Bus : Singleton<Bus>
                 IsInteractable = true;
                 _sprite.sortingOrder = _sortingOrder;
 
-                if (startPos == _startTrans.localPosition.x) OnBusArrive?.Invoke();
+                if (startPos == _startTrans.localPosition.x)
+                {
+                    OnBusArrive?.Invoke();
+                    State = BusState.Arrived;
+                }
 
                 callback?.Invoke();
             });
@@ -83,8 +88,9 @@ public class Bus : Singleton<Bus>
 
     [Button("Call Bus")]
     public void CallBus()
-    {        
+    {
         OnBusCalled?.Invoke();
+        State = BusState.Called;
         MoveBus(_startTrans.localPosition.x, _standbyPos.x);
     }
 
@@ -92,6 +98,7 @@ public class Bus : Singleton<Bus>
     public void BusGo()
     {
         OnBusDeparted?.Invoke();
+        State = BusState.Departed;
         MoveBus(_standbyPos.x, _endTrans.localPosition.x, () => CallBus());
     }
 
@@ -130,7 +137,7 @@ public class Bus : Singleton<Bus>
 
     void OnClick(InputAction.CallbackContext context)
     {
-        if (_isMouseOn && IsInteractable && !DialogueUI.Instance.WasShowing) 
+        if (_isMouseOn && State == BusState.Arrived && !DialogueUI.Instance.WasShowing)
             BusGo();
     }
 

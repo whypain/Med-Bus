@@ -11,6 +11,7 @@ public class DropZone : MonoBehaviour, IDropZone
     [SerializeField] Ease ease = Ease.Linear;
 
     Vector3 _originalScale;
+    public virtual bool IsInteractable { get; set; } = true;
 
     public virtual void OnHover(Draggable draggable)
     {

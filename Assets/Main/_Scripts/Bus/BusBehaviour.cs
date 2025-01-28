@@ -1,6 +1,6 @@
-using UnityEngine;
-
-public class BusBehaviour : MonoBehaviour
+public enum BusState
 {
-    
+    Called,
+    Arrived,
+    Departed,
 }

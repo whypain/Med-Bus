@@ -50,7 +50,7 @@ public class Draggable : MonoBehaviour
 
         IsDragging = false;
         
-        if (_dropZone)
+        if (_dropZone && _dropZone.IsInteractable)
         {
             _dropZone.OnDrop(this);
             Debug.Log($"End dragging {gameObject.name}");
