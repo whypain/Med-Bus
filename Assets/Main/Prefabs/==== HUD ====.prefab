@@ -569,6 +569,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f54bc818b55529344bcd4efaec5226b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _onTimerEnd:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_MethodName: GameOver
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   _time: 180
   _timerTextBox: {fileID: 1768764447709169241}
   _endTimerTextBox: {fileID: 0}

@@ -80,7 +80,7 @@ public class DialogueUI : Singleton<DialogueUI>
     }
 
     [Button("Hide")]
-    void HideDebug() => Hide();
+    public void HideDebug() => Hide();
 
     void Hide(InputAction.CallbackContext _ = default)
     {

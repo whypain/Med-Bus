@@ -1301,6 +1301,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3f834e67f2382246a8b6561655b9879, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OnGameStart:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4428813649640022740}
+        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
+        m_MethodName: OnGameStart
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnGameOver:
     m_PersistentCalls:
       m_Calls:
@@ -1331,6 +1346,18 @@ MonoBehaviour:
       - m_Target: {fileID: 842058063441824284}
         m_TargetAssemblyTypeName: Timer, Assembly-CSharp
         m_MethodName: StopTimer
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1387561816}
+        m_TargetAssemblyTypeName: DialogueUI, Assembly-CSharp
+        m_MethodName: HideDebug
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1483,6 +1510,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b036710d30ef2344bb67a8f9153ed01f, type: 3}
+--- !u!114 &1387561816 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2303661164565864741, guid: b036710d30ef2344bb67a8f9153ed01f, type: 3}
+  m_PrefabInstance: {fileID: 1387561815}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00afd6efc719eee4c8c8704b597930f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1394731727
 GameObject:
   m_ObjectHideFlags: 0
@@ -3022,6 +3060,10 @@ PrefabInstance:
       propertyPath: _endTimerTextBox
       value: 
       objectReference: {fileID: 1921392440}
+    - target: {fileID: 7364388914924549141, guid: 69724930b34483046ab1f04abe975971, type: 3}
+      propertyPath: _onTimerEnd.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1207383505}
     - target: {fileID: 8235846976365050105, guid: 69724930b34483046ab1f04abe975971, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3122,6 +3164,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2649459b519e93d4c9115010dfe92236, type: 3}
+--- !u!114 &4428813649640022740 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9032495850850370437, guid: 2649459b519e93d4c9115010dfe92236, type: 3}
+  m_PrefabInstance: {fileID: 4428813649640022739}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b76de60f8f312c42a39037516b12f8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -6,6 +6,7 @@ using UnityEngine.Events;
 
 public class GameManager : Singleton<GameManager>
 {
+    public UnityEvent OnGameStart = new UnityEvent();
     public UnityEvent OnGameOver = new UnityEvent();
 
     // Control game logic
@@ -17,8 +18,8 @@ public class GameManager : Singleton<GameManager>
 
     void Start()
     {
-        AudioManager.Instance.PlayMainAudio(AudioManager.Instance.Bgm, true);
-        AudioManager.Instance.PlayAmbientAudio(AudioManager.Instance.Ambient, true);
+        Debug.Log("Game Started");
+        OnGameStart?.Invoke();
     }
     
     public void OnBusCalled()
