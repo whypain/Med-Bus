@@ -135,6 +135,9 @@ public class PassengerManager : Singleton<PassengerManager>
     public void RemoveWaitingPassenger(Passenger passenger)
     {
         passenger.WaitingSpot.isOccupied = false;
+        _waitingPassenger--;
+
+        SpawnNewPassenger();
     }
 
 }
