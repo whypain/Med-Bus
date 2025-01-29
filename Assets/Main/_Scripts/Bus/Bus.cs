@@ -130,6 +130,7 @@ public class Bus : Singleton<Bus>
         OnBusArrive.AddListener(() => Debug.Log("Bus arrived"));
         OnBusDeparted.AddListener(() => Debug.Log("Bus departed"));
     }
+    
     void OnDisable()
     {
         InputReader.OnClick.RemoveListener(OnClick);

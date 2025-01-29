@@ -12,7 +12,11 @@ public class BusDropZone : DropZone
 
         if (draggable.TryGetComponent(out Passenger passenger))
         {
-            _busCapacity.AddPassenger(passenger);
+            if (_busCapacity.AddPassenger(passenger) == null)
+            {
+                draggable.ReturnToStartPosition();
+                return;
+            }
         }
         base.OnDrop(draggable);
     }

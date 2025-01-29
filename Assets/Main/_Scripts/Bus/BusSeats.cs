@@ -15,52 +15,27 @@ public class BusSeats : MonoBehaviour
         ResetButtons();
     }
 
-    public void AddPassenger(Passenger passenger)
+    public Passenger AddPassenger(Passenger passenger)
     {
         if (passenger == null)
         {
             Debug.LogWarningFormat("<color=yellow><b>Passenger is null!</b></color>");
-            return;
+            return null;
         }
 
         if (_passengers.Count + 1 > _heads.Length)
         {
             Debug.LogWarningFormat("<color=red><b>Bus is full!</b></color>");
-            return;
+            return null;
         }
 
         _passengers.Add(passenger);
+        _heads[_passengers.Count - 1].interactable = true;
         Debug.LogFormat($"<color=green><b>{passenger.name} added to bus</b></color>");
-
-        Button button = _heads[_passengers.Count - 1];
-        button.onClick.AddOneTimeListener(() => RemovePassenger(passenger));
-        // TODO: headIcon.image.sprite = passenger.HeadIcon;
-        button.interactable = true;
-    }
-
-    void RemovePassenger(Passenger passenger)
-    {
-        if (_passengers.Contains(passenger))
-        {
-            _passengers.Remove(passenger);
-            ArrangeButtonOrder();
-
-            passenger.gameObject.SetActive(true);
-            passenger.ReturnToStartPosition();
-        }
-    }
-
-    void ArrangeButtonOrder()
-    {
-        foreach (Button head in _heads)
-        {
-            if (head.interactable == false) 
-            {
-                head.transform.SetAsLastSibling();
-                _heads = transform.GetComponentsInChildren<Button>();
-                return;
-            }
-        }
+        
+        // use score system to eval the score
+        ScoreSystem.Instance.EvaluateScoreAndSubmission(passenger);
+        return passenger;
     }
 
     void ResetButtons()
@@ -68,9 +43,6 @@ public class BusSeats : MonoBehaviour
         foreach (var head in _heads)
         {
             head.interactable = false;
-            head.onClick.RemoveAllListeners();
-            head.onClick.AddListener(() => head.interactable = false);
-            head.onClick.AddListener(AudioManager.Instance.PlayClickSFX);
         }
     }
 

@@ -1,5 +1,4 @@
 using NaughtyAttributes;
-using PrimeTween;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -27,6 +26,11 @@ public partial class BusBehaviour : MonoBehaviour
 
         _currentSprite = newBusSprite;
         _busRenderer.sprite = _currentSprite.BusSprite;
+    }
+
+    public IllnessBusSprite GetCurrentBusType()
+    {
+        return _currentSprite;
     }
 
     public bool Is(IllnessFlag flag)

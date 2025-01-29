@@ -30,8 +30,6 @@ public class GameManager : Singleton<GameManager>
             Debug.LogWarning("No passengers in the bus");
             return;
         }
-        // use score system to eval the score
-        ScoreSystem.Instance.EvaluateScoreAndSubmission(passengers, Bus.Instance.Behaviour);
 
         Bus.Instance.BusSeats.Clear();
 
