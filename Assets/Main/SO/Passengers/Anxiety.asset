@@ -21,9 +21,9 @@ MonoBehaviour:
   - Idle: {fileID: 21300000, guid: 05a4c50f06201744db556134b092ed44, type: 3}
     Held: {fileID: 21300000, guid: e749608365d26a642b517a51eace79f7, type: 3}
   Dialogues:
-  - Text: Test 5
-    Score: 5
-  - Text: Test 1
-    Score: 1
-  - Text: Test 0
+  - Text: 
+    Score: 0
+  - Text: 
+    Score: 0
+  - Text: 
     Score: 0

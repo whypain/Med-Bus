@@ -145,8 +145,8 @@ MonoBehaviour:
 
     but i happy oh no i sad!!!'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: eff8bcfc3e192fa4cab47ea646e9df36, type: 2}
-  m_sharedMaterial: {fileID: 4142115013528514, guid: eff8bcfc3e192fa4cab47ea646e9df36, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 32376253dc37e3d4c91ae98de5b26e73, type: 2}
+  m_sharedMaterial: {fileID: 816161692800611077, guid: 32376253dc37e3d4c91ae98de5b26e73, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -208,7 +208,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 10, y: 10, z: 10, w: 10}
+  m_margin: {x: 5, y: 10, z: 5, w: 10}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -335,6 +335,7 @@ MonoBehaviour:
   _textBox: {fileID: 6635062781001076314}
   _personRenderer: {fileID: 1343307498758858589}
   _container: {fileID: 2324532584791223733}
+  WasShowing: 0
 --- !u!1 &6550392674918573816
 GameObject:
   m_ObjectHideFlags: 0
