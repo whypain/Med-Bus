@@ -1276,7 +1276,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a70e5ce5e07b2a54fa54caa167afb426, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _factory: {fileID: 11400000, guid: b78fd822baed4fe41bb69c8acf441218, type: 2}
+  _factory: {fileID: 11400000, guid: da8378e35b77deb499ad74a31e57d032, type: 2}
   _spawnPoints:
   - transform: {fileID: 46269563}
     isOccupied: 0
@@ -1421,31 +1421,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1618059548249306984, guid: b036710d30ef2344bb67a8f9153ed01f, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 3101883454691734341, guid: b036710d30ef2344bb67a8f9153ed01f, type: 3}
       propertyPath: m_Name
       value: ==== DialogueUI ====
-      objectReference: {fileID: 0}
-    - target: {fileID: 6635062781001076314, guid: b036710d30ef2344bb67a8f9153ed01f, type: 3}
-      propertyPath: m_text
-      value: "\u0E09\u0E31\u0E19\u0E23\u0E39\u0E49\u0E2A\u0E36\u0E01\u0E40\u0E2B\u0E21\u0E37\u0E2D\u0E19\u0E41\u0E02\u0E19\u0E02\u0E32\u0E2A\u0E31\u0E48\u0E19
-        \u0E15\u0E31\u0E27\u0E40\u0E01\u0E23\u0E47\u0E07\u0E44\u0E1B\u0E2B\u0E21\u0E14
-        \u0E40\u0E14\u0E34\u0E19\u0E41\u0E02\u0E47\u0E07\u0E46"
-      objectReference: {fileID: 0}
-    - target: {fileID: 6635062781001076314, guid: b036710d30ef2344bb67a8f9153ed01f, type: 3}
-      propertyPath: m_fontSize
-      value: 28.85
-      objectReference: {fileID: 0}
-    - target: {fileID: 6635062781001076314, guid: b036710d30ef2344bb67a8f9153ed01f, type: 3}
-      propertyPath: m_fontSizeMin
-      value: 25
-      objectReference: {fileID: 0}
-    - target: {fileID: 6635062781001076314, guid: b036710d30ef2344bb67a8f9153ed01f, type: 3}
-      propertyPath: m_hasFontAssetChanged
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7061977171637685293, guid: b036710d30ef2344bb67a8f9153ed01f, type: 3}
       propertyPath: m_Pivot.x
@@ -2982,6 +2960,10 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 270276945}
+    - target: {fileID: 5312070576982565411, guid: 69724930b34483046ab1f04abe975971, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -25.76001
+      objectReference: {fileID: 0}
     - target: {fileID: 5403248427669665993, guid: 69724930b34483046ab1f04abe975971, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
