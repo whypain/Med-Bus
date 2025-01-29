@@ -32,13 +32,6 @@ public class GameManager : Singleton<GameManager>
         }
 
         Bus.Instance.BusSeats.Clear();
-
-        // check if the game is over
-        if (ScoreSystem.Instance.IsGameOver())
-        {
-            GameOver();
-            return;
-        }
     }
 
     [Button]

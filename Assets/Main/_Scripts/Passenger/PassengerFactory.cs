@@ -40,6 +40,8 @@ public class PassengerFactory : ScriptableObject
         passenger.Illness = details.Illness;
         passenger.Dialogue = details.GetRandomDialogue();
 
+        ScoreSystem.Instance.AddPerfectScore(passenger.Dialogue.Score);
+
         passenger.name = $"Passenger_With_{details.Illness}";
 
         return passenger;

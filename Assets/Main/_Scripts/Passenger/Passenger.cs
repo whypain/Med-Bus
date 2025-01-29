@@ -12,7 +12,7 @@ public class Passenger : MonoBehaviour, IDropEffect
     public Sprite HeldSprite;
 
     public IllnessFlag Illness;
-    public string Dialogue;
+    public Dialogues Dialogue;
 
     [SerializeField] Draggable _draggable;
 
@@ -59,7 +59,7 @@ public class Passenger : MonoBehaviour, IDropEffect
         AudioManager.Instance.PlayClickSFX();
 
         DialogueImage = IdleSprite; // TODO: Update when we have different expressions
-        DialogueUI.Instance.Show(Dialogue, DialogueImage);
+        DialogueUI.Instance.Show(Dialogue.Text, DialogueImage);
     }
 
     public void OnDropEffect()
