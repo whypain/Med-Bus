@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Depression
   m_EditorClassIdentifier: 
   IllnessFlag: {fileID: 11400000, guid: 60551c3b064e16a4a95b386cbc77a73d, type: 2}
-  BusSprite: {fileID: 21300000, guid: 522c30d90ec94d94c8c1b3dedb7c5289, type: 3}
+  BusSprite: {fileID: 21300000, guid: 5f0704a7e7043d64cb286fb37dc5daf2, type: 3}

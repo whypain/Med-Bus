@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Schizophrenia
   m_EditorClassIdentifier: 
   IllnessFlag: {fileID: 11400000, guid: f26a86593e99e2f40aeb36ecda82a549, type: 2}
-  BusSprite: {fileID: 21300000, guid: d55997e4044f14845bb7fbd921ef2e8a, type: 3}
+  BusSprite: {fileID: 21300000, guid: da825ad86803a914e83f531dcc029a5b, type: 3}
