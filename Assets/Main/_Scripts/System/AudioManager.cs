@@ -1,0 +1,86 @@
+using UnityEngine;
+
+public class AudioManager : Singleton<AudioManager>
+{
+    private AudioSource _mainAudio;
+    private AudioSource _ambientAudio;
+    private AudioSource _oneShotAudio;
+
+    [SerializeField] AudioClip _clickSound;
+    [SerializeField] AudioClip _gameOverSound;
+    [SerializeField] AudioClip _bgm;
+    [SerializeField] AudioClip _ambient;
+
+    public AudioClip ClickSound => _clickSound;
+    public AudioClip GameOverSound => _gameOverSound;
+    public AudioClip Bgm => _bgm;
+    public AudioClip Ambient => _ambient;
+
+    public AudioSource MainAudio
+    {
+        get
+        {
+            if (_mainAudio == null)
+            {
+                _mainAudio = gameObject.AddComponent<AudioSource>();
+            }
+            return _mainAudio;
+        }
+    }
+
+    public AudioSource AmbientAudio
+    {
+        get
+        {
+            if (_ambientAudio == null)
+            {
+                _ambientAudio = gameObject.AddComponent<AudioSource>();
+            }
+            return _ambientAudio;
+        }
+    }
+
+    public AudioSource OneShotAudio
+    {
+        get
+        {
+            if (_oneShotAudio == null)
+            {
+                _oneShotAudio = gameObject.AddComponent<AudioSource>();
+            }
+            return _oneShotAudio;
+        }
+    }
+
+    public void PlayMainAudio(AudioClip clip, bool loop = true, float volume = 0.2f)
+    {
+        MainAudio.clip = clip;
+        MainAudio.loop = loop;
+        MainAudio.volume = volume;
+        MainAudio.Play();
+    }
+
+    public void PlayAmbientAudio(AudioClip clip, bool loop = true, float volume = 0.2f)
+    {
+        AmbientAudio.clip = clip;
+        AmbientAudio.loop = loop;
+        AmbientAudio.volume = volume;
+        AmbientAudio.Play();
+    }
+
+    public void PlaySFX(AudioClip clip, float volume = 0.2f)
+    {
+        OneShotAudio.PlayOneShot(clip, volume);
+    }
+
+    public void PlayClickSFX()
+    {
+        PlaySFX(ClickSound);
+    }
+
+    public void OnGameStart()
+    {
+        PlayMainAudio(Bgm);
+        PlayAmbientAudio(Ambient);
+    }
+}
