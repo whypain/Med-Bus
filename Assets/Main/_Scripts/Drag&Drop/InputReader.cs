@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class InputReader : MonoBehaviour
@@ -55,6 +56,6 @@ public class InputReader : MonoBehaviour
     {
         Vector2 worldPos = Camera.main.ScreenToWorldPoint(CurrPos);
         RaycastHit2D hit = Physics2D.Raycast(worldPos, Vector2.zero);
-        return hit && hit.collider.gameObject == gameObject;
+        return hit && hit.collider.gameObject == gameObject && !EventSystem.current.IsPointerOverGameObject();
     }
 }
