@@ -4,8 +4,6 @@ public class BusDropZone : DropZone
 {
     [SerializeField] BusSeats _busCapacity;
 
-    public override bool IsInteractable => Bus.Instance.IsInteractable;
-
     public override void OnDrop(Draggable draggable)
     {
         if (!IsInteractable) return;

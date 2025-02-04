@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -50,6 +51,13 @@ public class InputReader : MonoBehaviour
         _pressDownAction.action.performed -= OnPressDown.Invoke;
 
         GameManager.Instance.OnGameOver.RemoveListener(() => gameObject.SetActive(false));
+    }
+
+    public static string GetMouseHoveredObject()
+    {
+        Vector2 worldPos = Camera.main.ScreenToWorldPoint(CurrPos);
+        RaycastHit2D hit = Physics2D.Raycast(worldPos, Vector2.zero);
+        return hit ? hit.collider.gameObject.name : null;
     }
 
     public static bool IsMouseOn(GameObject gameObject)

@@ -16,7 +16,7 @@ public class Passenger : MonoBehaviour, IDropEffect
 
     [SerializeField] Draggable _draggable;
 
-    bool _isMouseOn { get => InputReader.IsMouseOn(gameObject); }
+    bool _isMouseOn;
     SpriteRenderer _spriteRenderer;
 
     void Start()
@@ -40,6 +40,8 @@ public class Passenger : MonoBehaviour, IDropEffect
         {
             _spriteRenderer.sprite = IdleSprite;
         }
+
+        _isMouseOn = InputReader.IsMouseOn(_spriteRenderer.gameObject);
     }
 
     void OnEnable()
