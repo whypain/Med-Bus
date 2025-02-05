@@ -28,6 +28,18 @@ public class BusDropZone : DropZone
             ScoreSystem.Instance.AddScoreAndSubmission(passenger.Dialogue.Score);
             base.OnDrop(draggable);
         }
+        if (draggable.TryGetComponent(out Pill pill))
+        {
+            if (Bus.TryUsePill(pill) == false)
+            {
+                draggable.ReturnToStartPosition();
+                return;
+            }
+
+            ScoreSystem.Instance.AddScore(pill.Product.Score);
+            Debug.LogFormat("<color=green><b>Score: +{0}</b></color>", pill.Product.Score);
+            base.OnDrop(draggable);
+        }
     }
 
     public override void OnHover(Draggable draggable)

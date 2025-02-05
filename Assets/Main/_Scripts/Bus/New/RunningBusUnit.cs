@@ -27,7 +27,8 @@ public class RunningBusUnit : MonoBehaviour
     public BusType Type => _type;
     public int MaxPassenger => _maxPassenger;
     public List<Passenger> OnBoardPassengers;
-    public UnityEvent OnPassengerAdded = new UnityEvent();
+    public UnityEvent OnPassengerUpdated = new UnityEvent();
+    public UnityEvent OnMove = new UnityEvent();
 
 
     public void Initialize(Transform pickupCheckPoint, Transform medicineCheckPoint, BusType type, int maxPassenger)
@@ -52,8 +53,10 @@ public class RunningBusUnit : MonoBehaviour
 
     private void MoveTo(Transform target, bool destroyOnArrive = false)
     {
+        OnMove?.Invoke();
+
         _spriteRenderer.sortingOrder = 99;
-        _dropZone.IsInteractable = false;  
+        _dropZone.IsInteractable = false;
 
         _audioSource.PlayOneShot(_busMove);
         Sequence.Create()
@@ -109,8 +112,51 @@ public class RunningBusUnit : MonoBehaviour
         }
 
         OnBoardPassengers.Add(passenger);
-        OnPassengerAdded?.Invoke();
+        OnPassengerUpdated?.Invoke();
         return true;
+    }
+
+    public bool TryUsePill(Pill pill)
+    {
+        if (pill == null)
+        {
+            Debug.LogWarningFormat("<color=yellow><b>Pill is null!</b></color>");
+            Notifier.Instance.Notify("Pill is null!");
+            return false;
+        }
+
+        if (OnBoardPassengers.Count == 0)
+        {
+            Debug.LogWarningFormat("<color=red><b>No passenger on board!</b></color>");
+            Notifier.Instance.Notify("ไม่มีผู้โดยสารบนรถ!");
+            return false;
+        }
+
+        var passenger = FindPassengerWithIllness(pill.Type.Illness);
+        if (passenger == null)
+        {
+            Debug.LogWarningFormat("<color=red><b>No passenger with this illness!</b></color>");
+            Notifier.Instance.Notify("ไม่มีผู้โดยสารที่ต้องการยานี้!");
+            return false;
+        }
+
+        OnBoardPassengers.RemoveAt(0);
+        OnPassengerUpdated?.Invoke();
+        Destroy(passenger.gameObject);
+        return true;
+    }
+
+    Passenger FindPassengerWithIllness(IllnessFlag illness)
+    {
+        foreach (var passenger in OnBoardPassengers)
+        {
+            if (passenger.Illness.Name == illness.Name)
+            {
+                return passenger;
+            }
+        }
+
+        return null;
     }
 
     void OnEnable()

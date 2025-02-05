@@ -19,12 +19,6 @@ public class Singleton<T> : MonoBehaviour
 				{
 					Debug.LogError("There is more than one " + typeof(T).Name + " in the scene.");
 				}
-				if (_instance == null)
-				{
-					GameObject obj = new GameObject();
-					obj.hideFlags = HideFlags.HideAndDontSave;
-					_instance = obj.AddComponent<T>();
-				}
 			}
 			return _instance;
 		}

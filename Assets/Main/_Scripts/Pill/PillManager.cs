@@ -1,0 +1,99 @@
+using NaughtyAttributes;
+using UnityEngine;
+using SpawnPoint = PassengerManager.SpawnPoint;
+
+public class PillManager : Singleton<PillManager>
+{
+    [SerializeField] SpawnPoint[] _spawnPoints;
+    [SerializeField] GameObject _pillPrefab;
+
+    [SerializeField] PillType[] _pillType;
+
+    int _spawnCap => _spawnPoints.Length;
+
+    void Start()
+    {
+        SpawnNewPillsToFill();
+    }
+
+    int GetFreeSpotCount()
+    {
+        int count = 0;
+        foreach (var spot in _spawnPoints)
+        {
+            if (!spot.isOccupied)
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    SpawnPoint GetFreeSpot()
+    {
+        foreach (var spot in _spawnPoints)
+        {
+            if (!spot.isOccupied)
+            {
+                return spot;
+            }
+        }
+
+        return null;
+    }
+
+    void SpawnNewPill()
+    {
+        var spot = GetFreeSpot();
+        if (spot == null) return;
+
+        var pill = Instantiate(_pillPrefab, spot.position, Quaternion.identity);
+        pill.transform.SetParent(spot.transform);
+
+        pill.GetComponent<Pill>().Initialize(_pillType[Random.Range(0, _pillType.Length)]);
+        spot.isOccupied = true;
+    }
+
+    void SpawnNewPills(int count)
+    {
+        Debug.Log("Spawn New Pills");
+        if (count <= 0)
+        {
+            Debug.LogWarning("No free spots for Pills to spawn");
+            return;
+        }
+
+        if (count > _spawnCap || count > GetFreeSpotCount())
+        {
+            Debug.LogWarning($"Too many Pills to spawn\n{count} > {_spawnCap} or {count} > {GetFreeSpotCount()}");
+            return;
+        }
+
+        for (int i = 0; i < count; i++)
+        {
+            SpawnNewPill();
+        }
+    }
+
+    public void SpawnNewPillsToFill()
+    {
+        SpawnNewPills(GetFreeSpotCount());
+    }
+
+    public void RemoveWaitingPills(Pill pill)
+    {
+        Debug.Log("Removing pill from waiting list");
+
+        foreach (var spot in _spawnPoints)
+        {
+            if (spot.transform.position == pill.SpawnPosition)
+            {
+                spot.isOccupied = false;
+                break;
+            }
+        }
+
+        SpawnNewPill();
+    }
+}
