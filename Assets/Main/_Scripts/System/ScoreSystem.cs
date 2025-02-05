@@ -1,42 +1,62 @@
-using System.Collections.Generic;
+using NaughtyAttributes;
 using TMPro;
 using UnityEngine;
 
 public class ScoreSystem : Singleton<ScoreSystem>
 {
-    [SerializeField] TMP_Text _scoreTextBox;
-    [SerializeField] TMP_Text _endScoreTextBox;
-    [SerializeField] TMP_Text _totalSubmitTextBox;
-    [SerializeField] TMP_Text _endTotalSubmitTextBox;
+    [SerializeField, BoxGroup("HUD")] TMP_Text _correctionTextBox;
+    [SerializeField, BoxGroup("HUD")] TMP_Text _totalSubmitTextBox;
+    // [SerializeField, BoxGroup("HUD")] TMP_Text _scoreTextBox;
+    [SerializeField, BoxGroup("End Screen")] TMP_Text _endCorrectionTextBox;
+    [SerializeField, BoxGroup("End Screen")] TMP_Text _endTotalSubmitTextBox;
+    [SerializeField, BoxGroup("End Screen")] TMP_Text _endScoreTextBox;
 
     int _score = 0;
+    int _correctSubmit = 0;
     int _totalSubmit = 0;
-
-    public int PerfectScore { get; private set; }
+    int _allPassengerCount;
 
     void Start()
     {
         _score = 0;
+        _correctSubmit = 0;
         _totalSubmit = 0;
 
-        _scoreTextBox.text = $"{_score}/{PerfectScore}";
-        _totalSubmitTextBox.text = $"{_totalSubmit}/{PassengerManager.Instance.AllPassengerCount}";
-
-        _endScoreTextBox.text = $"{_score}/{PerfectScore}";
-        _endTotalSubmitTextBox.text = $"{_totalSubmit}/{PassengerManager.Instance.AllPassengerCount}";
+        _correctionTextBox.text = $"{_correctSubmit}/{_totalSubmit}";
+        _endCorrectionTextBox.text = $"{_correctSubmit}/{_totalSubmit}";
+        // _scoreTextBox.text = $"{_score}";
     }
 
-    public void EvaluateScoreAndSubmission(Passenger passenger)
+    public void Initialize(int allPassengerCount)
     {
-        _score += Bus.Instance.Behaviour.Is(passenger.Illness) ? passenger.Dialogue.Score : 0;
+        _allPassengerCount = allPassengerCount;
 
+        _totalSubmitTextBox.text = $"{_totalSubmit}/{_allPassengerCount}";
+        _endTotalSubmitTextBox.text = $"{_totalSubmit}/{_allPassengerCount}";
+    }
+
+    public void AddScoreAndSubmission(int score)
+    {
+        _score += score;
+        _correctSubmit++;
+
+        // _scoreTextBox.text = $"{_score}";
+        _endScoreTextBox.text = $"{_score}";
+
+        _correctionTextBox.text = $"{_correctSubmit}/{_totalSubmit}";
+
+        AddSubmission();
+    }
+
+    public void AddSubmission()
+    {
         _totalSubmit++;
 
-        _scoreTextBox.text = $"{_score}/{PerfectScore}";
-        _totalSubmitTextBox.text = $"{_totalSubmit}/{PassengerManager.Instance.AllPassengerCount}";
+        _totalSubmitTextBox.text = $"{_totalSubmit}/{_allPassengerCount}";
+        _endTotalSubmitTextBox.text = $"{_totalSubmit}/{_allPassengerCount}";
 
-        _endScoreTextBox.text = $"{_score}/{PerfectScore}";
-        _endTotalSubmitTextBox.text = $"{_totalSubmit}/{PassengerManager.Instance.AllPassengerCount}";
+        _correctionTextBox.text = $"{_correctSubmit}/{_totalSubmit}";
+        _endCorrectionTextBox.text = $"{_correctSubmit}/{_totalSubmit}";
 
         if (IsGameOver())
         {
@@ -46,11 +66,6 @@ public class ScoreSystem : Singleton<ScoreSystem>
 
     public bool IsGameOver()
     {
-        return _totalSubmit >= PassengerManager.Instance.AllPassengerCount;
-    }
-
-    public void AddPerfectScore(int score)
-    {
-        PerfectScore += score;
+        return _totalSubmit >= _allPassengerCount;
     }
 }

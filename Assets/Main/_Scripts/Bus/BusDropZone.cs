@@ -2,7 +2,9 @@ using UnityEngine;
 
 public class BusDropZone : DropZone
 {
-    [SerializeField] BusSeats _busCapacity;
+    public RunningBusUnit Bus;
+
+    public BusType Type;
 
     public override void OnDrop(Draggable draggable)
     {
@@ -10,13 +12,22 @@ public class BusDropZone : DropZone
 
         if (draggable.TryGetComponent(out Passenger passenger))
         {
-            if (_busCapacity.AddPassenger(passenger) == null)
+            if (Bus.TryAddPassenger(passenger) == false)
             {
                 draggable.ReturnToStartPosition();
                 return;
             }
+
+            if (Type.Name != passenger.Illness.Name)
+            {
+                ScoreSystem.Instance.AddSubmission();
+                base.OnDrop(draggable);
+                return;
+            }
+
+            ScoreSystem.Instance.AddScoreAndSubmission(passenger.Dialogue.Score);
+            base.OnDrop(draggable);
         }
-        base.OnDrop(draggable);
     }
 
     public override void OnHover(Draggable draggable)

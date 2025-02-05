@@ -3,12 +3,20 @@ using UnityEngine;
 
 public class BusManager : Singleton<BusManager>
 {
+    public enum Phase
+    {
+        Shop,
+        PickupPassenger,
+        GetMedicine,
+        Out,
+    }
+
     [SerializeField] Transform _pickupCheckPoint;
     [SerializeField] Transform _hospitalCheckPoint;
 
     List<RunningBusUnit> _allBusUnits = new List<RunningBusUnit>();
 
-    public RunningBusUnit GetBusIn(RunningBusUnit.Phase phase)
+    public RunningBusUnit GetBusIn(Phase phase)
     {
         foreach (RunningBusUnit bus in _allBusUnits)
         {

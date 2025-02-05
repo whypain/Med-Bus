@@ -5,7 +5,6 @@ public class PassengerManager : Singleton<PassengerManager>
 {
     [SerializeField] PassengerFactory _factory;
     public int AllPassengerCount => _factory.AllPassengerCount;
-    public bool HasPassenger() => _factory.HasPassenger();
 
     [Header("Spawn Settings")]
     [SerializeField] SpawnPoint[] _spawnPoints;

@@ -1,41 +1,20 @@
 using System.Collections.Generic;
+using System.Linq;
 using NaughtyAttributes;
+using PrimeTween;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class BusSeats : MonoBehaviour
 {
+    [SerializeField] CanvasGroup _icons;
     [SerializeField] Button[] _heads;
-    [SerializeField, ReadOnly] List<Passenger> _passengers = new List<Passenger>();
 
-    public List<Passenger> Passengers => _passengers;
+    private RunningBusUnit _watchingBus;
 
     void Awake()
     {
         ResetButtons();
-    }
-
-    public Passenger AddPassenger(Passenger passenger)
-    {
-        if (passenger == null)
-        {
-            Debug.LogWarningFormat("<color=yellow><b>Passenger is null!</b></color>");
-            return null;
-        }
-
-        if (_passengers.Count + 1 > _heads.Length)
-        {
-            Debug.LogWarningFormat("<color=red><b>Bus is full!</b></color>");
-            return null;
-        }
-
-        _passengers.Add(passenger);
-        _heads[_passengers.Count - 1].interactable = true;
-        Debug.LogFormat($"<color=green><b>{passenger.name} added to bus</b></color>");
-        
-        // use score system to eval the score
-        ScoreSystem.Instance.EvaluateScoreAndSubmission(passenger);
-        return passenger;
     }
 
     void ResetButtons()
@@ -46,10 +25,98 @@ public class BusSeats : MonoBehaviour
         }
     }
 
+    void UpdateButtons(int currentPhaseIndex)
+    {
+        BusManager.Phase currentPhase;
+
+        switch (currentPhaseIndex)
+        {
+            case 1:
+                currentPhase = BusManager.Phase.PickupPassenger;
+                break;
+            case 2:
+                currentPhase = BusManager.Phase.GetMedicine;
+                break;
+            default:
+                currentPhase = BusManager.Phase.Shop;
+                HideIcons();
+                break;
+        }
+
+        Debug.LogFormat($"<color=blue><b>Current phase: {currentPhase}</b></color>");
+
+        _watchingBus = BusManager.Instance.GetBusIn(currentPhase);
+        if (_watchingBus == null) 
+        {
+            HideIcons();
+            return;
+        }
+
+        ShowIcons();
+
+        _watchingBus.OnPassengerAdded.RemoveListener(UpdateIcons);
+        _watchingBus.OnPassengerAdded.AddListener(UpdateIcons);
+
+
+        for (int i = 0; i < _heads.Length; i++)
+        {
+            if (i < _watchingBus.OnBoardPassengers.Count)
+            {
+                _heads[i].gameObject.SetActive(true);
+                _heads[i].interactable = true;
+                continue;
+            }
+
+            if (i < _watchingBus.MaxPassenger)
+            {
+                _heads[i].gameObject.SetActive(true);
+                _heads[i].interactable = false;
+                continue;
+            }
+
+            if (i > _watchingBus.MaxPassenger - 1)
+            {
+                _heads[i].gameObject.SetActive(false);
+                continue;
+            }
+        }
+    }
+
+    void HideIcons()
+    {
+        if (_icons.alpha == 0) return;
+
+        Tween.Alpha(_icons, 0f, 0.3f);
+    }
+
+    void ShowIcons()
+    {
+        if (_icons.alpha == 1) return;
+
+        Tween.Alpha(_icons, 1f, 0.3f);
+    }
+
+    void UpdateIcons()
+    {
+        for (int i = 0; i < _watchingBus.OnBoardPassengers.Count; i++)
+        {
+            _heads[i].interactable = true;
+        }
+    }
+
     public void Clear()
     {
-        _passengers.ForEach(p => Destroy(p));
-        _passengers.Clear();
         ResetButtons();
+    }
+
+    void OnEnable()
+    {
+        CameraSwitcher.OnCameraSwitched.AddListener(UpdateButtons);
+        
+    }
+
+    void OnDisable()
+    {
+        CameraSwitcher.OnCameraSwitched.RemoveListener(UpdateButtons);
     }
 }

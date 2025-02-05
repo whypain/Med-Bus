@@ -1,17 +1,13 @@
+using System.Collections.Generic;
 using NaughtyAttributes;
 using PrimeTween;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
+using Phase = BusManager.Phase;
 
 public class RunningBusUnit : MonoBehaviour
 {
-    public enum Phase
-    {
-        PickupPassenger,
-        GetMedicine,
-        Out,
-    }
-
     [SerializeField, Foldout("Sound")] AudioClip _busMove;
     [SerializeField, Foldout("Sound")] AudioClip _busStop;
 
@@ -30,6 +26,8 @@ public class RunningBusUnit : MonoBehaviour
     public Phase CurrentPhase => _currentPhase;
     public BusType Type => _type;
     public int MaxPassenger => _maxPassenger;
+    public List<Passenger> OnBoardPassengers;
+    public UnityEvent OnPassengerAdded = new UnityEvent();
 
 
     public void Initialize(Transform pickupCheckPoint, Transform medicineCheckPoint, BusType type, int maxPassenger)
@@ -45,9 +43,11 @@ public class RunningBusUnit : MonoBehaviour
         _audioSource = GetComponent<AudioSource>();
         _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         _dropZone = GetComponentInChildren<BusDropZone>();
-        _currentPhase = Phase.PickupPassenger;
 
+        _currentPhase = Phase.PickupPassenger;
         _initialSortingOrder = _spriteRenderer.sortingOrder;
+        _dropZone.Type = _type;
+        _dropZone.Bus = this;
     }
 
     private void MoveTo(Transform target, bool destroyOnArrive = false)
@@ -76,7 +76,11 @@ public class RunningBusUnit : MonoBehaviour
         switch (_currentPhase)
         {
             case Phase.PickupPassenger:
-                if (BusManager.Instance.GetBusIn(Phase.GetMedicine) != null) return;
+                if (BusManager.Instance.GetBusIn(Phase.GetMedicine) != null) 
+                {
+                    Notifier.Instance.Notify("มีรถบัสอยู่ข้างหน้า!");
+                    return;
+                }
 
                 MoveTo(_hospitalCheckPoint);
                 _currentPhase = Phase.GetMedicine;
@@ -86,6 +90,27 @@ public class RunningBusUnit : MonoBehaviour
                 _currentPhase = Phase.Out;
                 break;
         }
+    }
+
+    public bool TryAddPassenger(Passenger passenger)
+    {
+        if (passenger == null)
+        {
+            Debug.LogWarningFormat("<color=yellow><b>Passenger is null!</b></color>");
+            Notifier.Instance.Notify("Passenger is null!");
+            return false;
+        }
+
+        if (OnBoardPassengers.Count + 1 > _maxPassenger)
+        {
+            Debug.LogWarningFormat("<color=red><b>Bus is full!</b></color>");
+            Notifier.Instance.Notify("รถบัสเต็มแล้ว!");
+            return false;
+        }
+
+        OnBoardPassengers.Add(passenger);
+        OnPassengerAdded?.Invoke();
+        return true;
     }
 
     void OnEnable()

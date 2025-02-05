@@ -61,7 +61,11 @@ public class ShopBusUnit : MonoBehaviour
         if (!_isMouseOn) return;
 
         // check if there is a bus in the pickup phase
-        if (BusManager.Instance.GetBusIn(RunningBusUnit.Phase.PickupPassenger) != null) return;
+        if (BusManager.Instance.GetBusIn(BusManager.Phase.PickupPassenger) != null) 
+        {
+            Notifier.Instance.Notify("มีรถบัสอยู่ข้างหน้า!");
+            return;
+        }
 
         IsAvailable = false;
         _cooldownTimer.StartCooldown(_cooldownSeconds, FadeBackAnim);

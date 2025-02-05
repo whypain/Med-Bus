@@ -1,5 +1,6 @@
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class CameraSwitcher : MonoBehaviour
@@ -13,6 +14,8 @@ public class CameraSwitcher : MonoBehaviour
     [SerializeField] Button _leftArrow;
 
     (CinemachineCamera camera, int index) _currentCamera;
+
+    public static UnityEvent<int> OnCameraSwitched = new UnityEvent<int>();
 
     void Start()
     {
@@ -58,5 +61,7 @@ public class CameraSwitcher : MonoBehaviour
 
         _currentCamera.camera = camera;
         _currentCamera.index = System.Array.IndexOf(_cameras, camera);
+
+        OnCameraSwitched?.Invoke(_currentCamera.index);
     }
 }
