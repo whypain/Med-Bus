@@ -2,7 +2,7 @@ using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Passenger : MonoBehaviour, IDropEffect
+public class Passenger : MonoBehaviour, IDroppable
 {
     // just a passenger
     [HideInInspector] public PassengerManager.SpawnPoint WaitingSpot;

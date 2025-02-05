@@ -11,19 +11,20 @@ public class ScoreSystem : Singleton<ScoreSystem>
     [SerializeField, BoxGroup("End Screen")] TMP_Text _endTotalSubmitTextBox;
     [SerializeField, BoxGroup("End Screen")] TMP_Text _endScoreTextBox;
 
-    int _score = 0;
+    public int Score = 0;
     int _correctSubmit = 0;
     int _totalSubmit = 0;
     int _allPassengerCount;
 
     void Start()
     {
-        _score = 0;
+        Score = 0;
         _correctSubmit = 0;
         _totalSubmit = 0;
 
         _correctionTextBox.text = $"{_correctSubmit}/{_totalSubmit}";
         _endCorrectionTextBox.text = $"{_correctSubmit}/{_totalSubmit}";
+        _endScoreTextBox.text = $"{Score}";
         // _scoreTextBox.text = $"{_score}";
     }
 
@@ -37,15 +38,23 @@ public class ScoreSystem : Singleton<ScoreSystem>
 
     public void AddScoreAndSubmission(int score)
     {
-        _score += score;
+        Score += score;
         _correctSubmit++;
 
         // _scoreTextBox.text = $"{_score}";
-        _endScoreTextBox.text = $"{_score}";
+        _endScoreTextBox.text = $"{Score}";
 
         _correctionTextBox.text = $"{_correctSubmit}/{_totalSubmit}";
 
         AddSubmission();
+    }
+
+    public void AddScore(int score)
+    {
+        Score += score;
+
+        // _scoreTextBox.text = $"{_score}";
+        _endScoreTextBox.text = $"{Score}";
     }
 
     public void AddSubmission()

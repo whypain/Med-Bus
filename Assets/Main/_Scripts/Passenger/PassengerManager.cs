@@ -1,6 +1,7 @@
 using NaughtyAttributes;
 using UnityEngine;
 
+[DefaultExecutionOrder(-1)]
 public class PassengerManager : Singleton<PassengerManager>
 {
     [SerializeField] PassengerFactory _factory;
@@ -129,6 +130,11 @@ public class PassengerManager : Singleton<PassengerManager>
             Debug.Log("Initialize queue");
             _factory.InitializeQueue();
         }
+    }
+
+    void Start()
+    {
+        SpawnNewPassengersToFill();
     }
 
     public void RemoveWaitingPassenger(Passenger passenger)

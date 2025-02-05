@@ -19,7 +19,6 @@ public class GameManager : Singleton<GameManager>
         Debug.Log("Game Started");
         OnGameStart?.Invoke();
 
-        PassengerManager.Instance.SpawnNewPassengersToFill();
         ScoreSystem.Instance.Initialize(PassengerManager.Instance.AllPassengerCount);
     }
 

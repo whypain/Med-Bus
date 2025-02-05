@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class Timer : MonoBehaviour
+public class Timer : Singleton<Timer>
 {
     [SerializeField] UnityEvent _onTimerEnd = new UnityEvent();
 
@@ -26,10 +26,9 @@ public class Timer : MonoBehaviour
     void Start()
     {
         _timeEnded = false;
-        StartTimer();
     }
 
-    void StartTimer()
+    public void StartTimer()
     {
         _elapsedTime = 0;
     }
