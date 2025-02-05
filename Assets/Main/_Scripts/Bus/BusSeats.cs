@@ -46,6 +46,7 @@ public class BusSeats : MonoBehaviour
         Debug.LogFormat($"<color=blue><b>Current phase: {currentPhase}</b></color>");
 
         _watchingBus = BusManager.Instance.GetBusIn(currentPhase);
+
         if (_watchingBus == null) 
         {
             HideIcons();
@@ -54,10 +55,31 @@ public class BusSeats : MonoBehaviour
 
         ShowIcons();
 
-        _watchingBus.OnPassengerAdded.RemoveListener(UpdateIcons);
-        _watchingBus.OnPassengerAdded.AddListener(UpdateIcons);
+        _watchingBus.OnPassengerUpdated.RemoveListener(UpdateIcons);
+        _watchingBus.OnMove.RemoveListener(HideIcons);
 
+        _watchingBus.OnPassengerUpdated.AddListener(UpdateIcons);
+        _watchingBus.OnMove.AddListener(HideIcons);
 
+        UpdateIcons();
+    }
+
+    void HideIcons()
+    {
+        if (_icons.alpha == 0) return;
+
+        Tween.Alpha(_icons, 0f, 0.3f);
+    }
+
+    void ShowIcons()
+    {
+        if (_icons.alpha == 1) return;
+
+        Tween.Alpha(_icons, 1f, 0.3f);
+    }
+
+    void UpdateIcons()
+    {
         for (int i = 0; i < _heads.Length; i++)
         {
             if (i < _watchingBus.OnBoardPassengers.Count)
@@ -79,28 +101,6 @@ public class BusSeats : MonoBehaviour
                 _heads[i].gameObject.SetActive(false);
                 continue;
             }
-        }
-    }
-
-    void HideIcons()
-    {
-        if (_icons.alpha == 0) return;
-
-        Tween.Alpha(_icons, 0f, 0.3f);
-    }
-
-    void ShowIcons()
-    {
-        if (_icons.alpha == 1) return;
-
-        Tween.Alpha(_icons, 1f, 0.3f);
-    }
-
-    void UpdateIcons()
-    {
-        for (int i = 0; i < _watchingBus.OnBoardPassengers.Count; i++)
-        {
-            _heads[i].interactable = true;
         }
     }
 
