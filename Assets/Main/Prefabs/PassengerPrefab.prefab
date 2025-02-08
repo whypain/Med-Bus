@@ -10,10 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 9149645744040177991}
   - component: {fileID: 3286260202909656373}
-  - component: {fileID: 8045698128020139178}
   - component: {fileID: 75835862904415780}
   - component: {fileID: 8674905201551953161}
   - component: {fileID: 6426035634951021162}
+  - component: {fileID: 3266905611043336330}
   m_Layer: 0
   m_Name: PassengerPrefab
   m_TagString: Untagged
@@ -91,27 +91,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &8045698128020139178
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2844046397701285365}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ae973b6d17688e4dba3d56fdd911de5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  WaitingSpot:
-    transform: {fileID: 0}
-    isOccupied: 0
-  DialogueImage: {fileID: 0}
-  IdleSprite: {fileID: 0}
-  HeldSprite: {fileID: 0}
-  Illness: {fileID: 0}
-  Dialogue: 
-  _draggable: {fileID: 75835862904415780}
 --- !u!114 &75835862904415780
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -192,3 +171,26 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &3266905611043336330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2844046397701285365}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ae973b6d17688e4dba3d56fdd911de5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  WaitingSpot:
+    transform: {fileID: 0}
+    isOccupied: 0
+  DialogueImage: {fileID: 0}
+  IdleSprite: {fileID: 0}
+  HeldSprite: {fileID: 0}
+  Illness: {fileID: 0}
+  Dialogue:
+    Text: 
+    Score: 0
+  _draggable: {fileID: 75835862904415780}
