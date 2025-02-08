@@ -77,4 +77,10 @@ public class AudioManager : Singleton<AudioManager>
     {
         PlaySFX(ClickSound);
     }
+
+    public void OnGameStart()
+    {
+        PlayMainAudio(Bgm);
+        PlayAmbientAudio(Ambient);
+    }
 }

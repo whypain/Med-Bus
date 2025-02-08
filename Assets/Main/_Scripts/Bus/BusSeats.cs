@@ -1,66 +1,20 @@
 using System.Collections.Generic;
+using System.Linq;
 using NaughtyAttributes;
+using PrimeTween;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class BusSeats : MonoBehaviour
 {
+    [SerializeField] CanvasGroup _icons;
     [SerializeField] Button[] _heads;
-    [SerializeField, ReadOnly] List<Passenger> _passengers = new List<Passenger>();
 
-    public List<Passenger> Passengers => _passengers;
+    private RunningBusUnit _watchingBus;
 
     void Awake()
     {
         ResetButtons();
-    }
-
-    public void AddPassenger(Passenger passenger)
-    {
-        if (passenger == null)
-        {
-            Debug.LogWarningFormat("<color=yellow><b>Passenger is null!</b></color>");
-            return;
-        }
-
-        if (_passengers.Count + 1 > _heads.Length)
-        {
-            Debug.LogWarningFormat("<color=red><b>Bus is full!</b></color>");
-            return;
-        }
-
-        _passengers.Add(passenger);
-        Debug.LogFormat($"<color=green><b>{passenger.name} added to bus</b></color>");
-
-        Button button = _heads[_passengers.Count - 1];
-        button.onClick.AddOneTimeListener(() => RemovePassenger(passenger));
-        // TODO: headIcon.image.sprite = passenger.HeadIcon;
-        button.interactable = true;
-    }
-
-    void RemovePassenger(Passenger passenger)
-    {
-        if (_passengers.Contains(passenger))
-        {
-            _passengers.Remove(passenger);
-            ArrangeButtonOrder();
-
-            passenger.gameObject.SetActive(true);
-            passenger.ReturnToStartPosition();
-        }
-    }
-
-    void ArrangeButtonOrder()
-    {
-        foreach (Button head in _heads)
-        {
-            if (head.interactable == false) 
-            {
-                head.transform.SetAsLastSibling();
-                _heads = transform.GetComponentsInChildren<Button>();
-                return;
-            }
-        }
     }
 
     void ResetButtons()
@@ -68,16 +22,101 @@ public class BusSeats : MonoBehaviour
         foreach (var head in _heads)
         {
             head.interactable = false;
-            head.onClick.RemoveAllListeners();
-            head.onClick.AddListener(() => head.interactable = false);
-            head.onClick.AddListener(AudioManager.Instance.PlayClickSFX);
+        }
+    }
+
+    void UpdateButtons(int currentPhaseIndex)
+    {
+        BusManager.Phase currentPhase;
+
+        switch (currentPhaseIndex)
+        {
+            case 1:
+                currentPhase = BusManager.Phase.PickupPassenger;
+                break;
+            case 2:
+                currentPhase = BusManager.Phase.GetMedicine;
+                break;
+            default:
+                currentPhase = BusManager.Phase.Shop;
+                HideIcons();
+                break;
+        }
+
+        Debug.LogFormat($"<color=blue><b>Current phase: {currentPhase}</b></color>");
+
+        _watchingBus = BusManager.Instance.GetBusIn(currentPhase);
+
+        if (_watchingBus == null) 
+        {
+            HideIcons();
+            return;
+        }
+
+        ShowIcons();
+
+        _watchingBus.OnPassengerUpdated.RemoveListener(UpdateIcons);
+        _watchingBus.OnMove.RemoveListener(HideIcons);
+
+        _watchingBus.OnPassengerUpdated.AddListener(UpdateIcons);
+        _watchingBus.OnMove.AddListener(HideIcons);
+
+        UpdateIcons();
+    }
+
+    void HideIcons()
+    {
+        if (_icons.alpha == 0) return;
+
+        Tween.Alpha(_icons, 0f, 0.3f);
+    }
+
+    void ShowIcons()
+    {
+        if (_icons.alpha == 1) return;
+
+        Tween.Alpha(_icons, 1f, 0.3f);
+    }
+
+    void UpdateIcons()
+    {
+        for (int i = 0; i < _heads.Length; i++)
+        {
+            if (i < _watchingBus.OnBoardPassengers.Count)
+            {
+                _heads[i].gameObject.SetActive(true);
+                _heads[i].interactable = true;
+                continue;
+            }
+
+            if (i < _watchingBus.MaxPassenger)
+            {
+                _heads[i].gameObject.SetActive(true);
+                _heads[i].interactable = false;
+                continue;
+            }
+
+            if (i > _watchingBus.MaxPassenger - 1)
+            {
+                _heads[i].gameObject.SetActive(false);
+                continue;
+            }
         }
     }
 
     public void Clear()
     {
-        _passengers.ForEach(p => Destroy(p));
-        _passengers.Clear();
         ResetButtons();
+    }
+
+    void OnEnable()
+    {
+        CameraSwitcher.OnCameraSwitched.AddListener(UpdateButtons);
+        
+    }
+
+    void OnDisable()
+    {
+        CameraSwitcher.OnCameraSwitched.RemoveListener(UpdateButtons);
     }
 }

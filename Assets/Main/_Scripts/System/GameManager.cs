@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using NaughtyAttributes;
 using PrimeTween;
 using UnityEngine;
@@ -6,9 +5,9 @@ using UnityEngine.Events;
 
 public class GameManager : Singleton<GameManager>
 {
+    public UnityEvent OnGameStart = new UnityEvent();
     public UnityEvent OnGameOver = new UnityEvent();
 
-    // Control game logic
     void Awake()
     {
         PrimeTweenConfig.warnEndValueEqualsCurrent = false;
@@ -17,29 +16,10 @@ public class GameManager : Singleton<GameManager>
 
     void Start()
     {
-        AudioManager.Instance.PlayMainAudio(AudioManager.Instance.Bgm, true);
-        AudioManager.Instance.PlayAmbientAudio(AudioManager.Instance.Ambient, true);
-    }
-    
-    public void OnBusCalled()
-    {
-        List<Passenger> passengers = Bus.Instance.BusSeats.Passengers ?? new List<Passenger>();
-        if (passengers.Count == 0)
-        {
-            Debug.LogWarning("No passengers in the bus");
-            return;
-        }
-        // use score system to eval the score
-        ScoreSystem.Instance.EvaluateScoreAndSubmission(passengers, Bus.Instance.Flag);
+        Debug.Log("Game Started");
+        OnGameStart?.Invoke();
 
-        Bus.Instance.BusSeats.Clear();
-
-        // check if the game is over
-        if (ScoreSystem.Instance.IsGameOver())
-        {
-            GameOver();
-            return;
-        }
+        ScoreSystem.Instance.Initialize(PassengerManager.Instance.AllPassengerCount);
     }
 
     [Button]

@@ -1,8 +1,11 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 
-public class Timer : MonoBehaviour
+public class Timer : Singleton<Timer>
 {
+    [SerializeField] UnityEvent _onTimerEnd = new UnityEvent();
+
     [SerializeField] float _time = 180f; // 3 minutes 
     [SerializeField] TMP_Text _timerTextBox;
     [SerializeField] TMP_Text _endTimerTextBox;
@@ -23,17 +26,16 @@ public class Timer : MonoBehaviour
     void Start()
     {
         _timeEnded = false;
-        StartTimer();
     }
 
-    void StartTimer()
+    public void StartTimer()
     {
         _elapsedTime = 0;
     }
 
     void OnTimerEnd()
     {
-        GameManager.Instance.OnGameOver.Invoke();
+        _onTimerEnd.Invoke();
     }
 
     public void StopTimer()

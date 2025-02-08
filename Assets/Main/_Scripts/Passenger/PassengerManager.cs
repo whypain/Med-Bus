@@ -1,11 +1,11 @@
 using NaughtyAttributes;
 using UnityEngine;
 
+[DefaultExecutionOrder(-1)]
 public class PassengerManager : Singleton<PassengerManager>
 {
     [SerializeField] PassengerFactory _factory;
     public int AllPassengerCount => _factory.AllPassengerCount;
-    public bool HasPassenger() => _factory.HasPassenger();
 
     [Header("Spawn Settings")]
     [SerializeField] SpawnPoint[] _spawnPoints;
@@ -132,9 +132,17 @@ public class PassengerManager : Singleton<PassengerManager>
         }
     }
 
+    void Start()
+    {
+        SpawnNewPassengersToFill();
+    }
+
     public void RemoveWaitingPassenger(Passenger passenger)
     {
         passenger.WaitingSpot.isOccupied = false;
+        _waitingPassenger--;
+
+        SpawnNewPassenger();
     }
 
 }

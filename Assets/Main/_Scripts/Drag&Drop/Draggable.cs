@@ -14,9 +14,13 @@ public class Draggable : MonoBehaviour
 
     private Vector3 _startPosition;
     private Rigidbody2D _rigidbody;
+    private SpriteRenderer _spriteRenderer;
+    private Canvas _canvas;
+    private int _initialSortingOrder;
+    private int _initialCanvasOrder;
 
     public bool IsDragging;
-    private bool _isMouseOn { get => InputReader.IsMouseOn(gameObject); }
+    private bool _isMouseOn;
 
     #region DraggingFunctions
 
@@ -36,6 +40,9 @@ public class Draggable : MonoBehaviour
     private void StartDrag(InputAction.CallbackContext context)
     {
         if (!_isMouseOn) return;
+
+        _spriteRenderer.sortingOrder = 99;
+        if (_canvas) _canvas.sortingOrder = 99;
 
         AudioManager.Instance.PlayClickSFX();
 
@@ -64,11 +71,16 @@ public class Draggable : MonoBehaviour
             ReturnToStartPosition();
         }
 
+        _spriteRenderer.sortingOrder = _initialSortingOrder;
+       if (_canvas) _canvas.sortingOrder = _initialCanvasOrder;
+
         Debug.Log($"End dragging {gameObject.name}");
     }
 
     private void Update()
     {
+        _isMouseOn = InputReader.IsMouseOn(gameObject);
+
         if (!IsDragging) return;
 
         Vector2 worldPos = Camera.main.ScreenToWorldPoint(_currPos);
@@ -96,6 +108,12 @@ public class Draggable : MonoBehaviour
             _startPosition = transform.position;
             _rigidbody = GetComponent<Rigidbody2D>();
         }
+
+        _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        _canvas = GetComponentInChildren<Canvas>();
+
+        _initialSortingOrder = _spriteRenderer.sortingOrder;
+        if (_canvas) _initialCanvasOrder = _canvas.sortingOrder;
     }
 
     void OnTriggerEnter2D(Collider2D other)

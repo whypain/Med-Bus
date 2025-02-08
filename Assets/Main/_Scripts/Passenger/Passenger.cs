@@ -2,7 +2,7 @@ using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Passenger : MonoBehaviour, IDropEffect
+public class Passenger : MonoBehaviour, IDroppable
 {
     // just a passenger
     [HideInInspector] public PassengerManager.SpawnPoint WaitingSpot;
@@ -12,11 +12,11 @@ public class Passenger : MonoBehaviour, IDropEffect
     public Sprite HeldSprite;
 
     public IllnessFlag Illness;
-    public string Dialogue;
+    public Dialogues Dialogue;
 
     [SerializeField] Draggable _draggable;
 
-    bool _isMouseOn { get => InputReader.IsMouseOn(gameObject); }
+    bool _isMouseOn;
     SpriteRenderer _spriteRenderer;
 
     void Start()
@@ -40,6 +40,8 @@ public class Passenger : MonoBehaviour, IDropEffect
         {
             _spriteRenderer.sprite = IdleSprite;
         }
+
+        _isMouseOn = InputReader.IsMouseOn(_spriteRenderer.gameObject);
     }
 
     void OnEnable()
@@ -59,7 +61,7 @@ public class Passenger : MonoBehaviour, IDropEffect
         AudioManager.Instance.PlayClickSFX();
 
         DialogueImage = IdleSprite; // TODO: Update when we have different expressions
-        DialogueUI.Instance.Show(Dialogue, DialogueImage);
+        DialogueUI.Instance.Show(Dialogue.Text, DialogueImage);
     }
 
     public void OnDropEffect()

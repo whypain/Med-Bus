@@ -106,7 +106,11 @@ MonoBehaviour:
   WaitingSpot:
     transform: {fileID: 0}
     isOccupied: 0
-  Details: {fileID: 11400000, guid: 7a3d85aec310e1b4daac501b5ec43b12, type: 2}
+  DialogueImage: {fileID: 0}
+  IdleSprite: {fileID: 0}
+  HeldSprite: {fileID: 0}
+  Illness: {fileID: 0}
+  Dialogue: 
   _draggable: {fileID: 75835862904415780}
 --- !u!114 &75835862904415780
 MonoBehaviour:
@@ -158,8 +162,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.68, y: 0}
-  m_Size: {x: 4.21, y: 9.73}
+  m_Offset: {x: -0.015771266, y: 0}
+  m_Size: {x: 2.881546, y: 9.7300005}
   m_Direction: 0
 --- !u!50 &6426035634951021162
 Rigidbody2D:
