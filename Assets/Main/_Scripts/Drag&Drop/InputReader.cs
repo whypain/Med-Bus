@@ -12,35 +12,33 @@ public class InputReader : MonoBehaviour
     public static UnityEvent<InputAction.CallbackContext> OnPressDown = new UnityEvent<InputAction.CallbackContext>();
     public static Vector2 CurrPos;
 
-    [SerializeField] InputActionReference _startDragAction;
     [SerializeField] InputActionReference _screenPos;
     [SerializeField] InputActionReference _clickAction;
     [SerializeField] InputActionReference _pressDownAction;
+    [SerializeField] float _dragThreshold = 0.1f;
+
+    private Vector2 _startPosition;
+    private bool _isPressing;
+    private bool _isDragging;
 
     private void OnEnable()
     {
-        _startDragAction.action.Enable();
-        _startDragAction.action.performed += OnStartDrag.Invoke;
-        _startDragAction.action.canceled += OnEndDrag.Invoke;
-
         _screenPos.action.Enable();
         _screenPos.action.performed += _ => CurrPos = _screenPos.action.ReadValue<Vector2>();
+        _screenPos.action.performed += OnPointerMoved;
 
         _clickAction.action.Enable();
-        _clickAction.action.performed += OnClick.Invoke;
 
         _pressDownAction.action.Enable();
+        _pressDownAction.action.started += OnPressStarted;
         _pressDownAction.action.performed += OnPressDown.Invoke;
+        _pressDownAction.action.canceled += OnPressReleased;
 
         GameManager.Instance.OnGameOver.AddListener(() => gameObject.SetActive(false));
     }
 
     private void OnDisable()
     {
-        _startDragAction.action.Disable();
-        _startDragAction.action.performed -= OnStartDrag.Invoke;
-        _startDragAction.action.canceled -= OnEndDrag.Invoke;
-
         _screenPos.action.Disable();
         _screenPos.action.performed -= _ => CurrPos = _screenPos.action.ReadValue<Vector2>();
 
@@ -48,9 +46,51 @@ public class InputReader : MonoBehaviour
         _clickAction.action.performed -= OnClick.Invoke;
 
         _pressDownAction.action.Disable();
+        _pressDownAction.action.started -= OnPressStarted;
         _pressDownAction.action.performed -= OnPressDown.Invoke;
+        _pressDownAction.action.canceled -= OnPressReleased;
 
         GameManager.Instance.OnGameOver.RemoveListener(() => gameObject.SetActive(false));
+    }
+
+    private void OnPressStarted(InputAction.CallbackContext _)
+    {
+        _startPosition = CurrPos;
+        _isPressing = true;
+        _isDragging = false;
+    }
+
+    private void OnPointerMoved(InputAction.CallbackContext context)
+    {
+        if (_isPressing)
+        {
+            Vector2 currentPosition = context.ReadValue<Vector2>();
+            float distance = Vector2.Distance(_startPosition, currentPosition);
+
+            if (distance > _dragThreshold && !_isDragging) 
+            {
+                _isDragging = true;
+                Debug.Log("Drag detected!");
+                OnStartDrag.Invoke(context);
+            }
+        }
+    }
+
+    private void OnPressReleased(InputAction.CallbackContext context)
+    {
+        if (_isDragging)
+        {
+            Debug.Log("Released");
+            OnEndDrag.Invoke(context);
+        }
+        else
+        {
+            Debug.Log("Click detected!");
+            OnClick.Invoke(context);
+        }
+
+        _isPressing = false;
+        _isDragging = false;
     }
 
     public static string GetMouseHoveredObject()
