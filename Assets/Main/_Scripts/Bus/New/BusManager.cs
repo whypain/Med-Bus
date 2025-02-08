@@ -13,6 +13,7 @@ public class BusManager : Singleton<BusManager>
 
     [SerializeField] Transform _pickupCheckPoint;
     [SerializeField] Transform _hospitalCheckPoint;
+    [SerializeField] Transform _outCheckPoint;
 
     List<RunningBusUnit> _allBusUnits = new List<RunningBusUnit>();
 
@@ -36,7 +37,7 @@ public class BusManager : Singleton<BusManager>
         GameObject newUnit = Instantiate(vehiclePrefab, _pickupCheckPoint.position, Quaternion.identity);
 
         newUnit.GetOrAddComponent(out RunningBusUnit runningUnit);
-        runningUnit.Initialize(_pickupCheckPoint, _hospitalCheckPoint, busUnit, maxPassenger);
+        runningUnit.Initialize(_pickupCheckPoint, _hospitalCheckPoint,_outCheckPoint, busUnit, maxPassenger);
 
         newUnit.name = busUnit.Name + $" {vehiclePrefab.name}";
         newUnit.GetComponentInChildren<SpriteRenderer>().sprite = busUnit.BusSprite;

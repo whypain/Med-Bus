@@ -18,6 +18,7 @@ public class RunningBusUnit : MonoBehaviour
     private AudioSource _audioSource;
     private Transform _pickupCheckPoint;
     private Transform _hospitalCheckPoint;
+    private Transform _outCheckPoint;
     private SpriteRenderer _spriteRenderer;
     private BusDropZone _dropZone;
 
@@ -30,12 +31,14 @@ public class RunningBusUnit : MonoBehaviour
     public UnityEvent OnPassengerUpdated = new UnityEvent();
     public UnityEvent OnMove = new UnityEvent();
 
+    bool _isMoving;
 
-    public void Initialize(Transform pickupCheckPoint, Transform medicineCheckPoint, BusType type, int maxPassenger)
+    public void Initialize(Transform pickupCheckPoint, Transform medicineCheckPoint, Transform outCheckPoint, BusType type, int maxPassenger)
     {
         _pickupCheckPoint = pickupCheckPoint;
         _hospitalCheckPoint = medicineCheckPoint;
         _maxPassenger = maxPassenger;
+        _outCheckPoint = outCheckPoint;
         _type = type;
     }
 
@@ -53,6 +56,7 @@ public class RunningBusUnit : MonoBehaviour
 
     private void MoveTo(Transform target, bool destroyOnArrive = false)
     {
+        _isMoving = true;
         OnMove?.Invoke();
 
         _spriteRenderer.sortingOrder = 99;
@@ -60,13 +64,14 @@ public class RunningBusUnit : MonoBehaviour
 
         _audioSource.PlayOneShot(_busMove);
         Sequence.Create()
-            .Chain(Tween.PositionX(transform, transform.position.x + Vector3.Distance(_pickupCheckPoint.position, _hospitalCheckPoint.position), 3))
+            .Chain(Tween.PositionX(transform, target.position.x, 3))
             .ChainCallback(() => transform.position = target.position)
             .ChainCallback(() => _spriteRenderer.sortingOrder = _initialSortingOrder)
             .ChainCallback(() => _dropZone.IsInteractable = true)
             .ChainCallback(() => _audioSource.PlayOneShot(_busStop))
             .ChainCallback(() =>
             {
+                _isMoving = false;
                 if (destroyOnArrive)
                     Destroy(gameObject);
             });
@@ -75,6 +80,7 @@ public class RunningBusUnit : MonoBehaviour
     private void OnClick(InputAction.CallbackContext ctx)
     {
         if (!_isMouseOn) return;
+        if(_isMoving) return;
 
         switch (_currentPhase)
         {
@@ -89,7 +95,7 @@ public class RunningBusUnit : MonoBehaviour
                 _currentPhase = Phase.GetMedicine;
                 break;
             case Phase.GetMedicine:
-                MoveTo(_pickupCheckPoint, true);
+                MoveTo(_outCheckPoint, true);
                 _currentPhase = Phase.Out;
                 break;
         }
