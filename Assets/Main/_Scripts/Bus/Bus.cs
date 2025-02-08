@@ -38,7 +38,7 @@ public class Bus : Singleton<Bus>
 
     public BusSeats BusSeats => _busSeats;
     public BusBehaviour Behaviour => _busBehaviour;
-    public BusState State { get; private set; }
+    public BusState State { get; set; }
 
     #region Animation Variables
     [SerializeField, Foldout("Animations")]

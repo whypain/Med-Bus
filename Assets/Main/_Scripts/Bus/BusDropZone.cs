@@ -2,8 +2,7 @@ using UnityEngine;
 
 public class BusDropZone : DropZone
 {
-    public RunningBusUnit Bus;
-
+    public RunningBusUnit RunBus;
     public BusType Type;
 
     public override void OnDrop(Draggable draggable)
@@ -12,7 +11,7 @@ public class BusDropZone : DropZone
 
         if (draggable.TryGetComponent(out Passenger passenger))
         {
-            if (Bus.TryAddPassenger(passenger) == false)
+            if (RunBus.TryAddPassenger(passenger) == false)
             {
                 draggable.ReturnToStartPosition();
                 return;
@@ -28,20 +27,22 @@ public class BusDropZone : DropZone
             ScoreSystem.Instance.AddScoreAndSubmission(passenger.Dialogue.Score);
             base.OnDrop(draggable);
         }
+
         if (draggable.TryGetComponent(out Pill pill))
         {
-            if (Bus.TryUsePill(pill) == false)
+            if (Type.Name != pill.Type.Illness.Name)
             {
-                draggable.ReturnToStartPosition();
+                ScoreSystem.Instance.AddPillSubmission();
+                base.OnDrop(draggable);
                 return;
             }
 
             ScoreSystem.Instance.AddScore(pill.Product.Score);
+            ScoreSystem.Instance.AddCorrectPillSubmission();
             Debug.LogFormat("<color=green><b>Score: +{0}</b></color>", pill.Product.Score);
             base.OnDrop(draggable);
         }
     }
-
     public override void OnHover(Draggable draggable)
     {
         if (IsInteractable)

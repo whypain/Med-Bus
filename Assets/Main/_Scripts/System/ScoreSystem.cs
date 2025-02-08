@@ -5,15 +5,27 @@ using UnityEngine;
 public class ScoreSystem : Singleton<ScoreSystem>
 {
     [SerializeField, BoxGroup("HUD")] TMP_Text _correctionTextBox;
+    [SerializeField, BoxGroup("HUD")] TMP_Text _correctionPillTextBox;
+
     [SerializeField, BoxGroup("HUD")] TMP_Text _totalSubmitTextBox;
-    // [SerializeField, BoxGroup("HUD")] TMP_Text _scoreTextBox;
+    [SerializeField, BoxGroup("HUD")] TMP_Text _totalPillSubmitTextBox;
+
     [SerializeField, BoxGroup("End Screen")] TMP_Text _endCorrectionTextBox;
+    [SerializeField, BoxGroup("End Screen")] TMP_Text _endCorrectionPillTextBox;
+
     [SerializeField, BoxGroup("End Screen")] TMP_Text _endTotalSubmitTextBox;
+    [SerializeField, BoxGroup("End Screen")] TMP_Text _endTotalPillSubmitTextBox;
+
     [SerializeField, BoxGroup("End Screen")] TMP_Text _endScoreTextBox;
 
     public int Score = 0;
+
     int _correctSubmit = 0;
+    int _correctPillSubmit = 0;
+
     int _totalSubmit = 0;
+    int _totalPillSubmit = 0;
+
     int _allPassengerCount;
 
     void Start()
@@ -25,7 +37,6 @@ public class ScoreSystem : Singleton<ScoreSystem>
         _correctionTextBox.text = $"{_correctSubmit}/{_totalSubmit}";
         _endCorrectionTextBox.text = $"{_correctSubmit}/{_totalSubmit}";
         _endScoreTextBox.text = $"{Score}";
-        // _scoreTextBox.text = $"{_score}";
     }
 
     public void Initialize(int allPassengerCount)
@@ -34,6 +45,15 @@ public class ScoreSystem : Singleton<ScoreSystem>
 
         _totalSubmitTextBox.text = $"{_totalSubmit}/{_allPassengerCount}";
         _endTotalSubmitTextBox.text = $"{_totalSubmit}/{_allPassengerCount}";
+
+        _totalPillSubmitTextBox.text = $"{_totalPillSubmit}/{_allPassengerCount}";
+        _endTotalPillSubmitTextBox.text = $"{_totalPillSubmit}/{_allPassengerCount}";
+
+        _correctionTextBox.text = $"{_correctSubmit}/{_totalSubmit}";
+        _endCorrectionTextBox.text = $"{_correctSubmit}/{_totalSubmit}";
+
+        _correctionPillTextBox.text = $"{_correctPillSubmit}/{_totalPillSubmit}";
+        _endCorrectionPillTextBox.text = $"{_correctPillSubmit}/{_totalPillSubmit}";
     }
 
     public void AddScoreAndSubmission(int score)
@@ -41,9 +61,7 @@ public class ScoreSystem : Singleton<ScoreSystem>
         Score += score;
         _correctSubmit++;
 
-        // _scoreTextBox.text = $"{_score}";
         _endScoreTextBox.text = $"{Score}";
-
         _correctionTextBox.text = $"{_correctSubmit}/{_totalSubmit}";
 
         AddSubmission();
@@ -53,8 +71,38 @@ public class ScoreSystem : Singleton<ScoreSystem>
     {
         Score += score;
 
-        // _scoreTextBox.text = $"{_score}";
         _endScoreTextBox.text = $"{Score}";
+    }
+
+    public void AddCorrectPillSubmission()
+    {
+        _correctPillSubmit++;
+        
+        _correctionPillTextBox.text = $"{_correctPillSubmit}/{_totalPillSubmit}";
+        _endCorrectionPillTextBox.text = $"{_correctPillSubmit}/{_totalPillSubmit}";
+
+        AddPillSubmission();
+
+        if (IsGameOver())
+        {
+            GameManager.Instance.GameOver();
+        }
+    }
+
+    public void AddPillSubmission()
+    {
+        _totalPillSubmit++;
+
+        _totalPillSubmitTextBox.text = $"{_totalPillSubmit}/{_allPassengerCount}";
+        _endTotalPillSubmitTextBox.text = $"{_totalPillSubmit}/{_allPassengerCount}";
+
+        _correctionPillTextBox.text = $"{_correctPillSubmit}/{_totalPillSubmit}";
+        _endCorrectionPillTextBox.text = $"{_correctPillSubmit}/{_totalPillSubmit}";
+
+        if (IsGameOver())
+        {
+            GameManager.Instance.GameOver();
+        }
     }
 
     public void AddSubmission()

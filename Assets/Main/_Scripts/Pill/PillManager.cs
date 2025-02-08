@@ -4,12 +4,14 @@ using SpawnPoint = PassengerManager.SpawnPoint;
 
 public class PillManager : Singleton<PillManager>
 {
+    [SerializeField] int _spawnCap = 100;
     [SerializeField] SpawnPoint[] _spawnPoints;
     [SerializeField] GameObject _pillPrefab;
 
     [SerializeField] PillType[] _pillType;
 
-    int _spawnCap => _spawnPoints.Length;
+    int _waitingCap => _spawnPoints.Length;
+    int _spawnedCount = 0;
 
     void Start()
     {
@@ -45,6 +47,12 @@ public class PillManager : Singleton<PillManager>
 
     void SpawnNewPill()
     {
+        if (_spawnedCount >= _spawnCap)
+        {
+            Debug.LogWarning("Spawn Cap reached");
+            return;
+        }
+
         var spot = GetFreeSpot();
         if (spot == null) return;
 
@@ -53,6 +61,8 @@ public class PillManager : Singleton<PillManager>
 
         pill.GetComponent<Pill>().Initialize(_pillType[Random.Range(0, _pillType.Length)]);
         spot.isOccupied = true;
+
+        _spawnedCount++;
     }
 
     void SpawnNewPills(int count)
@@ -64,9 +74,9 @@ public class PillManager : Singleton<PillManager>
             return;
         }
 
-        if (count > _spawnCap || count > GetFreeSpotCount())
+        if (count > _waitingCap || count > GetFreeSpotCount())
         {
-            Debug.LogWarning($"Too many Pills to spawn\n{count} > {_spawnCap} or {count} > {GetFreeSpotCount()}");
+            Debug.LogWarning($"Too many Pills to spawn\n{count} > {_waitingCap} or {count} > {GetFreeSpotCount()}");
             return;
         }
 

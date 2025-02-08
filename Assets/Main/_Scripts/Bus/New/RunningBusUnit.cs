@@ -48,7 +48,7 @@ public class RunningBusUnit : MonoBehaviour
         _currentPhase = Phase.PickupPassenger;
         _initialSortingOrder = _spriteRenderer.sortingOrder;
         _dropZone.Type = _type;
-        _dropZone.Bus = this;
+        _dropZone.RunBus = this;
     }
 
     private void MoveTo(Transform target, bool destroyOnArrive = false)
