@@ -1,13 +1,15 @@
+using UnityEditor.Animations;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "PassengerInfo", menuName = "Passenger/Info")]
 public class PassengerInfo : ScriptableObject
 {
     public IllnessFlag Illness;
-    public PassengerSpritesPair[] Sprites;
+    public AnimatorController AnimatorControl;
+    public PassengerAnimPair[] Sprites;
     public Dialogues[] Dialogues;
 
-    public PassengerSpritesPair GetRandomSprites()
+    public PassengerAnimPair GetRandomAnims()
     {
         return Sprites[Random.Range(0, Sprites.Length)];
     }
@@ -19,10 +21,10 @@ public class PassengerInfo : ScriptableObject
 }
 
 [System.Serializable]
-public struct PassengerSpritesPair
+public struct PassengerAnimPair
 {
-    public Sprite Idle;
-    public Sprite Held;
+    public AnimationClip IdleAnim;
+    public AnimationClip Held;
 }
 
 [System.Serializable]

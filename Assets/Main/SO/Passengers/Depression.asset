@@ -13,13 +13,14 @@ MonoBehaviour:
   m_Name: Depression
   m_EditorClassIdentifier: 
   Illness: {fileID: 11400000, guid: 60551c3b064e16a4a95b386cbc77a73d, type: 2}
+  AnimatorControl: {fileID: 9100000, guid: 374c80237d0e8a746a2e6c2115a12fdc, type: 2}
   Sprites:
-  - Idle: {fileID: 21300000, guid: 85171f84257d8de4a94a82cdf192c181, type: 3}
-    Held: {fileID: 21300000, guid: 6cb88eaec3bc3d04b8fd2df130e2e29f, type: 3}
-  - Idle: {fileID: 21300000, guid: f90fa3abb98550547b7c4bdc432047d7, type: 3}
-    Held: {fileID: 21300000, guid: b0e36b115150c8e48b50176c46e203f5, type: 3}
-  - Idle: {fileID: 21300000, guid: 72fb586e0dbdd674fa80af87dbd14d09, type: 3}
-    Held: {fileID: 21300000, guid: 7eb10e526674701439c7246ea21467f1, type: 3}
+  - IdleAnim: {fileID: 7400000, guid: 0e387eb514d1103428683c9e53aa643f, type: 2}
+    Held: {fileID: 7400000, guid: 0d0484aab46ec3c4083ff180e02eb2ff, type: 2}
+  - IdleAnim: {fileID: 7400000, guid: 9533bb58fad753d4fa1c93851f68bd6c, type: 2}
+    Held: {fileID: 7400000, guid: ed3af00cd81a51447ab286e75dc68b40, type: 2}
+  - IdleAnim: {fileID: 7400000, guid: a874f09f06c572143a36c1f2192f1381, type: 2}
+    Held: {fileID: 7400000, guid: f482c5e2e61ac544b82ef69116a649bd, type: 2}
   Dialogues:
   - Text: "\u0E09\u0E31\u0E19\u0E23\u0E39\u0E49\u0E2A\u0E36\u0E01\u0E40\u0E28\u0E23\u0E49\u0E32\u0E15\u0E25\u0E2D\u0E14\u0E40\u0E27\u0E25\u0E32
       \u0E40\u0E1B\u0E47\u0E19\u0E17\u0E38\u0E01\u0E27\u0E31\u0E19"

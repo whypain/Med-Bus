@@ -30,12 +30,16 @@ public class PassengerFactory : ScriptableObject
     {
         var passenger = Instantiate(_passengerPrefab).GetComponent<Passenger>();
 
-        var passengerSpritesPair = details.GetRandomSprites();
-        passenger.IdleSprite = passengerSpritesPair.Idle;
-        passenger.HeldSprite = passengerSpritesPair.Held;
+        var passengerAnimPair = details.GetRandomAnims();
+        Debug.Log(passengerAnimPair.IdleAnim.name);
 
-        var passengerSprite = passenger.GetComponent<SpriteRenderer>();
-        passengerSprite.sprite = passenger.IdleSprite;
+        var passengerAnim = passenger.GetComponent<Animator>();
+        passengerAnim.runtimeAnimatorController = details.AnimatorControl;
+
+        passenger.IdleAnim = passengerAnimPair.IdleAnim;
+        passenger.HeldAnim = passengerAnimPair.Held;
+        
+        passengerAnim.Play(passenger.IdleAnim.name);
 
         passenger.Illness = details.Illness;
         passenger.Dialogue = details.GetRandomDialogue();

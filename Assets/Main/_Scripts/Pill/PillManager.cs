@@ -16,6 +16,8 @@ public class PillManager : Singleton<PillManager>
     void Start()
     {
         SpawnNewPillsToFill();
+
+        _spawnCap = ScoreSystem.Instance.AllPassengerCount;
     }
 
     int GetFreeSpotCount()

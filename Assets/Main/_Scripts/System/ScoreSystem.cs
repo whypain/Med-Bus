@@ -26,7 +26,7 @@ public class ScoreSystem : Singleton<ScoreSystem>
     int _totalSubmit = 0;
     int _totalPillSubmit = 0;
 
-    int _allPassengerCount;
+    public int AllPassengerCount;
 
     void Start()
     {
@@ -41,13 +41,13 @@ public class ScoreSystem : Singleton<ScoreSystem>
 
     public void Initialize(int allPassengerCount)
     {
-        _allPassengerCount = allPassengerCount;
+        AllPassengerCount = allPassengerCount;
 
-        _totalSubmitTextBox.text = $"{_totalSubmit}/{_allPassengerCount}";
-        _endTotalSubmitTextBox.text = $"{_totalSubmit}/{_allPassengerCount}";
+        _totalSubmitTextBox.text = $"{_totalSubmit}/{AllPassengerCount}";
+        _endTotalSubmitTextBox.text = $"{_totalSubmit}/{AllPassengerCount}";
 
-        _totalPillSubmitTextBox.text = $"{_totalPillSubmit}/{_allPassengerCount}";
-        _endTotalPillSubmitTextBox.text = $"{_totalPillSubmit}/{_allPassengerCount}";
+        _totalPillSubmitTextBox.text = $"{_totalPillSubmit}/{AllPassengerCount}";
+        _endTotalPillSubmitTextBox.text = $"{_totalPillSubmit}/{AllPassengerCount}";
 
         _correctionTextBox.text = $"{_correctSubmit}/{_totalSubmit}";
         _endCorrectionTextBox.text = $"{_correctSubmit}/{_totalSubmit}";
@@ -93,8 +93,8 @@ public class ScoreSystem : Singleton<ScoreSystem>
     {
         _totalPillSubmit++;
 
-        _totalPillSubmitTextBox.text = $"{_totalPillSubmit}/{_allPassengerCount}";
-        _endTotalPillSubmitTextBox.text = $"{_totalPillSubmit}/{_allPassengerCount}";
+        _totalPillSubmitTextBox.text = $"{_totalPillSubmit}/{AllPassengerCount}";
+        _endTotalPillSubmitTextBox.text = $"{_totalPillSubmit}/{AllPassengerCount}";
 
         _correctionPillTextBox.text = $"{_correctPillSubmit}/{_totalPillSubmit}";
         _endCorrectionPillTextBox.text = $"{_correctPillSubmit}/{_totalPillSubmit}";
@@ -109,8 +109,8 @@ public class ScoreSystem : Singleton<ScoreSystem>
     {
         _totalSubmit++;
 
-        _totalSubmitTextBox.text = $"{_totalSubmit}/{_allPassengerCount}";
-        _endTotalSubmitTextBox.text = $"{_totalSubmit}/{_allPassengerCount}";
+        _totalSubmitTextBox.text = $"{_totalSubmit}/{AllPassengerCount}";
+        _endTotalSubmitTextBox.text = $"{_totalSubmit}/{AllPassengerCount}";
 
         _correctionTextBox.text = $"{_correctSubmit}/{_totalSubmit}";
         _endCorrectionTextBox.text = $"{_correctSubmit}/{_totalSubmit}";
@@ -123,6 +123,6 @@ public class ScoreSystem : Singleton<ScoreSystem>
 
     public bool IsGameOver()
     {
-        return _totalSubmit >= _allPassengerCount;
+        return _totalSubmit >= AllPassengerCount;
     }
 }

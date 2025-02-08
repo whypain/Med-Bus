@@ -36,7 +36,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 488.54974, y: -402.60538}
+  m_AnchoredPosition: {x: 459.92075, y: -418.6714}
   m_SizeDelta: {x: 447.3794, y: 103.68}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2795151479434007472
@@ -359,8 +359,8 @@ MonoBehaviour:
   _duration: 0.3
   _ease: 27
   _textBox: {fileID: 6635062781001076314}
-  _personRenderer: {fileID: 1343307498758858589}
   _container: {fileID: 2324532584791223733}
+  _animator: {fileID: 2180568486663347720}
   WasShowing: 0
 --- !u!1 &6550392674918573816
 GameObject:
@@ -374,6 +374,7 @@ GameObject:
   - component: {fileID: 3216048156258283976}
   - component: {fileID: 1343307498758858589}
   - component: {fileID: 975102114267452977}
+  - component: {fileID: 2180568486663347720}
   m_Layer: 5
   m_Name: PersonSprite
   m_TagString: Untagged
@@ -390,15 +391,15 @@ RectTransform:
   m_GameObject: {fileID: 6550392674918573816}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.66, y: 0.66, z: 0.66}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 2324532584791223733}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -280, y: -114}
-  m_SizeDelta: {x: 209.1616, y: 706.4023}
+  m_AnchoredPosition: {x: -306, y: -96}
+  m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3216048156258283976
 CanvasRenderer:
@@ -428,7 +429,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 0ee20bc3b5ca0ed41b35ddbb0b24521d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7568adeedbbe1ff4bab2de47ea7a66b5, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -458,6 +459,28 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!95 &2180568486663347720
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6550392674918573816}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 6413551c21cecb54aa7e8ae88437aa8d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8309287680665500314
 GameObject:
   m_ObjectHideFlags: 0

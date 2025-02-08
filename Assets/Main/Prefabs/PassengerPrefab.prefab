@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8674905201551953161}
   - component: {fileID: 6426035634951021162}
   - component: {fileID: 3266905611043336330}
+  - component: {fileID: 786493063357827411}
   m_Layer: 0
   m_Name: PassengerPrefab
   m_TagString: Untagged
@@ -80,7 +81,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 20
-  m_Sprite: {fileID: 21300000, guid: 0ee20bc3b5ca0ed41b35ddbb0b24521d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7eb10e526674701439c7246ea21467f1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -186,11 +187,32 @@ MonoBehaviour:
   WaitingSpot:
     transform: {fileID: 0}
     isOccupied: 0
-  DialogueImage: {fileID: 0}
-  IdleSprite: {fileID: 0}
-  HeldSprite: {fileID: 0}
+  IdleAnim: {fileID: 0}
+  HeldAnim: {fileID: 0}
   Illness: {fileID: 0}
   Dialogue:
     Text: 
     Score: 0
   _draggable: {fileID: 75835862904415780}
+--- !u!95 &786493063357827411
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2844046397701285365}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 374c80237d0e8a746a2e6c2115a12fdc, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
