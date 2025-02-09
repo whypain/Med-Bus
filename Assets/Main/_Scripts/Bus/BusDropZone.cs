@@ -20,11 +20,15 @@ public class BusDropZone : DropZone
             if (Type.Name != passenger.Illness.Name)
             {
                 ScoreSystem.Instance.AddSubmission();
+                AudioManager.Instance.PlaySFX(AudioManager.Instance.WrongSFX);
+
                 base.OnDrop(draggable);
                 return;
             }
 
             ScoreSystem.Instance.AddScoreAndSubmission(passenger.Dialogue.Score);
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.CorrectSFX);
+
             base.OnDrop(draggable);
         }
 
@@ -33,12 +37,17 @@ public class BusDropZone : DropZone
             if (Type.Name != pill.Type.Illness.Name)
             {
                 ScoreSystem.Instance.AddPillSubmission();
+                AudioManager.Instance.PlaySFX(AudioManager.Instance.WrongSFX);
+
                 base.OnDrop(draggable);
                 return;
             }
 
             ScoreSystem.Instance.AddScore(pill.Product.Score);
             ScoreSystem.Instance.AddCorrectPillSubmission();
+
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.CorrectSFX);
+
             Debug.LogFormat("<color=green><b>Score: +{0}</b></color>", pill.Product.Score);
             base.OnDrop(draggable);
         }
