@@ -5,7 +5,6 @@ using UnityEngine;
 public class PassengerInfo : ScriptableObject
 {
     public IllnessFlag Illness;
-    public AnimatorController AnimatorControl;
     public PassengerAnimPair[] Sprites;
     public Dialogues[] Dialogues;
 

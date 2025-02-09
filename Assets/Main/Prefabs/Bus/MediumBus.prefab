@@ -124,7 +124,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.59688735, y: 0.8270397}
+  m_Offset: {x: 1.0218875, y: 0.8270397}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -134,7 +134,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 9.734322, y: 4.3459206}
+  m_Size: {x: 10.584322, y: 4.3459206}
   m_EdgeRadius: 0
 --- !u!114 &1087829622200064197
 MonoBehaviour:
@@ -169,7 +169,8 @@ MonoBehaviour:
   _duration: 0.3
   _sizeMultiplier: 1.2
   ease: 27
-  _busCapacity: {fileID: 0}
+  RunBus: {fileID: 0}
+  Type: {fileID: 0}
 --- !u!1 &7777631631721129834
 GameObject:
   m_ObjectHideFlags: 0
@@ -218,6 +219,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _busMove: {fileID: 8300000, guid: 42fd946a09363ee4a826448d3d4c0e54, type: 3}
   _busStop: {fileID: 8300000, guid: b8ba44bdacdbbb84aab99f3e5b75a35f, type: 3}
+  OnBoardPassengers: []
+  OnPassengerUpdated:
+    m_PersistentCalls:
+      m_Calls: []
+  OnMove:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!82 &7569815005011127732
 AudioSource:
   m_ObjectHideFlags: 0

@@ -1,6 +1,8 @@
 using NaughtyAttributes;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class Passenger : MonoBehaviour, IDroppable
 {
@@ -12,6 +14,8 @@ public class Passenger : MonoBehaviour, IDroppable
     public IllnessFlag Illness;
     public Dialogues Dialogue;
 
+    [SerializeField] GameObject _illnessBubble;
+    [SerializeField] TMP_Text _illnessTextBox;
     [SerializeField] Draggable _draggable;
 
     bool _isMouseOn;
@@ -20,6 +24,9 @@ public class Passenger : MonoBehaviour, IDroppable
     void Start()
     {
         _animation = GetComponent<Animator>();
+
+        _illnessBubble.SetActive(SceneManager.GetActiveScene().name == "BusStop2");
+        _illnessTextBox.text = Illness.Symptoms[Random.Range(0, Illness.Symptoms.Length)];
 
         if (WaitingSpot == null || WaitingSpot.transform == null)
         {
@@ -32,11 +39,13 @@ public class Passenger : MonoBehaviour, IDroppable
     {
         if (_draggable.IsDragging)
         {
-            _animation.Play(HeldAnim.name);
+            if (_animation.GetCurrentAnimatorStateInfo(0).IsName(IdleAnim.name))
+                _animation.Play(HeldAnim.name);
         }
         else if (transform.position == WaitingSpot.transform.position)
         {
-            _animation.Play(IdleAnim.name);
+            if (_animation.GetCurrentAnimatorStateInfo(0).IsName(HeldAnim.name))
+                _animation.Play(IdleAnim.name);
         }
 
         _isMouseOn = InputReader.IsMouseOn(gameObject);
@@ -58,7 +67,7 @@ public class Passenger : MonoBehaviour, IDroppable
 
         AudioManager.Instance.PlayClickSFX();
 
-        DialogueUI.Instance.Show(Dialogue.Text, IdleAnim);
+        DialogueUI.Instance?.Show(Dialogue.Text, IdleAnim);
     }
 
     public void OnDropEffect()

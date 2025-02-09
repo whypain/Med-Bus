@@ -13,4 +13,24 @@ MonoBehaviour:
   m_Name: Schizophrenia
   m_EditorClassIdentifier: 
   Name: SCHIZOPHRENIA
-  Sprite: {fileID: 21300000, guid: e9fb9b2d6f9948e48b865928925f8472, type: 3}
+  Symptoms:
+  - Persecutory delusions
+  - Thought insertion
+  - Olfactory hallucination
+  - Mutism
+  - Grandiose delusions
+  - Delusions of control
+  - Tactile hallucination
+  - Catatonic excitement
+  - Erotomanic delusions
+  - Auditory hallucination
+  - Clanging
+  - Avolition
+  - Somatic delusions
+  - Visual hallucination
+  - Word salad
+  - Anhedonia
+  - Thought withdrawal
+  - Gustatory hallucination
+  - Catatonic behavior
+  - Asociality

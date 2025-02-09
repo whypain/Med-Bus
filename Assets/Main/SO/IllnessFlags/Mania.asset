@@ -13,4 +13,17 @@ MonoBehaviour:
   m_Name: Mania
   m_EditorClassIdentifier: 
   Name: MANIA
-  Sprite: {fileID: 21300000, guid: e9fb9b2d6f9948e48b865928925f8472, type: 3}
+  Symptoms:
+  - Irritable mood
+  - Fatigue
+  - Distractability
+  - Increased energy
+  - Distress
+  - Increase activity
+  - Grandiosity
+  - Psychomotor agitation
+  - Talkative
+  - Social impairment
+  - Flight of ideas
+  - Occupational impairment
+  - Loss of functioning

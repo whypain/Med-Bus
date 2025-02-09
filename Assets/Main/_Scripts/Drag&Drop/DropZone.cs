@@ -47,13 +47,15 @@ public class DropZone : MonoBehaviour, IDropZone
         _originalScale = target.localScale;
 
         Tween.Scale(target,
-            endValue: target.localScale * multiplier, duration: _duration, ease: ease);
+            endValue: target.localScale * multiplier, duration: _duration, ease: ease)
+            .OnComplete(() => target.localScale = _originalScale * multiplier);
     }
 
     void OnExitHoverAnim(Transform target)
     {
         Tween.Scale(target,
-            startValue: _originalScale * _sizeMultiplier, endValue: _originalScale, duration: _duration, ease: ease);
+            startValue: _originalScale * _sizeMultiplier, endValue: _originalScale, duration: _duration, ease: ease)
+            .OnComplete(() => target.localScale = _originalScale);
     }
 
 }

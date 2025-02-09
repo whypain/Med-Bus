@@ -35,14 +35,17 @@ public class Draggable : MonoBehaviour
         if (!_pinStartPosition) return;
         Sequence.Create()
                 .Chain(Tween.RigidbodyMovePosition(_rigidbody, endValue: _startPosition, _moveDuration, _ease));
+
+        _spriteRenderer.sortingOrder = _initialSortingOrder;
+        if (_canvas) _canvas.sortingOrder = _initialCanvasOrder;
     }
 
     private void StartDrag(InputAction.CallbackContext context)
     {
         if (!_isMouseOn) return;
 
-        _spriteRenderer.sortingOrder = 99;
-        if (_canvas) _canvas.sortingOrder = 99;
+        _spriteRenderer.sortingOrder = 100;
+        if (_canvas) _canvas.sortingOrder = 100;
 
         AudioManager.Instance.PlayClickSFX();
 
@@ -58,7 +61,7 @@ public class Draggable : MonoBehaviour
         if (!IsDragging) return;
 
         IsDragging = false;
-        
+
         if (_dropZone && _dropZone.IsInteractable)
         {
             _dropZone.OnDrop(this);
@@ -72,7 +75,7 @@ public class Draggable : MonoBehaviour
         }
 
         _spriteRenderer.sortingOrder = _initialSortingOrder;
-       if (_canvas) _canvas.sortingOrder = _initialCanvasOrder;
+        if (_canvas) _canvas.sortingOrder = _initialCanvasOrder;
 
         Debug.Log($"End dragging {gameObject.name}");
     }

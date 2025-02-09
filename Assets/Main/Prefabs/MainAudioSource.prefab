@@ -48,3 +48,5 @@ MonoBehaviour:
   _gameOverSound: {fileID: 8300000, guid: ff63fd2a48622984fbdca8d67e0b768a, type: 3}
   _bgm: {fileID: 8300000, guid: e1663ac3b0169e443a4631f517524971, type: 3}
   _ambient: {fileID: 8300000, guid: 51c82247540aa4a4dbfefda336e0586d, type: 3}
+  _correctSFX: {fileID: 8300000, guid: 4ab2b05cdde38e84488f3ab0b68c1cca, type: 3}
+  _wrongSFX: {fileID: 8300000, guid: a5be31f0857aa5c4dbed3be3aa9e7ff0, type: 3}

@@ -4,7 +4,7 @@ using UnityEngine;
 public class IllnessFlag : ScriptableObject
 {
     public string Name;
-    public Sprite Sprite;
+    public string[] Symptoms;
 }
 
 

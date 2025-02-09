@@ -34,7 +34,6 @@ public class PassengerFactory : ScriptableObject
         Debug.Log(passengerAnimPair.IdleAnim.name);
 
         var passengerAnim = passenger.GetComponent<Animator>();
-        passengerAnim.runtimeAnimatorController = details.AnimatorControl;
 
         passenger.IdleAnim = passengerAnimPair.IdleAnim;
         passenger.HeldAnim = passengerAnimPair.Held;
