@@ -3495,18 +3495,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: DialogueUI, Assembly-CSharp
-        m_MethodName: HideDebug
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!4 &1207383506
 Transform:
   m_ObjectHideFlags: 0
@@ -8070,6 +8058,22 @@ PrefabInstance:
     - target: {fileID: 7089029138283131124, guid: 69724930b34483046ab1f04abe975971, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364388914924549141, guid: 69724930b34483046ab1f04abe975971, type: 3}
+      propertyPath: _time
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 7364388914924549141, guid: 69724930b34483046ab1f04abe975971, type: 3}
+      propertyPath: _endTimerTextBox
+      value: 
+      objectReference: {fileID: 1921392440}
+    - target: {fileID: 7364388914924549141, guid: 69724930b34483046ab1f04abe975971, type: 3}
+      propertyPath: _onTimerEnd.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1207383505}
+    - target: {fileID: 7364388914924549141, guid: 69724930b34483046ab1f04abe975971, type: 3}
+      propertyPath: _onTimerEnd.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: GameOver
       objectReference: {fileID: 0}
     - target: {fileID: 8235846976365050105, guid: 69724930b34483046ab1f04abe975971, type: 3}
       propertyPath: m_AnchorMax.y
