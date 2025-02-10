@@ -5,7 +5,6 @@ using NaughtyAttributes;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using System.Collections;
-using UnityEditor.Animations;
 
 public class DialogueUI : Singleton<DialogueUI>
 {

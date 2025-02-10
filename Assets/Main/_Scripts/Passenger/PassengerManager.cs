@@ -5,10 +5,12 @@ using UnityEngine;
 public class PassengerManager : Singleton<PassengerManager>
 {
     [SerializeField] PassengerFactory _factory;
-    public int AllPassengerCount => _factory.AllPassengerCount;
 
     [Header("Spawn Settings")]
     [SerializeField] SpawnPoint[] _spawnPoints;
+    [SerializeField] PassengerInfo[] _passengerInfos;
+    public int AllPassengerCount => 100;
+    private int _currentPassengerCount;
 
     [Header("Debug")]
     [ShowNativeProperty] int _spawnCap => _spawnPoints.Length;
@@ -68,18 +70,8 @@ public class PassengerManager : Singleton<PassengerManager>
             return null;
         }
 
-        if (_factory.HasPassenger() == false)
-        {
-            Debug.LogWarning("No passengers to spawn");
-            return null;
-        }
-
-        var passenger = _factory.CreateNewPassenger();
-        if (passenger == null)
-        {
-            Debug.LogWarning("Failed to create passenger");
-            return null;
-        }
+        var passenger = _factory.CreatePassenger(_passengerInfos[Random.Range(0, _passengerInfos.Length)]);
+        _currentPassengerCount++;
 
         _waitingPassenger++;
         spawn.isOccupied = true;
@@ -124,12 +116,6 @@ public class PassengerManager : Singleton<PassengerManager>
     void Awake()
     {
         _waitingPassenger = 0;
-
-        if (_factory.CurrentPassengerCount < AllPassengerCount)
-        {
-            Debug.Log("Initialize queue");
-            _factory.InitializeQueue();
-        }
     }
 
     void Start()

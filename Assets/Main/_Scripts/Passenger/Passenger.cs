@@ -53,11 +53,15 @@ public class Passenger : MonoBehaviour, IDroppable
 
     void OnEnable()
     {
+        if (gameObject.scene.name != "BusStop") return;
+
         InputReader.OnClick.AddListener(Talk);
     }
 
     void OnDisable()
     {
+        if (gameObject.scene.name != "BusStop") return;
+
         InputReader.OnClick.RemoveListener(Talk);
     }
 

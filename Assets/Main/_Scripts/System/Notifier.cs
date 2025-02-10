@@ -13,6 +13,7 @@ public class Notifier : Singleton<Notifier>
 
     Vector3 _initialPosition;
     RectTransform _rectTransform;
+    CanvasGroup _canvasGroup;
 
     float _timer;
 
@@ -21,8 +22,10 @@ public class Notifier : Singleton<Notifier>
     private void Awake()
     {
         _rectTransform = GetComponent<RectTransform>();
+        _canvasGroup = GetComponent<CanvasGroup>();
 
         _initialPosition = _textBox.transform.position;
+        _canvasGroup.alpha = 0;
         transform.position = _initialPosition.With(y: _initialPosition.y - _animDistance);
     }
 
@@ -38,6 +41,8 @@ public class Notifier : Singleton<Notifier>
 
             return;
         }
+
+        _canvasGroup.alpha = 1;
 
         _isAnimating = true;
         _textBox.text = message;
@@ -56,6 +61,8 @@ public class Notifier : Singleton<Notifier>
             .Chain(Tween.UIAnchoredPositionY(
                     _rectTransform, startValue: _initialPosition.y, endValue: _initialPosition.y - _animDistance, _animDuration, _ease))
                 .ChainCallback(() => _isAnimating = false);
+
+        _canvasGroup.alpha = 0;
     }
 
     void Update()
