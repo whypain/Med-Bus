@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using NaughtyAttributes;
 using UnityEngine;
 using SpawnPoint = PassengerManager.SpawnPoint;
@@ -9,6 +11,8 @@ public class PillManager : Singleton<PillManager>
     [SerializeField] GameObject _pillPrefab;
 
     [SerializeField] PillType[] _pillType;
+
+    public List<Pill> _waitingPills;
 
     int _waitingCap => _spawnPoints.Length;
     int _spawnedCount = 0;
@@ -47,7 +51,7 @@ public class PillManager : Singleton<PillManager>
         return null;
     }
 
-    void SpawnNewPill()
+    async Task SpawnNewPill()
     {
         if (_spawnedCount >= _spawnCap)
         {
@@ -61,13 +65,16 @@ public class PillManager : Singleton<PillManager>
         var pill = Instantiate(_pillPrefab, spot.position, Quaternion.identity);
         pill.transform.SetParent(spot.transform);
 
-        pill.GetComponent<Pill>().Initialize(_pillType[Random.Range(0, _pillType.Length)]);
+        Pill thisPill = pill.GetComponent<Pill>();
+
+        await thisPill.Initialize(_pillType[Random.Range(0, _pillType.Length)]);
         spot.isOccupied = true;
 
         _spawnedCount++;
+        _waitingPills.Add(thisPill);
     }
 
-    void SpawnNewPills(int count)
+    async Task SpawnNewPills(int count)
     {
         Debug.Log("Spawn New Pills");
         if (count <= 0)
@@ -84,16 +91,28 @@ public class PillManager : Singleton<PillManager>
 
         for (int i = 0; i < count; i++)
         {
-            SpawnNewPill();
+            await SpawnNewPill();
         }
     }
 
-    public void SpawnNewPillsToFill()
+    public async void SpawnNewPillsToFill()
     {
-        SpawnNewPills(GetFreeSpotCount());
+        await SpawnNewPills(GetFreeSpotCount());
     }
 
-    public void RemoveWaitingPills(Pill pill)
+    public bool DoesHaveWaiting(Pill type)
+    {
+        foreach (var pill in _waitingPills)
+        {
+            if (type.Product == pill.Product)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public async void RemoveWaitingPills(Pill pill)
     {
         Debug.Log("Removing pill from waiting list");
 
@@ -106,6 +125,8 @@ public class PillManager : Singleton<PillManager>
             }
         }
 
-        SpawnNewPill();
+        _waitingPills.Remove(pill);
+
+        await SpawnNewPill();
     }
 }

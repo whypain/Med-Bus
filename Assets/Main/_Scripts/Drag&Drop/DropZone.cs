@@ -33,12 +33,15 @@ public class DropZone : MonoBehaviour, IDropZone
         _dropAnimation.PlayOnDiffTarget(draggable.transform, () =>
         {
             draggable.gameObject.SetActive(false);
+            draggable.transform.localScale = _originalScale;
+
             if (draggable.TryGetComponent(out IDroppable dropEffect))
             {
                 dropEffect.OnDropEffect();
             }
 
-            draggable.transform.localScale = _originalScale;
+            Destroy(draggable.gameObject);
+
         });
     }
 

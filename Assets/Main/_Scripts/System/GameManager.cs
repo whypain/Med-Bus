@@ -12,6 +12,7 @@ public class GameManager : Singleton<GameManager>
     {
         PrimeTweenConfig.warnEndValueEqualsCurrent = false;
         PrimeTweenConfig.warnTweenOnDisabledTarget = false;
+        
     }
 
     void Start()

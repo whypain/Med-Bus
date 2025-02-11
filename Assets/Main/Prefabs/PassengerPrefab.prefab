@@ -194,8 +194,8 @@ MonoBehaviour:
   Dialogue:
     Text: 
     Score: 0
-  _illnessBubble: {fileID: 7530717686338301349}
-  _illnessTextBox: {fileID: 8692783680971871933}
+  IllnessBubble: {fileID: 8853866512017444431}
+  IllnessTextBox: {fileID: 8692783680971871933}
   _draggable: {fileID: 75835862904415780}
 --- !u!95 &786493063357827411
 Animator:

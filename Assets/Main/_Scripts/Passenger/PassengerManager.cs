@@ -1,5 +1,8 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using NaughtyAttributes;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [DefaultExecutionOrder(-1)]
 public class PassengerManager : Singleton<PassengerManager>
@@ -10,11 +13,11 @@ public class PassengerManager : Singleton<PassengerManager>
     [SerializeField] SpawnPoint[] _spawnPoints;
     [SerializeField] PassengerInfo[] _passengerInfos;
     public int AllPassengerCount => 100;
-    private int _currentPassengerCount;
+    private int _currentPassengerCount = 0;
 
     [Header("Debug")]
     [ShowNativeProperty] int _spawnCap => _spawnPoints.Length;
-    [SerializeField, ReadOnly] int _waitingPassenger;
+    [SerializeField] List<Passenger> _waitingPassenger;
 
     #region SpawnFunctions
 
@@ -61,31 +64,52 @@ public class PassengerManager : Singleton<PassengerManager>
     }
 
     [Button("Spawn New Passenger")]
-    Passenger SpawnNewPassenger()
+    async Task SpawnNewPassenger()
     {
+        if (_currentPassengerCount >= AllPassengerCount)
+        {
+            Debug.LogWarning("All passengers are spawned");
+            return;
+        }
+
         SpawnPoint spawn = GetFreeSpot();
         if (spawn == null)
         {
             Debug.LogWarning("No free spots to spawn passenger");
-            return null;
+            return;
         }
 
         var passenger = _factory.CreatePassenger(_passengerInfos[Random.Range(0, _passengerInfos.Length)]);
-        _currentPassengerCount++;
 
-        _waitingPassenger++;
+        _waitingPassenger.Add(passenger);
         spawn.isOccupied = true;
 
         passenger.transform.position = spawn.position;
         passenger.GetComponent<Draggable>().SetStartPosition(spawn.position);
         passenger.WaitingSpot = spawn;
 
-        Debug.Log("Successfully Spawned New Passenger");
+        if (SceneManager.GetActiveScene().name != "BusStop2")
+        {
+            _currentPassengerCount++;
+            passenger.IllnessBubble.SetActive(false);
+            Debug.Log("Successfully Spawned New Passenger");
+            return;
+        }
 
-        return passenger;
+        passenger.IllnessBubble.SetActive(true);
+        string illness = passenger.Illness.Symptoms[Random.Range(0, passenger.Illness.Symptoms.Length)];
+        while (DoesSameWaiting(illness))
+        {
+            illness = passenger.Illness.Symptoms[Random.Range(0, passenger.Illness.Symptoms.Length)];
+        }
+        
+        passenger.IllnessTextBox.text = illness;
+        _currentPassengerCount++;
+        
+        await Task.Yield();
     }
 
-    void SpawnNewPassengers(int count)
+    async Task SpawnNewPassengers(int count)
     {
         Debug.Log("Spawn New Passengers");
         if (count <= 0)
@@ -102,20 +126,20 @@ public class PassengerManager : Singleton<PassengerManager>
 
         for (int i = 0; i < count; i++)
         {
-            SpawnNewPassenger();
+            await SpawnNewPassenger();
         }
     }
 
-    public void SpawnNewPassengersToFill()
+    public async void SpawnNewPassengersToFill()
     {
-        SpawnNewPassengers(GetFreeSpotCount());
+        await SpawnNewPassengers(GetFreeSpotCount());
     }
 
     #endregion
 
     void Awake()
     {
-        _waitingPassenger = 0;
+        _waitingPassenger = new List<Passenger>();
     }
 
     void Start()
@@ -123,12 +147,25 @@ public class PassengerManager : Singleton<PassengerManager>
         SpawnNewPassengersToFill();
     }
 
-    public void RemoveWaitingPassenger(Passenger passenger)
+    bool DoesSameWaiting(string illness)
+    {
+        foreach (var waitingPassenger in _waitingPassenger)
+        {
+            if (illness == waitingPassenger.IllnessTextBox.text)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public async void RemoveWaitingPassenger(Passenger passenger)
     {
         passenger.WaitingSpot.isOccupied = false;
-        _waitingPassenger--;
+        _waitingPassenger.Remove(passenger);
 
-        SpawnNewPassenger();
+        await SpawnNewPassenger();
     }
 
 }

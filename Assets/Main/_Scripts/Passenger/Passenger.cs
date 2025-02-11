@@ -14,8 +14,8 @@ public class Passenger : MonoBehaviour, IDroppable
     public IllnessFlag Illness;
     public Dialogues Dialogue;
 
-    [SerializeField] GameObject _illnessBubble;
-    [SerializeField] TMP_Text _illnessTextBox;
+    public GameObject IllnessBubble;
+    public TMP_Text IllnessTextBox;
     [SerializeField] Draggable _draggable;
 
     bool _isMouseOn;
@@ -24,9 +24,6 @@ public class Passenger : MonoBehaviour, IDroppable
     void Start()
     {
         _animation = GetComponent<Animator>();
-
-        _illnessBubble.SetActive(SceneManager.GetActiveScene().name == "BusStop2");
-        _illnessTextBox.text = Illness.Symptoms[Random.Range(0, Illness.Symptoms.Length)];
 
         if (WaitingSpot == null || WaitingSpot.transform == null)
         {

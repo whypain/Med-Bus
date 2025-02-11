@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 
@@ -10,15 +11,22 @@ public class Pill : MonoBehaviour, IDroppable
 
     public PillProduct Product;
 
-    public void Initialize(PillType type)
+    public async Task Initialize(PillType type)
     {
         Type = type;
 
         Product = type.PillTypes[Random.Range(0, type.PillTypes.Count)];
 
+        while (PillManager.Instance.DoesHaveWaiting(this))
+        {
+            Product = type.PillTypes[Random.Range(0, type.PillTypes.Count)];
+        }
+
         _sign.text = Product.Name;
 
         SpawnPosition = transform.position;
+
+        await Task.Yield();
     }
 
     public void OnDropEffect()
