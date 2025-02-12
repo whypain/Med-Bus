@@ -14,6 +14,7 @@ public class Timer : Singleton<Timer>
     float _timeRemaining => _time - _elapsedTime;
 
     bool _timeEnded;
+    bool _timerPaused;
 
     public string FormatTime()
     {
@@ -38,6 +39,16 @@ public class Timer : Singleton<Timer>
         _onTimerEnd.Invoke();
     }
 
+    public void PauseTimer()
+    {
+        _timerPaused = true;
+    }
+
+    public void ResumeTimer()
+    {
+        _timerPaused = false;
+    }
+
     public void StopTimer()
     {
         _timeEnded = true;
@@ -45,7 +56,7 @@ public class Timer : Singleton<Timer>
 
     void Update()
     {
-        if (_timeEnded) return;
+        if (_timeEnded || _timerPaused) return;
 
         _elapsedTime += Time.deltaTime;
 

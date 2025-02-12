@@ -10,6 +10,7 @@ public class LoadAdditiveScene : MonoBehaviour
             if (!SceneManager.GetSceneByName(sceneName).isLoaded)
             {
                 SceneManager.LoadScene(sceneName, LoadSceneMode.Additive);
+                Timer.Instance?.PauseTimer();
             }
         }
     }

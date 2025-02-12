@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class AudioManager : Singleton<AudioManager>
 {
@@ -86,5 +87,15 @@ public class AudioManager : Singleton<AudioManager>
     {
         PlayMainAudio(Bgm);
         PlayAmbientAudio(Ambient);
+    }
+
+    void Start()
+    {
+        Button[] buttons = FindObjectsByType<Button>(FindObjectsSortMode.None);
+
+        foreach (Button button in buttons)
+        {
+            button.onClick.AddListener(PlayClickSFX);
+        }
     }
 }

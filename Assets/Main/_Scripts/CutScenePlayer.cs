@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Video;
 
@@ -21,50 +22,54 @@ public class CutScenePlayer : MonoBehaviour
         _videoPlayer.url = path;
 
         _videoPlayer.Prepare();
-        _videoPlayer.prepareCompleted += (vp) => PlayCutScene();
     }
 
-    void PlayCutScene()
+    public async void PlayCutScene()
     {
         Debug.Log("Cutscene started");
         _videoPlayer.Play();
 
+        await ToggleObjects(true);
+
         OnCutSceneStart.Invoke();
-
-        foreach (var obj in _objectsToDisable)
-        {
-            obj.SetActive(false);
-        }
-
-        foreach (var obj in _objectsToEnable)
-        {
-            obj.SetActive(true);
-        }
-    }
-
-    void OnCutSceneEnded()
-    {
-        OnCutSceneEnd.Invoke();
-        Debug.Log("Cutscene ended");
-
-        foreach (var obj in _objectsToDisable)
-        {
-            obj.SetActive(true);
-        }
-
-        foreach (var obj in _objectsToEnable)
-        {
-            obj.SetActive(false);
-        }
-
-        _videoPlayer.Stop();
-        _videoPlayer.time = 0f;
     }
 
     public void SkipCutScene()
     {
         _videoPlayer.time = _videoPlayer.length - 0.1f;
     }
+
+    async void OnCutSceneEnded()
+    {
+        Debug.Log("Cutscene ended");
+
+        _videoPlayer.Stop();
+        _videoPlayer.time = 0f;
+
+        await ToggleObjects(false);
+
+        OnCutSceneEnd?.Invoke();
+    }
+
+    async Task ToggleObjects(bool starting)
+    {
+        Debug.Log("Toggling GameObjects");
+
+        foreach (var obj in _objectsToDisable)
+        {
+            Debug.Log($"{!starting}ing {obj.name}");
+            obj.SetActive(!starting);
+        }
+
+        foreach (var obj in _objectsToEnable)
+        {
+            Debug.Log($"{!starting}ing {obj.name}");
+            obj.SetActive(starting);
+        }
+
+        await Task.Yield();
+    }
+
 
     void OnError()
     {
@@ -76,11 +81,15 @@ public class CutScenePlayer : MonoBehaviour
     {
         _videoPlayer.loopPointReached += (vp) => OnCutSceneEnded();
         _videoPlayer.errorReceived += (vp, error) => OnError();
+
+        StartTrigger.OnStartTriggered += PlayCutScene;
     }
 
     void OnDisable()
     {
         _videoPlayer.loopPointReached -= (vp) => OnCutSceneEnded();
         _videoPlayer.errorReceived -= (vp, error) => OnError();
+
+        StartTrigger.OnStartTriggered -= PlayCutScene;
     }
 }

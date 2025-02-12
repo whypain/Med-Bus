@@ -22,22 +22,34 @@ public class MenuAudio : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        if (scene.name == "Tutorial" || scene.name == "DiseaseInfo") return;
+        
         if (scene.name == "BusStop" || scene.name == "BusStop2")
         {
-            Destroy(_audioSource);
-            Destroy(this);
+            _audioSource.Stop();
+        }
+        else 
+        {
+            if (!_audioSource.isPlaying)
+            {
+                PlayAudio();
+            }
         }
     }
 
     void StopAudio()
     {
         _audioSource.Stop();
+
+        Debug.Log("Stopping Audio");
     }
 
     void PlayAudio()
     {
         _audioSource.clip = _menuBGM;
         _audioSource.Play();
+
+        Debug.Log("Playing Audio");
     }
 
     void OnEnable()
