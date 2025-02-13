@@ -39,6 +39,16 @@ public class CooldownTimer : MonoBehaviour
             .ChainCallback(() => _onCooldownEnd?.Invoke());
     }
 
+    void PauseTimer()
+    {
+        _cooldownRunning = false;
+    }
+
+    void ResumeTimer()
+    {
+        _cooldownRunning = true;
+    }
+
     void Update()
     {
         if (!_cooldownRunning) return;
@@ -52,5 +62,17 @@ public class CooldownTimer : MonoBehaviour
         }
 
         _textBox.text = $"{_time:F1}";
+    }
+
+    void OnEnable()
+    {
+        LoadAdditiveScene.OnSceneLoaded += PauseTimer;
+        SceneUnloader.OnSceneUnloaded += ResumeTimer;
+    }
+
+    void OnDisable()
+    {
+        LoadAdditiveScene.OnSceneLoaded -= PauseTimer;
+        SceneUnloader.OnSceneUnloaded -= ResumeTimer;
     }
 }

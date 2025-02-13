@@ -71,4 +71,16 @@ public class Timer : Singleton<Timer>
         _timerTextBox.text = $"TIME {FormatTime()}";
         _endTimerTextBox?.SetText($"TIME LEFT {FormatTime()}");
     }
+
+    void OnEnable()
+    {
+        LoadAdditiveScene.OnSceneLoaded += PauseTimer;
+        SceneUnloader.OnSceneUnloaded += ResumeTimer;
+    }
+
+    void OnDisable()
+    {
+        LoadAdditiveScene.OnSceneLoaded -= PauseTimer;
+        SceneUnloader.OnSceneUnloaded -= ResumeTimer;
+    }
 }

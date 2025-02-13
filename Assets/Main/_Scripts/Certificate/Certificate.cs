@@ -31,7 +31,7 @@ public class Certificate : MonoBehaviour
 
     void CheckScore()
     {
-        if (ScoreSystem.Instance.Score >= _scoreToUnlock)
+        if (ScoreSystem.Instance.Score >= _scoreToUnlock /* && ScoreSystem.Instance.IncorrectPillSubmit < 10*/) 
         {
             _nameTextBox.text = GetName.PlayerName;
             _raycaster.enabled = true;

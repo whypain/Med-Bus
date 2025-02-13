@@ -19,6 +19,7 @@ public class ScoreSystem : Singleton<ScoreSystem>
     [SerializeField, BoxGroup("End Screen")] TMP_Text _endScoreTextBox;
 
     public int Score = 0;
+    public int IncorrectPillSubmit => _totalPillSubmit - _correctPillSubmit;
 
     int _correctSubmit = 0;
     int _correctPillSubmit = 0;

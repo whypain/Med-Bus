@@ -12,7 +12,7 @@ public class Date : MonoBehaviour
 
     void Start()
     {
-        string currentDate = System.DateTime.Now.ToString("MMMM d, yyyy");
+        string currentDate = System.DateTime.UtcNow.ToLocalTime().ToString("MMMM d, yyyy");
         _dateText.text = $"Awarded on {currentDate:MMMM d, yyyy}";
     }
 }

@@ -3,9 +3,11 @@ using UnityEngine.SceneManagement;
 
 public class SceneUnloader : MonoBehaviour
 {
+    public static System.Action OnSceneUnloaded;
+
     public void UnloadThisScene()
     {
         SceneManager.UnloadSceneAsync(gameObject.scene);
-        Timer.Instance?.ResumeTimer();
+        OnSceneUnloaded?.Invoke();
     }
 }
