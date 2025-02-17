@@ -1,27 +1,29 @@
 using NaughtyAttributes;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
-public class Passenger : MonoBehaviour, IDropEffect
+public class Passenger : MonoBehaviour, IDroppable
 {
     // just a passenger
     [HideInInspector] public PassengerManager.SpawnPoint WaitingSpot;
-
-    public Sprite DialogueImage; //TODO: Update when we have different expressions
-    public Sprite IdleSprite;
-    public Sprite HeldSprite;
+    public AnimationClip IdleAnim;
+    public AnimationClip HeldAnim;
 
     public IllnessFlag Illness;
     public Dialogues Dialogue;
 
+    public GameObject IllnessBubble;
+    public TMP_Text IllnessTextBox;
     [SerializeField] Draggable _draggable;
 
-    bool _isMouseOn { get => InputReader.IsMouseOn(gameObject); }
-    SpriteRenderer _spriteRenderer;
+    bool _isMouseOn;
+    Animator _animation;
 
     void Start()
     {
-        _spriteRenderer = GetComponent<SpriteRenderer>();
+        _animation = GetComponent<Animator>();
 
         if (WaitingSpot == null || WaitingSpot.transform == null)
         {
@@ -34,21 +36,29 @@ public class Passenger : MonoBehaviour, IDropEffect
     {
         if (_draggable.IsDragging)
         {
-            _spriteRenderer.sprite = HeldSprite;
+            if (_animation.GetCurrentAnimatorStateInfo(0).IsName(IdleAnim.name))
+                _animation.Play(HeldAnim.name);
         }
         else if (transform.position == WaitingSpot.transform.position)
         {
-            _spriteRenderer.sprite = IdleSprite;
+            if (_animation.GetCurrentAnimatorStateInfo(0).IsName(HeldAnim.name))
+                _animation.Play(IdleAnim.name);
         }
+
+        _isMouseOn = InputReader.IsMouseOn(gameObject);
     }
 
     void OnEnable()
     {
+        if (gameObject.scene.name != "BusStop") return;
+
         InputReader.OnClick.AddListener(Talk);
     }
 
     void OnDisable()
     {
+        if (gameObject.scene.name != "BusStop") return;
+
         InputReader.OnClick.RemoveListener(Talk);
     }
 
@@ -58,8 +68,7 @@ public class Passenger : MonoBehaviour, IDropEffect
 
         AudioManager.Instance.PlayClickSFX();
 
-        DialogueImage = IdleSprite; // TODO: Update when we have different expressions
-        DialogueUI.Instance.Show(Dialogue.Text, DialogueImage);
+        DialogueUI.Instance?.Show(Dialogue.Text, IdleAnim);
     }
 
     public void OnDropEffect()

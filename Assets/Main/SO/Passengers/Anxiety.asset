@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Illness: {fileID: 11400000, guid: 2642f577cd721a34980f73692860a309, type: 2}
   Sprites:
-  - Idle: {fileID: 21300000, guid: 5d7878ed894661a4dbf7700ecea983fc, type: 3}
-    Held: {fileID: 21300000, guid: 7b4ddebf9e54e184e94a8e75b375a352, type: 3}
-  - Idle: {fileID: 21300000, guid: 039b5065bbd6a9d4c8a63e608227b6e4, type: 3}
-    Held: {fileID: 21300000, guid: b93107dfff23bd046948fdd87fb72c21, type: 3}
-  - Idle: {fileID: 21300000, guid: 05a4c50f06201744db556134b092ed44, type: 3}
-    Held: {fileID: 21300000, guid: e749608365d26a642b517a51eace79f7, type: 3}
+  - IdleAnim: {fileID: 7400000, guid: 516c35a9c267686448f080b507cbfe8b, type: 2}
+    Held: {fileID: 7400000, guid: ed11b4b3e2c0bcb4890663763888378a, type: 2}
+  - IdleAnim: {fileID: 7400000, guid: 6744f3909a548034ea78c937643a6a07, type: 2}
+    Held: {fileID: 7400000, guid: 6d974ec795591314e9f942be270cb6b2, type: 2}
+  - IdleAnim: {fileID: 7400000, guid: 8e1b41425f8ea1e45b148bd80cec8032, type: 2}
+    Held: {fileID: 7400000, guid: ad7c5904a55d47c4fb45cd428cfc34b4, type: 2}
   Dialogues:
   - Text: "\u0E09\u0E31\u0E19\u0E23\u0E39\u0E49\u0E2A\u0E36\u0E01\u0E27\u0E48\u0E32\u0E21\u0E35\u0E1A\u0E32\u0E07\u0E2A\u0E34\u0E48\u0E07\u0E40\u0E25\u0E27\u0E23\u0E49\u0E32\u0E22\u0E08\u0E30\u0E40\u0E01\u0E34\u0E14\u0E02\u0E36\u0E49\u0E19
       \u0E41\u0E21\u0E49\u0E27\u0E48\u0E32\u0E08\u0E30\u0E44\u0E21\u0E48\u0E21\u0E35\u0E40\u0E2B\u0E15\u0E38\u0E1C\u0E25\u0E43\u0E14\u0E17\u0E35\u0E48\u0E08\u0E30\u0E40\u0E0A\u0E37\u0E48\u0E2D\u0E41\u0E1A\u0E1A\u0E19\u0E31\u0E49\u0E19"

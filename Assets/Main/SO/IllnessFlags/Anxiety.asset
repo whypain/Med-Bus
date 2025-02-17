@@ -13,4 +13,23 @@ MonoBehaviour:
   m_Name: Anxiety
   m_EditorClassIdentifier: 
   Name: ANXIETY
-  Sprite: {fileID: 21300000, guid: ef62dbed81912654da48f55b2609cadd, type: 3}
+  Symptoms:
+  - Anxiety
+  - Body dysmorphic
+  - Muscle tension
+  - Distress
+  - Fearful
+  - Agoraphobia
+  - Irritability
+  - Social impairment
+  - Avoidance
+  - Anxious
+  - Difficulty concentrating
+  - Occupational impairment
+  - Panic
+  - Worry
+  - Restlessness
+  - Loss of functioning
+  - Phobia
+  - Sleep disturbance
+  - Circumstiantial

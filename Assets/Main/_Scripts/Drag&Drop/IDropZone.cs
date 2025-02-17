@@ -4,7 +4,7 @@ public interface IDropZone
     void OnDrop(Draggable draggable);
 }
 
-public interface IDropEffect
+public interface IDroppable
 {
     void OnDropEffect();
 }

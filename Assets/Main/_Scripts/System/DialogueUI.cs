@@ -14,8 +14,9 @@ public class DialogueUI : Singleton<DialogueUI>
 
     [Header("References")]
     [SerializeField] TMP_Text _textBox;
-    [SerializeField] Image _personRenderer;
     [SerializeField] RectTransform _container;
+    [SerializeField] Image _image;
+    [SerializeField] Animator _animator;
 
     public bool WasShowing;
     bool _isShowing;
@@ -51,7 +52,7 @@ public class DialogueUI : Singleton<DialogueUI>
     [Button("Show")]
     void ShowDebug() => Show("Hello, World!", default);
 
-    public void Show(string text, Sprite personSprite)
+    public void Show(string text, AnimationClip personAnim)
     {
         if (_isShowing || _onCooldown)
             return;
@@ -63,14 +64,16 @@ public class DialogueUI : Singleton<DialogueUI>
         _container.anchoredPosition = _container.anchoredPosition.With(y: _container.anchoredPosition.y - _moveDistance);
 
         // show the dialogue ui
-        _personRenderer.enabled = false;
         _textBox.transform.parent.gameObject.SetActive(false);
 
         // set the text and person sprite
+        _image.enabled = true;
+        _animator.enabled = true;
+        _animator.Play(personAnim.name);
         _textBox.transform.parent.gameObject.SetActive(true);
-        _textBox.text = text; //TODO: Add text animation
-        _personRenderer.sprite = personSprite ?? _personRenderer.sprite;
-        _personRenderer.enabled = true;
+        _textBox.text = text;
+
+        
 
         // animation stuff
         Sequence.Create()
@@ -97,7 +100,8 @@ public class DialogueUI : Singleton<DialogueUI>
             .Group(Tween.Alpha(_containerCanvasGroup, 1, 0, _duration, _ease))
             .OnComplete(() =>
             {
-                _personRenderer.enabled = false;
+                _image.enabled = false;
+                _animator.enabled = false;
                 _textBox.transform.parent.gameObject.SetActive(false);
                 _container.anchoredPosition = _container.anchoredPosition.With(y: _container.anchoredPosition.y + _moveDistance);
 

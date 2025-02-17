@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class AudioManager : Singleton<AudioManager>
 {
@@ -10,11 +11,15 @@ public class AudioManager : Singleton<AudioManager>
     [SerializeField] AudioClip _gameOverSound;
     [SerializeField] AudioClip _bgm;
     [SerializeField] AudioClip _ambient;
+    [SerializeField] AudioClip _correctSFX;
+    [SerializeField] AudioClip _wrongSFX;
 
     public AudioClip ClickSound => _clickSound;
     public AudioClip GameOverSound => _gameOverSound;
     public AudioClip Bgm => _bgm;
     public AudioClip Ambient => _ambient;
+    public AudioClip CorrectSFX => _correctSFX;
+    public AudioClip WrongSFX => _wrongSFX;
 
     public AudioSource MainAudio
     {
@@ -68,19 +73,29 @@ public class AudioManager : Singleton<AudioManager>
         AmbientAudio.Play();
     }
 
-    public void PlaySFX(AudioClip clip, float volume = 0.2f)
+    public void PlaySFX(AudioClip clip, float volume = 0.6f)
     {
         OneShotAudio.PlayOneShot(clip, volume);
     }
 
     public void PlayClickSFX()
     {
-        PlaySFX(ClickSound);
+        PlaySFX(ClickSound, 0.3f);
     }
 
     public void OnGameStart()
     {
         PlayMainAudio(Bgm);
         PlayAmbientAudio(Ambient);
+    }
+
+    void Start()
+    {
+        Button[] buttons = FindObjectsByType<Button>(FindObjectsSortMode.None);
+
+        foreach (Button button in buttons)
+        {
+            button.onClick.AddListener(PlayClickSFX);
+        }
     }
 }

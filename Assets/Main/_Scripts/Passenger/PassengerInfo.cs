@@ -4,10 +4,10 @@ using UnityEngine;
 public class PassengerInfo : ScriptableObject
 {
     public IllnessFlag Illness;
-    public PassengerSpritesPair[] Sprites;
+    public PassengerAnimPair[] Sprites;
     public Dialogues[] Dialogues;
 
-    public PassengerSpritesPair GetRandomSprites()
+    public PassengerAnimPair GetRandomAnims()
     {
         return Sprites[Random.Range(0, Sprites.Length)];
     }
@@ -19,10 +19,10 @@ public class PassengerInfo : ScriptableObject
 }
 
 [System.Serializable]
-public struct PassengerSpritesPair
+public struct PassengerAnimPair
 {
-    public Sprite Idle;
-    public Sprite Held;
+    public AnimationClip IdleAnim;
+    public AnimationClip Held;
 }
 
 [System.Serializable]

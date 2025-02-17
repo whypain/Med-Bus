@@ -33,12 +33,15 @@ public class DropZone : MonoBehaviour, IDropZone
         _dropAnimation.PlayOnDiffTarget(draggable.transform, () =>
         {
             draggable.gameObject.SetActive(false);
-            if (draggable.TryGetComponent(out IDropEffect dropEffect))
+            draggable.transform.localScale = _originalScale;
+
+            if (draggable.TryGetComponent(out IDroppable dropEffect))
             {
                 dropEffect.OnDropEffect();
             }
 
-            draggable.transform.localScale = _originalScale;
+            Destroy(draggable.gameObject);
+
         });
     }
 
@@ -47,13 +50,15 @@ public class DropZone : MonoBehaviour, IDropZone
         _originalScale = target.localScale;
 
         Tween.Scale(target,
-            endValue: target.localScale * multiplier, duration: _duration, ease: ease);
+            endValue: target.localScale * multiplier, duration: _duration, ease: ease)
+            .OnComplete(() => target.localScale = _originalScale * multiplier);
     }
 
     void OnExitHoverAnim(Transform target)
     {
         Tween.Scale(target,
-            endValue: _originalScale, duration: _duration, ease: ease);
+            startValue: _originalScale * _sizeMultiplier, endValue: _originalScale, duration: _duration, ease: ease)
+            .OnComplete(() => target.localScale = _originalScale);
     }
 
 }

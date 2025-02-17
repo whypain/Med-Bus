@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class Timer : MonoBehaviour
+public class Timer : Singleton<Timer>
 {
     [SerializeField] UnityEvent _onTimerEnd = new UnityEvent();
 
@@ -14,6 +14,7 @@ public class Timer : MonoBehaviour
     float _timeRemaining => _time - _elapsedTime;
 
     bool _timeEnded;
+    bool _timerPaused;
 
     public string FormatTime()
     {
@@ -26,10 +27,9 @@ public class Timer : MonoBehaviour
     void Start()
     {
         _timeEnded = false;
-        StartTimer();
     }
 
-    void StartTimer()
+    public void StartTimer()
     {
         _elapsedTime = 0;
     }
@@ -39,6 +39,16 @@ public class Timer : MonoBehaviour
         _onTimerEnd.Invoke();
     }
 
+    public void PauseTimer()
+    {
+        _timerPaused = true;
+    }
+
+    public void ResumeTimer()
+    {
+        _timerPaused = false;
+    }
+
     public void StopTimer()
     {
         _timeEnded = true;
@@ -46,7 +56,7 @@ public class Timer : MonoBehaviour
 
     void Update()
     {
-        if (_timeEnded) return;
+        if (_timeEnded || _timerPaused) return;
 
         _elapsedTime += Time.deltaTime;
 
@@ -60,5 +70,17 @@ public class Timer : MonoBehaviour
 
         _timerTextBox.text = $"TIME {FormatTime()}";
         _endTimerTextBox?.SetText($"TIME LEFT {FormatTime()}");
+    }
+
+    void OnEnable()
+    {
+        LoadAdditiveScene.OnSceneLoaded += PauseTimer;
+        SceneUnloader.OnSceneUnloaded += ResumeTimer;
+    }
+
+    void OnDisable()
+    {
+        LoadAdditiveScene.OnSceneLoaded -= PauseTimer;
+        SceneUnloader.OnSceneUnloaded -= ResumeTimer;
     }
 }
