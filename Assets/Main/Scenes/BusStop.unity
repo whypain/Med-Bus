@@ -556,6 +556,11 @@ Transform:
   - {fileID: 989432476}
   m_Father: {fileID: 1613029893}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &417702913 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5196181042762280702, guid: 294a13fa683a04a4d8f220d289bb3e44, type: 3}
+  m_PrefabInstance: {fileID: 1522808221}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &425706791
 GameObject:
   m_ObjectHideFlags: 0
@@ -2537,6 +2542,12 @@ MonoBehaviour:
     isOccupied: 0
   - transform: {fileID: 1522808222}
     isOccupied: 0
+  - transform: {fileID: 1226299955}
+    isOccupied: 0
+  - transform: {fileID: 1714285879}
+    isOccupied: 0
+  - transform: {fileID: 417702913}
+    isOccupied: 0
   _passengerInfos:
   - {fileID: 11400000, guid: 4444591475854994d827144b13249b02, type: 2}
   - {fileID: 11400000, guid: e37cf6cb1c4bdde429bcca4040b6a488, type: 2}
@@ -2779,6 +2790,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 3832230727363997302, guid: 6515f6d50af370544928f7f9bf47499f, type: 3}
   m_PrefabInstance: {fileID: 1218404964}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1226299955 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 11089379543240981, guid: 294a13fa683a04a4d8f220d289bb3e44, type: 3}
+  m_PrefabInstance: {fileID: 1522808221}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1239075505
 GameObject:
@@ -4438,6 +4454,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c4c601b67d7e654b8b619a302741f70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!4 &1714285879 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9027366966234037289, guid: 294a13fa683a04a4d8f220d289bb3e44, type: 3}
+  m_PrefabInstance: {fileID: 1522808221}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1727932459
 GameObject:
   m_ObjectHideFlags: 0

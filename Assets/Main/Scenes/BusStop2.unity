@@ -2337,6 +2337,10 @@ MonoBehaviour:
     isOccupied: 0
   - transform: {fileID: 921982360}
     isOccupied: 0
+  - transform: {fileID: 5571843993422271739}
+    isOccupied: 0
+  - transform: {fileID: 5571843993422271738}
+    isOccupied: 0
   _passengerInfos:
   - {fileID: 11400000, guid: 4444591475854994d827144b13249b02, type: 2}
   - {fileID: 11400000, guid: e37cf6cb1c4bdde429bcca4040b6a488, type: 2}
@@ -6432,6 +6436,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 881808040}
     m_Modifications:
+    - target: {fileID: 11089379543240981, guid: 294a13fa683a04a4d8f220d289bb3e44, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.13
+      objectReference: {fileID: 0}
+    - target: {fileID: 3800913263351555064, guid: 294a13fa683a04a4d8f220d289bb3e44, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.32
+      objectReference: {fileID: 0}
     - target: {fileID: 4702585759398514641, guid: 294a13fa683a04a4d8f220d289bb3e44, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -6476,11 +6488,34 @@ PrefabInstance:
       propertyPath: m_Name
       value: PassengerSpawnPoints
       objectReference: {fileID: 0}
+    - target: {fileID: 6971340148554874657, guid: 294a13fa683a04a4d8f220d289bb3e44, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.59
+      objectReference: {fileID: 0}
+    - target: {fileID: 7697847152442074239, guid: 294a13fa683a04a4d8f220d289bb3e44, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.86
+      objectReference: {fileID: 0}
+    - target: {fileID: 9027366966234037289, guid: 294a13fa683a04a4d8f220d289bb3e44, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 9107867646864924822, guid: 294a13fa683a04a4d8f220d289bb3e44, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 294a13fa683a04a4d8f220d289bb3e44, type: 3}
+--- !u!4 &5571843993422271738 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9027366966234037289, guid: 294a13fa683a04a4d8f220d289bb3e44, type: 3}
+  m_PrefabInstance: {fileID: 5571843993422271736}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5571843993422271739 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 11089379543240981, guid: 294a13fa683a04a4d8f220d289bb3e44, type: 3}
+  m_PrefabInstance: {fileID: 5571843993422271736}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5795843590721028794
 PrefabInstance:
   m_ObjectHideFlags: 0
