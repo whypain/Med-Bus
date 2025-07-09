@@ -21,6 +21,13 @@ public class GetName : MonoBehaviour
 
     void Start()
     {
+        PlayerName = PlayerPrefs.GetString("PlayerName", "");
+        Debug.Log($"PlayerName: {PlayerName}");
+        if (!string.IsNullOrEmpty(PlayerName))
+        {
+            _inputField.text = PlayerName;
+        }
+
         HideHUD();
 
         Sequence.Create()
@@ -31,7 +38,7 @@ public class GetName : MonoBehaviour
     void SubmitName()
     {
         string name = _inputField.text;
-        
+
         if (string.IsNullOrEmpty(name))
         {
             Sequence.Create()
@@ -39,8 +46,9 @@ public class GetName : MonoBehaviour
                 .ChainCallback(() => _inputField.text = "");
             return;
         }
-        
+
         PlayerName = name.Trim();
+        PlayerPrefs.SetString("PlayerName", PlayerName);
         ShowHUD();
 
         Sequence.Create()
